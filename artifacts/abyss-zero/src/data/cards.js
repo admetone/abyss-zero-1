@@ -398,5 +398,221 @@ export const CARDS = [
       effects: { oxygen: -10, order: 5, resources: -5, sanity: 10 },
     },
   },
+  {
+    id: 's3_pact',
+    character: 'envoy',
+    chapter: 1,
+    isOneTimeStory: true,
+    minDay: 12,
+    text: {
+      ar: 'نحن الثلاثة نراقبك من الظلال. خذ هذا الميثاق؛ إذا تمرد شعبك أو طغى حرسك، سنعيد النظام.. مقابل روح واحدة.',
+      en: 'We Three watch you from the shadows. Take this Pact; if your people rebel or guards turn tyrants, we restore order.. for one soul.',
+    },
+    left: {
+      label: { ar: 'ارفض عرض الظلال', en: 'Refuse the dark offer' },
+      effects: { order: -5, sanity: 10 },
+    },
+    right: {
+      label: { ar: 'اقبل ميثاق الثلاثة', en: 'Accept Pact of Three' },
+      effects: { sanity: -10 },
+      item: 'pact',
+    },
+  },
+  {
+    id: 's3_surplus',
+    character: 'lyra',
+    chapter: 1,
+    text: {
+      ar: 'فائض الطاقة في المفاعل وصل لمرحلة حرجة! يجب تفريغ الشحنة في الشبكة أو في مياه المحيط.',
+      en: 'Reactor energy surplus reached critical levels! We must discharge excess power into the grid or ocean.',
+    },
+    left: {
+      label: { ar: 'فرّغها في الشبكة', en: 'Dump into grid' },
+      effects: { oxygen: -10, order: -10, resources: 15 },
+    },
+    right: {
+      label: { ar: 'فرّغها في المحيط', en: 'Dump into ocean' },
+      effects: { oxygen: -15, order: 5, resources: -5, sanity: 5 },
+    },
+  },
+  {
+    id: 's3_airlock',
+    character: 'mira',
+    chapter: 1,
+    isOneTimeStory: true,
+    minDay: 15,
+    text: {
+      ar: 'بوابة الضغط علقت وأنا بالخارج والتيار يسحبني نحو الهاوية! تعال واسحب الرافعة اليدوية بنفسك!',
+      en: "The airlock jammed while I'm outside and the current is pulling me into the abyss! Come pull the manual lever!",
+    },
+    left: {
+      label: { ar: 'أغلق البوابة واتركها', en: 'Seal door, leave her' },
+      effects: { oxygen: 5, order: -10, sanity: -20 },
+    },
+    right: {
+      label: { ar: 'اركض لإنقاذها بنفسك', en: 'Run to save her' },
+      effects: { order: 10, sanity: 10 },
+      oceanFall: true,
+    },
+  },
+  {
+    id: 's3_rations',
+    character: 'marcus',
+    chapter: 1,
+    text: {
+      ar: 'حرس القبة يطالبون بمضاعفة حصصهم من الطعام والأسلحة بحجة حماية النظام.',
+      en: 'Dome guards demand double food and weapon rations under the excuse of maintaining order.',
+    },
+    left: {
+      label: { ar: 'لبِّ مطالبهم', en: 'Grant their demands' },
+      effects: { order: 20, resources: -15, sanity: -10 },
+    },
+    right: {
+      label: { ar: 'ارفض، الكل سواسية', en: 'Refuse, all are equal' },
+      effects: { order: -20, resources: 10, sanity: 15 },
+    },
+  },
+  {
+    id: 's3_protein',
+    character: 'sara',
+    chapter: 1,
+    text: {
+      ar: 'مخزون البروتين الصناعي بدأ يفسد. يمكننا معالجته كيميائياً ليصمد شهراً، لكن طعمه سيصبح مقززاً.',
+      en: 'Synthetic protein stocks are spoiling. We can chemically treat them to last a month, though the taste will be awful.',
+    },
+    left: {
+      label: { ar: 'عالجه كيميائياً', en: 'Treat chemically' },
+      effects: { resources: 20, sanity: -15 },
+    },
+    right: {
+      label: { ar: 'تخلص من الفاسد', en: 'Discard spoiled food' },
+      effects: { resources: -20, sanity: 10 },
+    },
+  },
+  {
+    id: 's3_alert',
+    character: 'echo',
+    chapter: 1,
+    text: {
+      ar: 'تنبيه: استهلاك الأكسجين ارتفع 18% بسبب نشاط غير مسجل في القطاع السفلي المهجور.',
+      en: 'Alert: Oxygen consumption rose 18% due to unregistered activity in the abandoned lower sector.',
+    },
+    left: {
+      label: { ar: 'أرسل دورية تفتيش', en: 'Send security patrol' },
+      effects: { oxygen: -5, order: -10, sanity: -5 },
+    },
+    right: {
+      label: { ar: 'اقطع الأكسجين عن القطاع', en: 'Cut sector oxygen' },
+      effects: { oxygen: 15, order: 5, sanity: -10 },
+    },
+  },
+  {
+    id: 's3_prayer',
+    character: 'noah',
+    chapter: 1,
+    text: {
+      ar: 'أتباعي يريدون إقامة صلاة صامتة عند الزجاج الرئيسي. يقولون إن هذا يهدئ من روع الناس.',
+      en: "My followers want to hold a silent prayer at the main glass. They say it calms people's minds.",
+    },
+    left: {
+      label: { ar: 'اسمح بالتجمع السلمي', en: 'Allow peaceful gathering' },
+      effects: { oxygen: -5, order: -10, sanity: 20 },
+    },
+    right: {
+      label: { ar: 'امنع التجمعات فوراً', en: 'Ban all gatherings' },
+      effects: { order: 15, sanity: -15 },
+    },
+  },
+  {
+    id: 's3_refinery',
+    character: 'silas',
+    chapter: 1,
+    text: {
+      ar: 'أستطيع تشغيل مصانع التكرير بالسرعة القصوى لإنتاج قطع غيار، لكن التلوث سيرهق فلاتر الهواء.',
+      en: 'I can run the refineries at max speed for spare parts, but pollution will strain the air filters.',
+    },
+    left: {
+      label: { ar: 'شغّلها بأقصى سرعة', en: 'Run at max speed' },
+      effects: { oxygen: -20, resources: 20 },
+    },
+    right: {
+      label: { ar: 'حافظ على نقاء الهواء', en: 'Keep air clean' },
+      effects: { oxygen: 10, resources: -10, sanity: 5 },
+    },
+  },
+  {
+    id: 's3_pressure',
+    character: 'kael',
+    chapter: 1,
+    text: {
+      ar: 'ضغط المياه خارج القبة ارتفع فجأة. يجب تقليل الإضاءة لتخفيف الحمل الكهربائي.',
+      en: 'Water pressure outside suddenly spiked. We must dim lights to reduce electrical load.',
+    },
+    left: {
+      label: { ar: 'خفّض الإضاءة للنصف', en: 'Dim lights by half' },
+      effects: { oxygen: 10, order: -5, resources: 5, sanity: -15 },
+    },
+    right: {
+      label: { ar: 'أبقِ القبة مضاءة', en: 'Keep dome fully lit' },
+      effects: { oxygen: -15, resources: -5, sanity: 10 },
+    },
+  },
+  {
+    id: 's3_static',
+    character: 'zero',
+    chapter: 1,
+    isOneTimeStory: true,
+    minDay: 20,
+    text: {
+      ar: '(صوت مشوش في سماعتك): لا تثق بإيكو.. السطح لم يحترق بالكامل كما أخبروك.. ابحث عن التردد 99.',
+      en: "(Static voice in your earpiece): Don't trust ECHO.. The surface didn't burn as they told you.. Find frequency 99.",
+    },
+    left: {
+      label: { ar: 'أبلغ إيكو عن الاختراق', en: 'Report breach to ECHO' },
+      effects: { order: 15, sanity: 5 },
+    },
+    right: {
+      label: { ar: 'احفظ التردد في ذاكرتك', en: 'Memorize frequency 99' },
+      effects: { order: -5, sanity: -10 },
+      setsFlag: 'heard_zero_ch1',
+    },
+  },
+  {
+    id: 's3_coffee',
+    character: 'mora',
+    chapter: 1,
+    text: {
+      ar: 'مخزون القهوة والشاي نفد تماماً. العمال متوترون والغضب يغلي في المطعم المركزي.',
+      en: 'Coffee and tea stocks are completely empty. Workers are on edge and anger is boiling in the mess hall.',
+    },
+    left: {
+      label: { ar: 'أعطهم راحة ليوم كامل', en: 'Give a full day off' },
+      effects: { oxygen: 5, order: -5, resources: -15, sanity: 20 },
+    },
+    right: {
+      label: { ar: 'أرسل الحرس لتهدئتهم', en: 'Send guards to calm them' },
+      effects: { order: 15, sanity: -15 },
+    },
+  },
+  {
+    id: 's3_structure',
+    character: 'vance',
+    chapter: 1,
+    isOneTimeStory: true,
+    minDay: 24,
+    forcedDay: 25,
+    text: {
+      ar: 'صمدنا 25 يوماً في الظلام! غواصتي رصدت هيكلاً معدنياً غريباً مدفوناً قرب القبة. هل ننتقل للفصل الثاني ونستكشفه؟',
+      en: 'We survived 25 days in the dark! My sub spotted a strange metallic structure buried near the dome. Advance to Chapter 2 and explore it?',
+    },
+    left: {
+      label: { ar: 'نعم، افتح بوابات الاستكشاف', en: 'Yes, open exploration' },
+      effects: { oxygen: -5, order: 5, resources: 10, sanity: 5 },
+    },
+    right: {
+      label: { ar: 'نعم، بحذر شديد', en: 'Yes, with extreme caution' },
+      effects: { oxygen: 5, order: 10, resources: -5 },
+    },
+  },
   ...events,
 ];

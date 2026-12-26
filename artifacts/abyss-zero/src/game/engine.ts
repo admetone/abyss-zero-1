@@ -29,7 +29,7 @@ export function pickCard(run: Run, completed: string[], random = Math.random) {
   const excluded = new Set([...run.playedInCurrentRun, ...completed]);
   const eligible = loadCards().filter(
     (c) =>
-      !([c.left, c.right].some((s) => s.item === 'ring') && run.ring !== 'absent') &&
+      ![c.left, c.right].some((s) => (s.item === 'ring' || s.item === 'pact') && run[s.item] !== 'absent') &&
       (!c.opening || day === 1) &&
       !excluded.has(c.id) &&
       day >= (c.minDay ?? 1) &&
@@ -38,7 +38,7 @@ export function pickCard(run: Run, completed: string[], random = Math.random) {
   );
   const finale = eligible.find((c) => c.final);
   if (finale) return finale.id;
-  const opening = eligible.find((c) => c.opening);
+  const opening = eligible.find((c) => c.opening || c.forcedDay === day);
   if (opening) return opening.id;
   const normal = eligible.filter((c) => c.chapter === chapter);
   let pool = normal.length ? normal : eligible;

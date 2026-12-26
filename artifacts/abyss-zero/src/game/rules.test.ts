@@ -42,6 +42,14 @@ const log = applyChoice(start, 'right');
 assert.deepEqual(keptFlags(log.flags).sort(), ['awakened', 'read_death_log']);
 for (const side of ['left', 'right'] as const)
   assert.equal(applyChoice({ ...start, cardId: 's3_ring' }, side).ring, 'ready');
+assert.equal(pickCard({ ...start, day: 25 }, []), 's3_structure');
+assert.notEqual(pickCard({ ...start, day: 25 }, ['s3_structure']), 's3_structure');
+assert.equal(applyChoice({ ...start, cardId: 's3_airlock' }, 'right').ending, 'ocean');
+const saved = applyChoice({ ...start, cardId: 's3_airlock', ring: 'ready' }, 'right');
+assert.equal(saved.ring, 'consumed');
+assert.deepEqual(saved.stats, start.stats);
+assert.equal(applyChoice({ ...start, cardId: 's3_pact' }, 'right').pact, 'ready');
+assert.equal(applyChoice({ ...start, cardId: 's3_pact' }, 'left').pact, 'absent');
 const active = activate({ ...start, pact: 'ready' });
 assert.equal(active.stats.sanity, 25);
 assert.equal(active.pact, 'ACTIVE');
