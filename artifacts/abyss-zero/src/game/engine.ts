@@ -32,11 +32,14 @@ export function pickCard(run: Run, completed: string[], random = Math.random) {
   const { day, flags, stats } = run,
     chapter = getChapter(day).id;
   const excluded = new Set([...run.playedInCurrentRun, ...completed]);
-  const eligible = loadCards().filter(
+  const cards = loadCards();
+  const followUps = new Set(cards.flatMap((c) => [c.left.nextCardId, c.right.nextCardId]));
+  const eligible = cards.filter(
     (c) =>
       ![c.left, c.right].some((s) => s.item && !canGain(run, s.item)) &&
       (!c.opening || day === 1) &&
       !excluded.has(c.id) &&
+      !followUps.has(c.id) &&
       day >= (c.minDay ?? 1) &&
       (!c.requiredFlag || flags.includes(c.requiredFlag)) &&
       c.chapter <= chapter,
@@ -129,7 +132,12 @@ export function applyChoice(run: Run, side: Side, completed: string[] = []): Run
   else if (choice.item && canGain(next, choice.item)) next[choice.item] = 'ready';
   const result = resolve(next, choice.oceanFall);
   result.ending ??= choice.ending ?? null;
-  return result.ending ? result : draw(result, completed);
+  if (result.ending) return result;
+  const followUp = choice.nextCardId ? getCard(choice.nextCardId) : undefined;
+  // A follow-up skips the usual draw rules, but a card already played or retired stays gone.
+  return followUp && ![...result.playedInCurrentRun, ...completed].includes(followUp.id)
+    ? { ...result, cardId: followUp.id }
+    : draw(result, completed);
 }
 export const daysSurvived = (run: Run) => run.day - 1;
 

@@ -959,8 +959,7 @@ html[lang='ar'] .modal header h2 {
 }
 .choice span {
   overflow-wrap: anywhere;
-  max-height: 100%;
-  overflow: auto;
+  line-height: 1.6;
 }
 .inventory,
 .metric,

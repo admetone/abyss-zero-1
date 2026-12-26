@@ -7,6 +7,8 @@ export interface Choice {
   label: Localized;
   effects: Partial<Record<StatKey, number>>;
   setsFlag?: string;
+  /** Card drawn immediately after this choice. Linked cards never appear at random. */
+  nextCardId?: string;
 }
 export interface Card {
   isOneTimeStory?: boolean;

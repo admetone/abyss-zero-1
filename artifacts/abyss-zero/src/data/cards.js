@@ -8,7 +8,9 @@
  * requiredFlag  optional; card appears only if the flag is set
  * setsFlag      optional; set when either choice is taken (or put it on one choice)
  * isOneTimeStory  permanently retired on play
- * left / right  { label, effects: { oxygen, order, resources, sanity }, setsFlag? }
+ * left / right  { label, effects: { oxygen, order, resources, sanity }, setsFlag?, nextCardId? }
+ *
+ * A card named by a nextCardId is a follow-up: it is drawn only through that choice.
  *
  * Flags starting with "legacy:" survive death and carry into later runs.
  */
@@ -33,11 +35,30 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'ابدأ العمل فوراً', en: 'Start immediately' },
-      effects: { order: 5, resources: 5, sanity: 5 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'اقرأ السجل السري', en: 'Read secret log' },
-      effects: { order: -5, sanity: -10 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
+      nextCardId: 'c1_01_log',
+    },
+  },
+  {
+    id: 'c1_01_log',
+    character: 'echo',
+    chapter: 1,
+    isOneTimeStory: true,
+    text: {
+      ar: "سجل الوفاة #408: 'الضغط الخارجي لم يقتلني.. أنا فتحت البوابة بنفسي لأرى ما خلف الزجاج. لا تثق بإيكو، هو يكذب بشأن السطح'.",
+      en: "Death Log #408: 'External pressure didn't kill me.. I opened the gate myself to see what's beyond the glass. Don't trust ECHO, it lies about the surface'.",
+    },
+    left: {
+      label: { ar: 'أغلق السجل وابدأ مهامك', en: 'Close log & begin duties' },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
+    },
+    right: {
+      label: { ar: 'احفظ التحذير في ذهنك', en: 'Keep warning in mind' },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
       setsFlag: 'read_death_log',
     },
   },
@@ -460,11 +481,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'نعم، افتح بوابات الاستكشاف', en: 'Yes, open exploration' },
-      effects: { oxygen: -5, order: 5, resources: 10, sanity: 5 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'نعم، بحذر شديد', en: 'Yes, with extreme caution' },
-      effects: { oxygen: 5, order: 10, resources: -5 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
     },
   },
   {
@@ -923,11 +944,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'نعم، افتح ملفات السطح', en: 'Yes, open surface files' },
-      effects: { oxygen: -5, order: -10, sanity: -5 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'نعم، وحضّر الغواصات', en: 'Yes, prepare submarines' },
-      effects: { oxygen: -5, order: 10, resources: -5 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
     },
   },
   {
@@ -1384,11 +1405,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'واجه مصيرك بشجاعة', en: 'Face your destiny bravely' },
-      effects: { oxygen: 5, order: 5, resources: 5, sanity: 5 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'استعد للنهاية الكبرى', en: 'Prepare for the grand finale' },
-      effects: { oxygen: 5, order: 5, resources: 5, sanity: 5 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
     },
   },
   {

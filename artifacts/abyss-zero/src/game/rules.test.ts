@@ -15,7 +15,7 @@ import {
   type Run,
 } from './engine';
 const cards = loadCards();
-assert.equal(cards.length, 200);
+assert.equal(cards.length, 201);
 assert.equal(new Set(cards.map((x) => x.id)).size, cards.length);
 assert.equal(new Set(cards.map((x) => x.character)).size, 15);
 for (const c of cards) {
@@ -40,7 +40,16 @@ assert.equal(createRun([], [], true).ring, 'consumed');
 assert.equal(start.cardId, 's3_welcome');
 assert.notEqual(createRun([], ['s3_welcome']).cardId, 's3_welcome');
 const log = applyChoice(start, 'right');
-assert.deepEqual(keptFlags(log.flags).sort(), ['awakened', 'read_death_log']);
+assert.equal(log.cardId, 'c1_01_log');
+assert.deepEqual(log.stats, start.stats);
+assert.deepEqual(keptFlags(log.flags), ['awakened']);
+assert.deepEqual(keptFlags(applyChoice(log, 'right').flags).sort(), ['awakened', 'read_death_log']);
+assert.deepEqual(keptFlags(applyChoice(log, 'left').flags), ['awakened']);
+assert.notEqual(applyChoice(start, 'left').cardId, 'c1_01_log');
+for (let i = 0; i < 200; i++) assert.notEqual(pickCard({ ...start, day: 2 }, []), 'c1_01_log');
+for (const id of ['s3_welcome', 's3_structure', 's4_signal', 's5_reckoning', 'c1_01_log'])
+  for (const side of ['left', 'right'] as const)
+    assert.deepEqual(applyChoice({ ...start, cardId: id }, side).stats, start.stats);
 for (const side of ['left', 'right'] as const)
   assert.equal(applyChoice({ ...start, cardId: 's3_ring' }, side).ring, 'ready');
 assert.equal(pickCard({ ...start, day: 25 }, []), 's3_structure');
