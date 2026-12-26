@@ -3086,4 +3086,225 @@ export const CARDS = [
       effects: { order: 15, sanity: -10 },
     },
   },
+  {
+    id: 's11_177_virus',
+    character: 'echo',
+    chapter: 4,
+    text: {
+      ar: 'تم رصد فيروس رقمي مجهول ينتشر في أنظمة التحكم بالبوابات! قد يفتح بوابات الضغط عن طريق الخطأ.',
+      en: 'An unknown digital virus was detected spreading in gate controls! It might open pressure airlocks by mistake.',
+    },
+    left: {
+      label: { ar: 'افصل الشبكة وتحكم يدوياً', en: 'Disconnect grid & go manual' },
+      effects: { oxygen: -10, order: 15, sanity: -10 },
+    },
+    right: {
+      label: { ar: 'أطلق برنامج الحماية المضاد', en: 'Launch counter-firewall program' },
+      effects: { oxygen: -15, resources: -10, order: 10 },
+    },
+  },
+  {
+    id: 's11_178_medpower',
+    character: 'lyra',
+    chapter: 4,
+    text: {
+      ar: 'بطاريات الطوارئ في القطاع الطبي تنفد بسرعة. يمكننا تحويل الطاقة من مصانع الأكسجين لإنقاذ الأجهزة الطبية.',
+      en: 'Emergency batteries in the medical wing are draining fast. We can divert power from oxygen plants to save life support.',
+    },
+    left: {
+      label: { ar: 'حوّل الطاقة للمستشفى فوراً', en: 'Divert power to hospital now' },
+      effects: { oxygen: -20, sanity: 20 },
+    },
+    right: {
+      label: { ar: 'حافظ على إنتاج الأكسجين', en: 'Keep oxygen output steady' },
+      effects: { oxygen: 15, sanity: -20 },
+    },
+  },
+  {
+    id: 's11_179_depot',
+    character: 'marcus',
+    chapter: 4,
+    text: {
+      ar: 'مجموعة من السكان المسلحين استولوا على مخزن المؤن الرئيسي ويطالبون بحصص مضاعفة لعائلاتهم.',
+      en: 'A group of armed residents seized the main supply depot and demand double rations for their families.',
+    },
+    left: {
+      label: { ar: 'اقتحم المخزن بالقوة', en: 'Storm the depot by force' },
+      effects: { order: 20, resources: 10, sanity: -20 },
+    },
+    right: {
+      label: { ar: 'فاوضهم وتقاسم المخزون', en: 'Negotiate and share stocks' },
+      effects: { order: -15, resources: -15, sanity: 15 },
+    },
+  },
+  {
+    id: 's11_180_safe',
+    character: 'silas',
+    chapter: 4,
+    text: {
+      ar: 'عثرتُ على خزينة سرية تعود لمدير المشروع القديم؛ بداخلها سبائك ذهب وبطاريات ليثيوم عالية الكثافة!',
+      en: 'I found a secret safe belonging to the old project director; inside are gold bars and high-density lithium batteries!',
+    },
+    left: {
+      label: { ar: 'استخدم البطاريات لتعزيز الطاقة', en: 'Use batteries to boost power' },
+      effects: { oxygen: 20, resources: 10 },
+    },
+    right: {
+      label: { ar: 'وزّع الذهب لرفع معنويات الناس', en: 'Distribute gold to boost morale' },
+      effects: { resources: -10, sanity: 20 },
+    },
+  },
+  {
+    id: 's11_181_stimulants',
+    character: 'sara',
+    chapter: 4,
+    text: {
+      ar: 'الإرهاق الشديد يسبب نوبات إغماء متكررة بين الطيارين والمهندسين. نحتاج لصرف منشطات طبية قوية لهم.',
+      en: 'Extreme exhaustion is causing frequent blackouts among pilots and engineers. We need to administer strong stimulants.',
+    },
+    left: {
+      label: { ar: 'اصرف المنشطات رغم مخاطرها', en: 'Give stimulants despite risks' },
+      effects: { oxygen: 15, order: 15, sanity: -15 },
+    },
+    right: {
+      label: { ar: 'امنحهم 4 ساعات نوم إجبارية', en: 'Grant 4 hours mandatory sleep' },
+      effects: { oxygen: -10, order: -10, sanity: 15 },
+    },
+  },
+  {
+    id: 's11_182_valve',
+    character: 'kael',
+    chapter: 4,
+    text: {
+      ar: 'أحد صمامات التصريف الرئيسية علق في وضع الفتح، ويسحب كميات كبيرة من الهواء النقي نحو المحيط!',
+      en: 'A main exhaust valve is jammed open, sucking massive amounts of fresh air straight out into the ocean!',
+    },
+    left: {
+      label: { ar: 'فجّر الصمام لإغلاقه بالردم', en: 'Blast valve to seal with rubble' },
+      effects: { oxygen: 15, resources: -15 },
+    },
+    right: {
+      label: { ar: 'أرسل فريق لحام لغلقه يدوياً', en: 'Send welding team to seal manually' },
+      effects: { oxygen: 10, sanity: -15 },
+    },
+  },
+  {
+    id: 's11_183_current',
+    character: 'vance',
+    chapter: 4,
+    text: {
+      ar: 'تيار مائي دافئ يصعد من قاع الخندق بقوة هائلة! إذا ركبناه بالغواصات سنصل للسطح بنصف الوقت ونوفر الوقود.',
+      en: 'A warm thermal current is rising from the trench with massive force! Riding it halves ascent time and saves fuel.',
+    },
+    left: {
+      label: { ar: 'استغل التيار الصاعد فوراً', en: 'Ride the rising current now' },
+      effects: { oxygen: 15, resources: 15, sanity: -10 },
+    },
+    right: {
+      label: { ar: 'تجنبه، قد يحطم الغواصات', en: 'Avoid it, it could crush subs' },
+      effects: { oxygen: -10, order: 10 },
+    },
+  },
+  {
+    id: 's11_184_ritual',
+    character: 'noah',
+    chapter: 4,
+    text: {
+      ar: 'أتباعي جمعوا كل الرموز والوثائق القديمة ويريدون حرقها في الساحة كإعلان لبداية حياة جديدة.',
+      en: 'My followers gathered all old symbols and documents and want to burn them in the plaza to mark a new beginning.',
+    },
+    left: {
+      label: { ar: 'اسمح لهم بطقوس البداية الجديدة', en: 'Allow the new beginning ritual' },
+      effects: { order: -10, sanity: 20 },
+    },
+    right: {
+      label: { ar: 'امنع الحرق، الدخان سيلوث الهواء', en: 'Stop burning, smoke pollutes air' },
+      effects: { oxygen: 10, order: 15, sanity: -15 },
+    },
+  },
+  {
+    id: 's11_185_depthcharges',
+    character: 'thorne',
+    chapter: 4,
+    text: {
+      ar: 'سفن السطح بدأت بإسقاط قنابل أعماق عشوائية! القبة تهتز كأنها في وسط زلزال مدمر.',
+      en: 'Surface ships started dropping random depth charges! The dome is shaking as if caught in a devastating earthquake.',
+    },
+    left: {
+      label: { ar: 'أطفئ كل المحركات لتضليلهم', en: 'Shut all engines to fool sonar' },
+      effects: { oxygen: -15, order: 15, sanity: -10 },
+    },
+    right: {
+      label: { ar: 'أطلق بالونات تمويه معدنية', en: 'Launch metallic decoy balloons' },
+      effects: { oxygen: -5, resources: -15, order: 20 },
+    },
+  },
+  {
+    id: 's11_186_tunnel',
+    character: 'mira',
+    chapter: 4,
+    text: {
+      ar: 'اكتشفتُ نفقاً مائياً طبيعياً محفوراً في الجبل الصخري المجاور يقود للأعلى بعيداً عن رادارات السطح!',
+      en: 'I discovered a natural underwater tunnel carved in the adjacent rock mountain leading upward away from surface radars!',
+    },
+    left: {
+      label: { ar: 'اجعله مسار الهروب السري', en: 'Make it our secret escape route' },
+      effects: { order: 20, sanity: 15 },
+    },
+    right: {
+      label: { ar: 'أرسل غواصة استطلاع لفحصه أولاً', en: 'Send scout sub to check it first' },
+      effects: { oxygen: -10, resources: -10, order: 10 },
+    },
+  },
+  {
+    id: 's11_187_solopod',
+    character: 'elena',
+    chapter: 4,
+    text: {
+      ar: 'عثرتُ على مخطط هندسي يثبت وجود كبسولة نجاة فاخرة مخصصة للمُشرف وحده في قاع غرفة التحكم!',
+      en: 'I found a blueprint proving a luxury solo escape pod for the Overseer alone exists beneath the control room!',
+    },
+    left: {
+      label: { ar: 'فكّكها وحوّلها لقطع غيار للجميع', en: 'Dismantle into parts for everyone' },
+      effects: { resources: 15, sanity: 20 },
+    },
+    right: {
+      label: { ar: 'أبقها سراً كخطة طوارئ أخيرة', en: 'Keep it secret as a last resort' },
+      effects: { order: 10, sanity: -15 },
+    },
+  },
+  {
+    id: 's11_188_ultrasonic',
+    character: 'aris',
+    chapter: 4,
+    text: {
+      ar: 'طورتُ جهازاً يبعث ترددات فوق صوتية تهدئ الكائنات البحرية المفترسة وتجعلها تحمي غواصاتنا.',
+      en: 'I built a device emitting ultrasonic frequencies that calm predatory sea creatures and make them guard our subs.',
+    },
+    left: {
+      label: { ar: 'ثبّت الجهاز على كل الغواصات', en: 'Mount device on all subs' },
+      effects: { oxygen: -10, order: 20, sanity: 10 },
+    },
+    right: {
+      label: { ar: 'لا تعتمد على سلوك الوحوش', en: "Don't rely on monster behavior" },
+      effects: { oxygen: 5, order: -10 },
+    },
+  },
+  {
+    id: 's11_189_memorial',
+    character: 'mora',
+    chapter: 4,
+    text: {
+      ar: 'الأمهات يطلبن إقامة جدار تذكاري نكتب عليه أسماء كل من ضحوا بحياتهم منذ تأسيس القبة وحتى اليوم.',
+      en: 'Mothers ask to build a memorial wall inscribed with the names of everyone who sacrificed their lives since the dome began.',
+    },
+    left: {
+      label: { ar: 'انقش الأسماء على جدار الساحة', en: 'Engrave names on the plaza wall' },
+      effects: { resources: -10, sanity: 25 },
+    },
+    right: {
+      label: { ar: 'سنبنيه بعد أن نصل للسطح أحراراً', en: "We'll build it once free on the surface" },
+      effects: { order: 10, sanity: -10 },
+    },
+  },
 ];
