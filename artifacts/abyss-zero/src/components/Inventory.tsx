@@ -8,8 +8,8 @@ export function inventory(ar: boolean) {
       Icon: Gem,
       title: ar ? 'خاتم ساحرة البحر' : 'Sea Witch’s Ring',
       desc: ar
-        ? 'تمنحه ميرا. ينقذك مرة من الغرق أو نفاد الأكسجين ويعيد كل المؤشرات إلى 50٪.'
-        : 'Mira offers this ring. Once, it saves you from a fall or zero oxygen and restores all levels to 50%.',
+        ? 'قد يعرضه سيلاس أو ميرا. ينقذك مرة من الغرق أو نفاد الأكسجين ويعيد كل المؤشرات إلى 50٪.'
+        : 'Silas or Mira may offer it. Once, it saves you from a fall or zero oxygen and restores all levels to 50%.',
     },
     pact: {
       Icon: Handshake,

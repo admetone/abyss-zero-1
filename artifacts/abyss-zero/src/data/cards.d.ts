@@ -10,6 +10,7 @@ export interface Choice {
 }
 export interface Card {
   isOneTimeStory?: boolean;
+  opening?: boolean;
   final?: boolean;
   id: string;
   character: string;

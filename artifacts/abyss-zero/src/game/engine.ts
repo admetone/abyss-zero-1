@@ -29,7 +29,8 @@ export function pickCard(run: Run, completed: string[], random = Math.random) {
   const excluded = new Set([...run.playedInCurrentRun, ...completed]);
   const eligible = loadCards().filter(
     (c) =>
-      !(c.id === 'witch' && run.ring === 'consumed') &&
+      !([c.left, c.right].some((s) => s.item === 'ring') && run.ring !== 'absent') &&
+      (!c.opening || day === 1) &&
       !excluded.has(c.id) &&
       day >= (c.minDay ?? 1) &&
       (!c.requiredFlag || flags.includes(c.requiredFlag)) &&
@@ -37,6 +38,8 @@ export function pickCard(run: Run, completed: string[], random = Math.random) {
   );
   const finale = eligible.find((c) => c.final);
   if (finale) return finale.id;
+  const opening = eligible.find((c) => c.opening);
+  if (opening) return opening.id;
   const normal = eligible.filter((c) => c.chapter === chapter);
   let pool = normal.length ? normal : eligible;
   const critical = STAT_KEYS.filter((k) => stats[k] <= 20 || stats[k] >= 80);
@@ -126,3 +129,11 @@ export function applyChoice(run: Run, side: Side, completed: string[] = []): Run
   return result.ending ? result : draw(result, completed);
 }
 export const daysSurvived = (run: Run) => run.day - 1;
+
+/** Flags that survive death: "legacy:" ones, and those set by one-time story cards, which never return. */
+export function keptFlags(flags: string[]) {
+  const story = loadCards()
+    .filter((c) => c.isOneTimeStory)
+    .flatMap((c) => [c.setsFlag, c.left.setsFlag, c.right.setsFlag]);
+  return flags.filter((f) => f.startsWith('legacy:') || story.includes(f));
+}

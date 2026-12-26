@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { STORIES, storyIds } from '@/data/endings';
-import { getCard, activate, draw, resolve, emptyItems } from './engine';
+import { keptFlags, getCard, activate, draw, resolve, emptyItems } from './engine';
 import { translations, type Lang, type TKey } from '@/data/translations';
 import type { EndingId } from '@/data/endings';
 import { applyChoice, createRun, daysSurvived, type Run, type Side } from './engine';
@@ -100,7 +100,7 @@ export function useGame() {
       swipes: s.swipes + Number(swiped),
       met: card ? [...new Set([...s.met, card.character])] : s.met,
       completed: card?.isOneTimeStory ? [...new Set([...s.completed, card.id])] : s.completed,
-      legacyFlags: [...new Set([...s.legacyFlags, ...run.flags.filter((f) => f.startsWith('legacy:'))])],
+      legacyFlags: [...new Set([...s.legacyFlags, ...keptFlags(run.flags)])],
       best: Math.max(s.best, days),
       isNewBest: days > s.best || s.isNewBest,
       endings: run.ending ? [...new Set([...s.endings, run.ending])] : s.endings,

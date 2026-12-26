@@ -9,6 +9,7 @@ import {
   activate,
   createRun,
   pickCard,
+  keptFlags,
   resolve,
   STAT_KEYS,
   type Run,
@@ -35,6 +36,12 @@ assert.deepEqual(ring.stats, start.stats);
 assert.equal(applyChoice({ ...start, cardId: 'fall' }, 'right').ending, 'ocean');
 assert.equal(resolve({ ...start, stats: { ...start.stats, oxygen: 0 }, ring: 'ready' }).ring, 'consumed');
 assert.equal(createRun([], [], true).ring, 'consumed');
+assert.equal(start.cardId, 's3_welcome');
+assert.notEqual(createRun([], ['s3_welcome']).cardId, 's3_welcome');
+const log = applyChoice(start, 'right');
+assert.deepEqual(keptFlags(log.flags).sort(), ['awakened', 'read_death_log']);
+for (const side of ['left', 'right'] as const)
+  assert.equal(applyChoice({ ...start, cardId: 's3_ring' }, side).ring, 'ready');
 const active = activate({ ...start, pact: 'ready' });
 assert.equal(active.stats.sanity, 25);
 assert.equal(active.pact, 'ACTIVE');
@@ -47,7 +54,7 @@ for (const order of [0, 100]) {
 const critical = { ...start, stats: { ...start.stats, order: 20 } };
 for (const roll of [0.39999, 0.4]) {
   const values = [roll, 0];
-  const c = getCard(pickCard(critical, [], () => values.shift()!));
+  const c = getCard(pickCard(critical, ['s3_welcome'], () => values.shift()!));
   assert.equal((c.left.effects.order ?? 0) > 0 || (c.right.effects.order ?? 0) > 0, roll < 0.4);
 }
 let seed = 1299;
