@@ -63,6 +63,8 @@ for (const side of ['left', 'right'] as const)
   assert(
     keptFlags(applyChoice({ ...start, cardId: 's4_signal' }, side).flags).includes('chapter_3_unlocked'),
   );
+assert.equal(applyChoice({ ...start, cardId: 's5_bomb' }, 'right').ending, 'ocean');
+assert.equal(applyChoice({ ...start, cardId: 's5_bomb', ring: 'ready' }, 'right').ring, 'consumed');
 const active = activate({ ...start, pact: 'ready' });
 assert.equal(active.stats.sanity, 25);
 assert.equal(active.pact, 'ACTIVE');

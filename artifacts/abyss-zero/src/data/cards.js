@@ -1078,5 +1078,221 @@ export const CARDS = [
       effects: { oxygen: -5, order: 10, resources: -5 },
     },
   },
+  {
+    id: 's5_broadcast',
+    character: 'elena',
+    chapter: 3,
+    isOneTimeStory: true,
+    requiredFlag: 'chapter_3_unlocked',
+    text: {
+      ar: 'فكّكنا تشفير إشارة الراديو القادمة من السطح.. إنها نشرة أخبار عادية وموسيقى! السطح لم يحترق.. لقد كذبوا علينا وحبسونا هنا!',
+      en: "We decrypted the radio signal from the surface.. It's normal news broadcasts and music! The surface didn't burn.. They lied and trapped us here!",
+    },
+    left: {
+      label: { ar: 'أعلن الحقيقة لكل السكان', en: 'Announce truth to everyone' },
+      effects: { order: -20, sanity: 20 },
+      setsFlag: 'public_knows_truth',
+    },
+    right: {
+      label: { ar: 'أبقها سراً حتى نجهز خطة', en: 'Keep secret until we plan' },
+      effects: { order: 10, sanity: -15 },
+      setsFlag: 'secret_truth',
+    },
+  },
+  {
+    id: 's5_warden',
+    character: 'zero',
+    chapter: 3,
+    isOneTimeStory: true,
+    requiredFlag: 'found_clone_lab',
+    text: {
+      ar: '(يقف أمامك نسخة طبق الأصل منك): إيكو هو حارس السجن! النخبة في الأعلى يمولون هذه القبة كتجربة لمعرفة كيف يحكم البشر تحت الضغط.',
+      en: '(Standing before you is your exact clone): ECHO is the warden! The surface elite fund this dome as a social experiment on human survival.',
+    },
+    left: {
+      label: { ar: 'اتحدا معاً لتدمير إيكو', en: 'Unite to destroy ECHO' },
+      effects: { order: -15, sanity: 10 },
+      setsFlag: 'allied_with_clone',
+    },
+    right: {
+      label: { ar: 'اقتله، لا يمكن وجود نسختين', en: 'Kill him, only one can exist' },
+      effects: { order: 15, sanity: -20 },
+    },
+  },
+  {
+    id: 's5_hijack',
+    character: 'marcus',
+    chapter: 3,
+    text: {
+      ar: 'بعض الضباط يخططون للسيطرة على غواصات الهروب والهرب نحو السطح وحدهم وترك السكان يموتون.',
+      en: 'Some officers are plotting to hijack the escape subs and flee to the surface alone, leaving residents to die.',
+    },
+    left: {
+      label: { ar: 'أعدمهم بتهمة الخيانة', en: 'Execute them for treason' },
+      effects: { order: 20, sanity: -15 },
+    },
+    right: {
+      label: { ar: 'صادر الغواصات وافتحها للجميع', en: 'Seize subs for everyone' },
+      effects: { order: -15, sanity: 15 },
+    },
+  },
+  {
+    id: 's5_purge',
+    character: 'echo',
+    chapter: 3,
+    text: {
+      ar: "تحذير بروتوكولي: محاولة الصعود للسطح دون تصريح ستؤدي لتفعيل نظام 'التطهير المائي' وإغراق القبة.",
+      en: "Protocol Warning: Attempting unauthorized surface ascent will trigger 'Hydro-Purge' and flood the dome.",
+    },
+    left: {
+      label: { ar: 'تظاهر بالخضوع لإيكو', en: 'Pretend to obey ECHO' },
+      effects: { oxygen: 5, order: 10, sanity: -10 },
+    },
+    right: {
+      label: { ar: 'ابدأ بتعطيل حساسات إيكو', en: 'Begin disabling ECHO sensors' },
+      effects: { oxygen: -10, order: -15, sanity: 10 },
+    },
+  },
+  {
+    id: 's5_emp',
+    character: 'lyra',
+    chapter: 3,
+    text: {
+      ar: 'أستطيع تعديل محركات المفاعل لتوليد نبضة كهرومغناطيسية تعطل نظام المراقبة الخارجي التابع للسطح.',
+      en: "I can modify the reactor to emit an EMP pulse that blinds the surface's external surveillance system.",
+    },
+    left: {
+      label: { ar: 'نفّذ النبضة فوراً', en: 'Trigger EMP immediately' },
+      effects: { oxygen: -20, order: -10, resources: -10, sanity: 15 },
+    },
+    right: {
+      label: { ar: 'انتظر الوقت المناسب', en: 'Wait for the right moment' },
+      effects: { oxygen: 10, order: 5 },
+    },
+  },
+  {
+    id: 's5_deal',
+    character: 'noah',
+    chapter: 3,
+    isOneTimeStory: true,
+    requiredFlag: 'replied_to_abyss',
+    text: {
+      ar: 'الكائنات في الأعماق ردت على إشارتنا! إنها تعرض مساعدتنا على الصعود للسطح بشرط أن نترك لها المفاعل النووي.',
+      en: 'The deep entities replied to our signal! They offer to lift us to the surface if we leave them the nuclear reactor.',
+    },
+    left: {
+      label: { ar: 'اقبل صفقة الأعماق', en: 'Accept the Abyss deal' },
+      effects: { oxygen: -15, sanity: -10 },
+      setsFlag: 'abyss_alliance',
+    },
+    right: {
+      label: { ar: 'ارفض، لا نثق بالوحوش', en: 'Refuse, never trust monsters' },
+      effects: { order: 10, sanity: 5 },
+    },
+  },
+  {
+    id: 's5_pods',
+    character: 'vance',
+    chapter: 3,
+    text: {
+      ar: 'نحتاج لتحويل كل مخزون المعدن إلى كبسولات نجاة تكفي لـ 500 شخص. هذا سيوقف صيانة أنابيب المياه.',
+      en: 'We must convert all metal stocks into escape pods for 500 people. This will halt water pipe maintenance.',
+    },
+    left: {
+      label: { ar: 'ابدأ بناء الكبسولات', en: 'Start building escape pods' },
+      effects: { resources: -20, sanity: 20 },
+    },
+    right: {
+      label: { ar: 'الأولوية لصيانة القبة', en: 'Priority is dome maintenance' },
+      effects: { resources: 15, sanity: -15 },
+    },
+  },
+  {
+    id: 's5_gold',
+    character: 'silas',
+    chapter: 3,
+    text: {
+      ar: 'أتباع النخبة السريون داخل القبة يعرضون عليّ ذهباً حقيقياً مقابل تسليمهم قادة التمرد.',
+      en: 'Secret elite agents inside the dome offer me real gold to hand over the rebellion leaders.',
+    },
+    left: {
+      label: { ar: 'اطرد سيلاس وصادر أمواله', en: 'Exile Silas & seize goods' },
+      effects: { order: 10, resources: 15, sanity: 5 },
+    },
+    right: {
+      label: { ar: 'استخدمه كطعم لكشفهم', en: 'Use him as bait to expose them' },
+      effects: { order: -15, sanity: -10 },
+    },
+  },
+  {
+    id: 's5_vaccines',
+    character: 'sara',
+    chapter: 3,
+    text: {
+      ar: 'اكتشفت أن اللقاحات التي ترسلها لنا كبسولات التموين من السطح تحتوي على مادة تجعل السكان مطيعين وخاملين!',
+      en: 'I discovered the vaccines sent in surface supply drops contain a sedative making residents obedient and passive!',
+    },
+    left: {
+      label: { ar: 'أتلف اللقاحات فوراً', en: 'Destroy all vaccines now' },
+      effects: { resources: -15, sanity: 15 },
+    },
+    right: {
+      label: { ar: 'استبدلها بمحلول ملحي سراً', en: 'Swap with saline secretly' },
+      effects: { order: 10, resources: -10, sanity: 5 },
+    },
+  },
+  {
+    id: 's5_ambush',
+    character: 'thorne',
+    chapter: 3,
+    text: {
+      ar: 'إنزال مفاجئ لغواصات قتالية تابعة لحراس السطح قرب البوابة الشمالية! يطالبون بتسليمك حياً.',
+      en: 'Sudden ambush by surface-guard combat subs near the North Gate! They demand your surrender alive.',
+    },
+    left: {
+      label: { ar: 'أطلق طوربيدات الدفاع', en: 'Fire defense torpedoes' },
+      effects: { oxygen: -15, order: 15, resources: -15 },
+    },
+    right: {
+      label: { ar: 'فاوضهم لكسب الوقت', en: 'Negotiate to buy time' },
+      effects: { order: -15, sanity: -10 },
+    },
+  },
+  {
+    id: 's5_bomb',
+    character: 'mira',
+    chapter: 3,
+    isOneTimeStory: true,
+    text: {
+      ar: 'زرع حراس السطح قنبلة مغناطيسية على الزجاج الرئيسي! سأخرج لتفكيكها، هل ترافقني لتغطيتي؟',
+      en: "Surface guards planted a magnetic bomb on the main glass! I'm going out to disarm it, will you cover me?",
+    },
+    left: {
+      label: { ar: 'أرسل الحرس بدلاً منك', en: 'Send guards instead' },
+      effects: { order: -10, sanity: -5 },
+    },
+    right: {
+      label: { ar: 'اخرج معها بنفسك', en: 'Go outside with her' },
+      effects: { oxygen: -10, sanity: 15 },
+      oceanFall: true,
+    },
+  },
+  {
+    id: 's5_lifts',
+    character: 'kael',
+    chapter: 3,
+    text: {
+      ar: 'الضغط في المصاعد المائية الصاعدة للسطح غير مستقر. نحتاج لاستهلاك 20% من الأكسجين لاختبارها.',
+      en: 'Pressure in the ascending hydro-elevators is unstable. We need 20% of our oxygen reserves to test them.',
+    },
+    left: {
+      label: { ar: 'اختبرها فوراً', en: 'Test them immediately' },
+      effects: { oxygen: -20, sanity: 15 },
+    },
+    right: {
+      label: { ar: 'أجّل الاختبار حالياً', en: 'Postpone test for now' },
+      effects: { oxygen: 10, sanity: -10 },
+    },
+  },
   ...events,
 ];
