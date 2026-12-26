@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Abyss Zero",
+  "short_name": "Abyss Zero",
+  "description": "أبقِ المحطة الأخيرة حيّة في قاع البحر. Keep the last station alive at the bottom of the sea.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050b14",
+  "theme_color": "#050b14",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "25iJW6TyoFNeuPZQpc8DZ"
+uri = "file://artifacts/abyss-zero/dist/abyss-zero-android-web.zip"
+type = "unspecified"
+title = "Abyss Zero – Android packaging files"
+description = "Production web build with manifest and icons (zip, 17 MB). Not an APK."
+logical_id = "91518f54-37fb-420f-981c-d03c4557edf8"
+content_hash = "sha256:29667cd8cee27bc09e536ca3cc108e75f2be5e52161d2b19f627265914b58928"
+size = 17231901
+mtime_ms = 1798313483257
+storage_uri = "gcs://replit-rams-assets-kira/rams/assets/repl:8c0130be-16af-4d52-82fd-f8661344bef2/91518f54-37fb-420f-981c-d03c4557edf8/58fb3ab2-4277-46b7-94f8-5b6d462bd331"
+storage_version_token = "1798313498964546"
+content_type = "application/octet-stream"
