@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Abyss Zero"
+description = "A mobile-first bilingual (Arabic/English) card-swiping survival strategy game set in a deep-sea sci-fi station. Static, frontend-only, with progress saved in localStorage."
+version = "1.0.0"
+id = "artifacts/abyss-zero"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22896
+
+[services.development]
+run = "pnpm --filter @workspace/abyss-zero run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/abyss-zero", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/abyss-zero/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22896"
+BASE_PATH = "/"

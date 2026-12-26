@@ -1,0 +1,74 @@
+import { useState } from 'react';
+import { motion, MotionConfig } from 'framer-motion';
+import { Settings } from 'lucide-react';
+import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+import '@fontsource/ibm-plex-sans-arabic/arabic-500.css';
+import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
+import '@fontsource/ibm-plex-sans-arabic/latin-400.css';
+import '@fontsource/ibm-plex-sans-arabic/latin-500.css';
+import '@fontsource/ibm-plex-sans-arabic/latin-600.css';
+import '@fontsource-variable/reem-kufi';
+import '@fontsource/michroma';
+import { Sea, type View } from '@/components/Sea';
+import { SettingsDialog } from '@/components/SettingsDialog';
+import { isCritical } from '@/components/Tank';
+import { getChapter, STAT_KEYS } from '@/game/engine';
+import { useGame } from '@/game/useGame';
+import { GameOverScreen } from '@/screens/GameOverScreen';
+import { GameScreen } from '@/screens/GameScreen';
+import { MenuScreen } from '@/screens/MenuScreen';
+
+function App() {
+  const game = useGame();
+  const { run, runNumber, t } = game;
+  const [inGame, setInGame] = useState(false);
+  const [settings, setSettings] = useState(false);
+
+  const view: View = !inGame || !run ? 'menu' : run.ending ? 'over' : 'play';
+  const toMenu = () => {
+    setSettings(false);
+    setInGame(false);
+  };
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <Sea
+        view={view}
+        depth={run?.day ?? 0}
+        chapter={run ? getChapter(run.day).id : 1}
+        alarm={view === 'over' || (view === 'play' && !!run && STAT_KEYS.some((k) => isCritical(run.stats[k])))}
+      />
+      <div className="column">
+        <motion.div key={`${view}-${runNumber}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }}>
+          {view === 'menu' && <MenuScreen game={game} onPlay={() => setInGame(true)} />}
+          {view === 'play' && run && <GameScreen game={game} run={run} paused={settings} />}
+          {view === 'over' && run?.ending && <GameOverScreen game={game} run={run} ending={run.ending} onMenu={toMenu} />}
+        </motion.div>
+        <button
+          type="button"
+          className="icon-btn gear"
+          aria-label={t('settings')}
+          onClick={() => {
+            game.sfx('click');
+            setSettings(true);
+          }}
+          data-testid="button-settings"
+        >
+          <Settings size={23} strokeWidth={1.7} />
+        </button>
+      </div>
+      <SettingsDialog
+        game={game}
+        open={settings}
+        onClose={() => setSettings(false)}
+        onMenu={view === 'menu' ? undefined : toMenu}
+        onReset={() => {
+          game.resetProgress();
+          toMenu();
+        }}
+      />
+    </MotionConfig>
+  );
+}
+
+export default App;
