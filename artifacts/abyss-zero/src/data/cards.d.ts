@@ -19,6 +19,8 @@ export interface Card {
   character: string;
   chapter: number;
   minDay?: number;
+  drawChance?: number;
+  chapterOnly?: boolean;
   requiredFlag?: string;
   setsFlag?: string;
   once?: boolean;

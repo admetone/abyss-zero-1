@@ -169,6 +169,7 @@ export function GameScreen({ game, run, paused }: GameScreenProps) {
             hint={run.day === 1 ? t('swipeHint') : null}
             lean={lean}
             onSide={setSide}
+            onSwipe={() => game.sfx('swipe')}
             onChoose={game.choose}
             handle={handle}
           />

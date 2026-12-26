@@ -1189,3 +1189,94 @@ html[lang='ar'] .modal header h2 {
     animation: none;
   }
 }
+
+/* Story guide */
+.menu-guides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.menu-guides .codex-open {
+  flex-wrap: wrap;
+  align-content: center;
+  column-gap: 5px;
+  row-gap: 2px;
+  font-size: 13px;
+  padding: 7px 3px;
+  border: 1px solid var(--hairline);
+}
+.menu-guides .codex-open b {
+  margin: 0;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.menu-guides .codex-open:hover,
+.objectives-button:hover {
+  border-color: var(--cyan);
+}
+.modal .objectives-button {
+  margin-top: 12px;
+  border: 1px solid var(--hairline);
+}
+.objectives progress {
+  display: block;
+  width: 100%;
+  height: 5px;
+  accent-color: var(--cyan);
+  margin: 5px 0 10px;
+}
+.objectives li {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  align-items: flex-start;
+  line-height: 1.5;
+  text-align: start;
+}
+.objectives li + li {
+  border-block-start: 1px solid var(--hairline);
+}
+.objectives svg {
+  margin-top: 3px;
+  flex: none;
+  color: var(--silt);
+}
+.objectives strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+.objectives small {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--silt);
+}
+.objectives:lang(ar) li {
+  line-height: 1.7;
+}
+.objectives:lang(ar) small {
+  font-size: 14px;
+}
+.objectives li[data-done='true'] :is(svg, small) {
+  color: #65efc5;
+}
+.tank-water,
+.tank-water > div {
+  will-change: transform;
+}
+
+.objectives progress::-webkit-progress-bar {
+  background: var(--hairline);
+  border-radius: 5px;
+}
+.objectives progress::-webkit-progress-value {
+  background: var(--cyan);
+  border-radius: 5px;
+}
+.objectives progress {
+  appearance: none;
+  background: var(--hairline);
+  border: 0;
+  border-radius: 5px;
+}

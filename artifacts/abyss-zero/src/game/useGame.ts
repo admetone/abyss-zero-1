@@ -100,7 +100,8 @@ export function useGame() {
     const card = swiped && save.run ? getCard(save.run.cardId) : null;
     const days = daysSurvived(run);
     const death = !!run.ending && !(run.ending in STORIES);
-    sfx(death ? 'gameover' : run.ending ? 'victory' : swiped ? 'swipe' : 'click');
+    if (run.ending) sfx(death ? 'gameover' : 'victory');
+    else if (!swiped) sfx('click');
     setSave((s) => ({
       ...s,
       run,

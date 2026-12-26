@@ -3,6 +3,7 @@ import { loadCards, saveCard, exportCards } from '../services/dataService';
 import { CHARACTERS } from '../data/characters';
 import { storyIds } from '../data/endings';
 import {
+  previewChoice,
   getChapter,
   getCard,
   applyChoice,
@@ -14,8 +15,9 @@ import {
   STAT_KEYS,
   type Run,
 } from './engine';
+import { objectiveProgress, objectives } from '../data/objectives';
 const cards = loadCards();
-assert.equal(cards.length, 201);
+assert.equal(cards.length, 205);
 assert.equal(new Set(cards.map((x) => x.id)).size, cards.length);
 assert.equal(new Set(cards.map((x) => x.character)).size, 15);
 for (const c of cards) {
@@ -27,6 +29,57 @@ assert.deepEqual(
   [1, 1, 2, 2, 3, 3, 4],
 );
 const start = createRun([]);
+// Each rare card gets its own slice of the same draw, even across chapters.
+const fixedRoll = (day: number, roll: number, completed: string[] = []) =>
+  pickCard({ ...start, day }, completed, () => roll);
+assert.notEqual(fixedRoll(24, 0), 's3_ring');
+assert.equal(fixedRoll(25, 0), 's3_structure');
+assert.equal(fixedRoll(25, 0.04999, ['s3_structure']), 's3_ring');
+assert.notEqual(fixedRoll(26, 0.05), 's3_ring');
+assert.notEqual(fixedRoll(27, 0.05), 's3_pact');
+assert.equal(fixedRoll(28, 0.05), 's3_pact');
+assert.notEqual(fixedRoll(34, 0.16), 's4_grimoire');
+const rolls = Array.from({ length: 100 }, (_, i) => fixedRoll(35, (i + 0.5) / 100));
+for (const [id, count] of Object.entries({ s3_ring: 5, s3_pact: 10, s4_grimoire: 10, riddle_2: 8 }))
+  assert.equal(rolls.filter((x) => x === id).length, count);
+for (const [i, day] of [2, 26, 51, 81].entries()) {
+  const id = `riddle_${i + 1}`;
+  const retired = ['s3_ring', 's3_pact', 's4_grimoire'];
+  assert.equal(fixedRoll(day, 0.07999, retired), id);
+  assert.notEqual(fixedRoll(day, 0.08, retired), id);
+  assert.equal(getCard(id).isOneTimeStory, false);
+  assert.notEqual(
+    pickCard({ ...start, day, playedInCurrentRun: [id] }, retired, () => 0),
+    id,
+  );
+  for (const side of ['left', 'right'] as const) {
+    const correct = ['right', 'left', 'left', 'right'][i] === side;
+    const result = applyChoice({ ...start, day, cardId: id }, side);
+    assert.deepEqual(Object.values(result.stats), Array(4).fill(correct ? 60 : 40));
+  }
+}
+const flags = objectives.slice(0, 6).map((x) => x[0]);
+assert.deepEqual(objectiveProgress([], [], 0), Array(7).fill(false));
+assert.deepEqual(objectiveProgress(keptFlags(flags), [], 1), Array(7).fill(true));
+assert.deepEqual(objectiveProgress([], ['read_death_log'], 0), [
+  true,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+]);
+assert.deepEqual(
+  ['s3_welcome', 's3_sky', 's3_reactor', 's3_crack', 'riddle_1'].map(
+    (id) => previewChoice(id, 'left').length,
+  ),
+  [0, 1, 2, 3, 4],
+);
+assert.deepEqual(
+  previewChoice('s3_reactor', 'left').map((p) => p.big),
+  [true, false],
+);
 for (const k of STAT_KEYS)
   for (const n of [0, 100])
     assert.equal(resolve({ ...start, stats: { ...start.stats, [k]: n } }).ending, k + (n ? '_high' : '_low'));
@@ -88,7 +141,7 @@ for (const order of [0, 100]) {
 }
 const critical = { ...start, stats: { ...start.stats, order: 20 } };
 for (const roll of [0.39999, 0.4]) {
-  const values = [roll, 0];
+  const values = [0.99, roll, 0]; // no rare draw, then rescue roll and selection
   const c = getCard(pickCard(critical, ['s3_welcome'], () => values.shift()!));
   assert.equal((c.left.effects.order ?? 0) > 0 || (c.right.effects.order ?? 0) > 0, roll < 0.4);
 }

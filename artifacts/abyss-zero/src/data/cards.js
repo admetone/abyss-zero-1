@@ -4,6 +4,7 @@
  * id            unique string
  * character     key in characters.js
  * chapter       1-4; the card appears once that chapter has started
+ * drawChance    absolute chance per eligible random draw; chapterOnly limits it to this chapter
  * minDay        optional; earliest day
  * requiredFlag  optional; card appears only if the flag is set
  * setsFlag      optional; set when either choice is taken (or put it on one choice)
@@ -20,6 +21,24 @@ export const CHAPTERS = [
   { id: 3, minDay: 51, title: { ar: 'كذبة السطح', en: 'The Surface Lie' } },
   { id: 4, minDay: 81, title: { ar: 'حساب الأعماق', en: 'Abyssal Reckoning' } },
 ];
+
+function riddle(chapter, character, ar, en, left, right, correct) {
+  const answer = ([ar, en], side) => {
+    const delta = side === correct ? 10 : -10;
+    return { label: { ar, en }, effects: { oxygen: delta, order: delta, resources: delta, sanity: delta } };
+  };
+  return {
+    id: `riddle_${chapter}`,
+    chapter,
+    character,
+    isOneTimeStory: false,
+    drawChance: 0.08,
+    chapterOnly: true,
+    text: { ar, en },
+    left: answer(left, 'left'),
+    right: answer(right, 'right'),
+  };
+}
 
 export const CARDS = [
   {
@@ -154,6 +173,8 @@ export const CARDS = [
     character: 'silas',
     chapter: 1,
     isOneTimeStory: true,
+    minDay: 25,
+    drawChance: 0.05,
     text: {
       ar: "لدي بضاعة مهربة من سفينة غارقة.. 'خاتم ساحرة البحر'، يقال إنه ينقذ حامله من الغرق في الأعماق.",
       en: "I smuggled something from a sunken wreck.. the 'Sea Witch's Ring'. Legends say it saves its bearer from drowning.",
@@ -276,7 +297,8 @@ export const CARDS = [
     character: 'envoy',
     chapter: 1,
     isOneTimeStory: true,
-    minDay: 12,
+    minDay: 28,
+    drawChance: 0.1,
     text: {
       ar: 'نحن الثلاثة نراقبك من الظلال. خذ هذا الميثاق؛ إذا تمرد شعبك أو طغى حرسك، سنعيد النظام.. مقابل روح واحدة.',
       en: 'We Three watch you from the shadows. Take this Pact; if your people rebel or guards turn tyrants, we restore order.. for one soul.',
@@ -514,6 +536,8 @@ export const CARDS = [
     character: 'elena',
     chapter: 2,
     isOneTimeStory: true,
+    minDay: 35,
+    drawChance: 0.1,
     text: {
       ar: "وجدنا داخل كبسولة قديمة كتاباً بجلد أسود يسمى 'كتاب العرافة الأسود'. صفحاته تتنبأ بنتيجة أي قرار قبل اتخاذه!",
       en: "Inside an old capsule we found a black leather book called 'The Black Grimoire'. Its pages predict any choice's outcome!",
@@ -3515,4 +3539,40 @@ export const CARDS = [
       effects: { oxygen: 10, order: 10, resources: 10, sanity: 10 },
     },
   },
+  riddle(
+    1,
+    'zero',
+    'أملك مدناً بلا بيوت، وجبالاً بلا أشجار، ومياهاً بلا أسماك. ما أنا؟',
+    'I have cities without houses, mountains without trees, and water without fish. What am I?',
+    ['الحلم', 'A dream'],
+    ['الخريطة', 'A map'],
+    'right',
+  ),
+  riddle(
+    2,
+    'elena',
+    'كلما أخذتَ مني أكثر، كبرتُ أكثر. ما أنا؟',
+    'The more you take from me, the bigger I get. What am I?',
+    ['الحفرة', 'A hole'],
+    ['الظلام', 'Darkness'],
+    'left',
+  ),
+  riddle(
+    3,
+    'zero',
+    'أتكلم بلا فم، وأسمع بلا أذنين، وأعود مع الريح. ما أنا؟',
+    'I speak without a mouth, hear without ears, and return with the wind. What am I?',
+    ['الصدى', 'An echo'],
+    ['الماء', 'Water'],
+    'left',
+  ),
+  riddle(
+    4,
+    'elena',
+    'شيء يخصك وحدك، لكن الآخرين يستخدمونه أكثر منك. ما هو؟',
+    'It belongs only to you, yet others use it more than you do. What is it?',
+    ['وقتك', 'Your time'],
+    ['اسمك', 'Your name'],
+    'right',
+  ),
 ];

@@ -28,6 +28,7 @@ interface PlayCardProps {
   /** Mirrors this card's drag offset for the tanks. */
   lean: MotionValue<number>;
   onSide: (side: Side | null) => void;
+  onSwipe: () => void;
   onChoose: (side: Side) => void;
   handle: Ref<CardHandle>;
 }
@@ -40,7 +41,7 @@ const HOME = { type: 'spring', stiffness: 260, damping: 21, mass: 0.9 } as const
  * Everything here is physical: x < 0 is the player's left in both languages.
  * Mount with a fresh `key` for every day.
  */
-export function PlayCard({ card, lang, hint, lean, onSide, onChoose, handle }: PlayCardProps) {
+export function PlayCard({ card, lang, hint, lean, onSide, onChoose, onSwipe, handle }: PlayCardProps) {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const rotate = useTransform(x, [-300, 300], [-15, 15]);
@@ -80,12 +81,13 @@ export function PlayCard({ card, lang, hint, lean, onSide, onChoose, handle }: P
   const commit = (to: Side) => {
     if (gone.current) return;
     gone.current = true;
+    onSwipe();
     motionRef.current?.stop();
     lean.set(0);
     onSide(null);
-    const distance = window.innerWidth / 2 + 320;
+    const distance = window.innerWidth / 2 + 260;
     motionRef.current = animate(x, to === 'left' ? -distance : distance, {
-      duration: reduced ? 0.01 : 0.34,
+      duration: reduced ? 0.01 : 0.26,
       ease: [0.35, 0.1, 0.75, 0.7],
       onComplete: () => chooseRef.current(to),
     });

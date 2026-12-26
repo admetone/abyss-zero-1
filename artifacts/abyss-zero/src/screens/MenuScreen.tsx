@@ -1,3 +1,4 @@
+import { Objectives } from '@/components/Objectives';
 import { Codex } from '@/components/Codex';
 import { useState } from 'react';
 import { storyIds } from '@/data/endings';
@@ -37,7 +38,10 @@ export function MenuScreen({ game, onPlay }: MenuScreenProps) {
       </div>
 
       <div className="menu-foot">
-        <Codex game={game} />
+        <div className="menu-guides">
+          <Objectives game={game} />
+          <Codex game={game} />
+        </div>
         <div className="menu-record">
           <div>
             <small>{t('bestRecord')}</small>

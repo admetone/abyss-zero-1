@@ -1,3 +1,4 @@
+import { Objectives } from './Objectives';
 import { Admin } from './Admin';
 import { useState } from 'react';
 import type { useGame } from '@/game/useGame';
@@ -60,6 +61,7 @@ export function SettingsDialog({ game, open, onClose, onMenu, onReset }: Setting
           <i aria-hidden="true" />
         </button>
       </div>
+      <Objectives game={game} />
       <div className="reset">
         {asking ? (
           <div role="alert">

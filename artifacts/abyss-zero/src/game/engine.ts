@@ -1,4 +1,4 @@
-import { loadCards, CHAPTERS } from '@/services/dataService';
+import { loadCards, lookupCard, CHAPTERS } from '@/services/dataService';
 import type { Card, StatKey } from '@/data/cards';
 import type { EndingId } from '@/data/endings';
 export const STAT_KEYS: StatKey[] = ['oxygen', 'order', 'resources', 'sanity'];
@@ -20,7 +20,7 @@ export interface Run extends ReturnType<typeof emptyItems> {
   ending: EndingId | null;
   notice?: 'ring' | 'pact' | 'activated';
 }
-export const getCard = (id: string): Card => loadCards().find((c) => c.id === id)!;
+export const getCard = (id: string): Card => lookupCard(id)!;
 export const getChapter = (day: number) =>
   [...CHAPTERS].reverse().find((c) => day >= c.minDay) ?? CHAPTERS[0];
 /** A spent pact can be offered again; a lost ring cannot. */
@@ -42,12 +42,24 @@ export function pickCard(run: Run, completed: string[], random = Math.random) {
       !followUps.has(c.id) &&
       day >= (c.minDay ?? 1) &&
       (!c.requiredFlag || flags.includes(c.requiredFlag)) &&
-      c.chapter <= chapter,
+      (c.chapterOnly ? c.chapter === chapter : c.chapter <= chapter),
   );
   const opening = eligible.find((c) => c.opening || c.forcedDay === day);
   if (opening) return opening.id;
-  const normal = eligible.filter((c) => c.chapter === chapter);
-  let pool = normal.length ? normal : eligible;
+  // Disjoint probability intervals keep each rare card's chance independent of deck size.
+  // Roll before chapter preference so late Chapter 1 artifacts remain reachable.
+  const rare = eligible.filter((c) => c.drawChance !== undefined);
+  if (rare.length) {
+    const roll = random();
+    let threshold = 0;
+    for (const card of rare) {
+      threshold += Math.round(card.drawChance! * 10000);
+      if (roll < threshold / 10000) return card.id;
+    }
+  }
+  const ordinary = eligible.filter((c) => c.drawChance === undefined);
+  const normal = ordinary.filter((c) => c.chapter === chapter);
+  let pool = normal.length ? normal : ordinary;
   const critical = STAT_KEYS.filter((k) => stats[k] <= 20 || stats[k] >= 80);
   if (critical.length && random() < 0.4) {
     const rescue = pool.filter((c) =>
@@ -84,7 +96,7 @@ export function previewChoice(cardId: string, side: Side) {
   return STAT_KEYS.filter((k) => effects[k]).map((key) => ({
     key,
     delta: effects[key]!,
-    big: Math.abs(effects[key]!) >= 12,
+    big: Math.abs(effects[key]!) >= 15,
   }));
 }
 export function resolve(input: Run, fall = false) {
