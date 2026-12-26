@@ -10,7 +10,14 @@ function load() {
 }
 let edits = load();
 export function loadCards() {
-  return [...new Map([...CARDS, ...Object.values(edits)].map((c) => [c.id, c])).values()];
+  return [
+    ...new Map(
+      [
+        ...CARDS,
+        ...Object.values(edits).filter((e) => e.id.startsWith('custom_') || CARDS.some((c) => c.id === e.id)),
+      ].map((c) => [c.id, c]),
+    ).values(),
+  ];
 }
 export function saveCard(card) {
   const next = { ...edits, [card.id]: card };

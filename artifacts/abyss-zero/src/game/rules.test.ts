@@ -15,6 +15,7 @@ import {
   type Run,
 } from './engine';
 const cards = loadCards();
+assert.equal(cards.length, 105);
 assert.equal(new Set(cards.map((x) => x.id)).size, cards.length);
 assert.equal(new Set(cards.map((x) => x.character)).size, 15);
 for (const c of cards) {
@@ -29,11 +30,11 @@ const start = createRun([]);
 for (const k of STAT_KEYS)
   for (const n of [0, 100])
     assert.equal(resolve({ ...start, stats: { ...start.stats, [k]: n } }).ending, k + (n ? '_high' : '_low'));
-const ring = applyChoice({ ...start, cardId: 'fall', ring: 'ready' }, 'right');
+const ring = applyChoice({ ...start, cardId: 's3_airlock', ring: 'ready' }, 'right');
 assert.equal(ring.ring, 'consumed');
 assert(!ring.ending);
 assert.deepEqual(ring.stats, start.stats);
-assert.equal(applyChoice({ ...start, cardId: 'fall' }, 'right').ending, 'ocean');
+assert.equal(applyChoice({ ...start, cardId: 's3_airlock' }, 'right').ending, 'ocean');
 assert.equal(resolve({ ...start, stats: { ...start.stats, oxygen: 0 }, ring: 'ready' }).ring, 'consumed');
 assert.equal(createRun([], [], true).ring, 'consumed');
 assert.equal(start.cardId, 's3_welcome');
@@ -105,7 +106,7 @@ let stored = '';
 Object.defineProperty(globalThis, 'localStorage', {
   value: { setItem: (_: string, v: string) => (stored = v) },
 });
-saveCard({ ...cards[0], id: 'test' });
-assert(JSON.parse(stored).test);
+saveCard({ ...cards[0], id: 'custom_test' });
+assert(JSON.parse(stored).custom_test);
 assert.equal(JSON.parse(exportCards()).length, cards.length + 1);
 console.log(cards.length, 'cards: ok');
