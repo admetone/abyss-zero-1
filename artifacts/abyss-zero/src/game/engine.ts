@@ -29,7 +29,7 @@ export function pickCard(run: Run, completed: string[], random = Math.random) {
   const excluded = new Set([...run.playedInCurrentRun, ...completed]);
   const eligible = loadCards().filter(
     (c) =>
-      ![c.left, c.right].some((s) => (s.item === 'ring' || s.item === 'pact') && run[s.item] !== 'absent') &&
+      ![c.left, c.right].some((s) => s.item && (s.item === 'book' ? run.book : run[s.item] !== 'absent')) &&
       (!c.opening || day === 1) &&
       !excluded.has(c.id) &&
       day >= (c.minDay ?? 1) &&

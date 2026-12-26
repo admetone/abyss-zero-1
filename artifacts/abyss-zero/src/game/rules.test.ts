@@ -50,6 +50,14 @@ assert.equal(saved.ring, 'consumed');
 assert.deepEqual(saved.stats, start.stats);
 assert.equal(applyChoice({ ...start, cardId: 's3_pact' }, 'right').pact, 'ready');
 assert.equal(applyChoice({ ...start, cardId: 's3_pact' }, 'left').pact, 'absent');
+const unlocked = keptFlags(applyChoice({ ...start, cardId: 's3_structure' }, 'left').flags);
+assert(unlocked.includes('chapter_2_unlocked'));
+for (const side of ['left', 'right'] as const)
+  assert(applyChoice({ ...start, cardId: 's4_grimoire' }, side).book);
+assert.notEqual(
+  pickCard({ ...start, day: 26, book: true }, [], () => 0),
+  's4_grimoire',
+);
 const active = activate({ ...start, pact: 'ready' });
 assert.equal(active.stats.sanity, 25);
 assert.equal(active.pact, 'ACTIVE');

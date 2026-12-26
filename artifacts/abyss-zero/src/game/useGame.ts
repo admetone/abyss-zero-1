@@ -43,6 +43,8 @@ const fresh = (): Save => ({
 function load(): Save {
   try {
     const save: Save = { ...fresh(), ...JSON.parse(localStorage.getItem(KEY) ?? '{}') };
+    const earned = save.completed.flatMap((id) => getCard(id)?.setsFlag ?? []);
+    save.legacyFlags = [...new Set([...save.legacyFlags, ...earned])];
     if (save.run) {
       const { seen, ...old } = save.run as Run & { seen?: string[] };
       const played = old.playedInCurrentRun ?? seen ?? [];
@@ -52,7 +54,12 @@ function load(): Save {
         save.deaths = Math.max(Number(!!old.ending), save.endings.length);
         save.best = Math.max(save.best, old.day - 1);
       }
-      const run = { ...emptyItems(), ...old, playedInCurrentRun: [...new Set(played)] };
+      const run = {
+        ...emptyItems(),
+        ...old,
+        flags: [...new Set([...old.flags, ...earned])],
+        playedInCurrentRun: [...new Set(played)],
+      };
       save.run =
         !run.ending &&
         (!getCard(run.cardId) || played.includes(run.cardId) || save.completed.includes(run.cardId))

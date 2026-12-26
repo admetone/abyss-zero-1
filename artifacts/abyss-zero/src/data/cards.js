@@ -600,6 +600,7 @@ export const CARDS = [
     chapter: 1,
     isOneTimeStory: true,
     minDay: 24,
+    setsFlag: 'chapter_2_unlocked',
     forcedDay: 25,
     text: {
       ar: 'صمدنا 25 يوماً في الظلام! غواصتي رصدت هيكلاً معدنياً غريباً مدفوناً قرب القبة. هل ننتقل للفصل الثاني ونستكشفه؟',
@@ -612,6 +613,237 @@ export const CARDS = [
     right: {
       label: { ar: 'نعم، بحذر شديد', en: 'Yes, with extreme caution' },
       effects: { oxygen: 5, order: 10, resources: -5 },
+    },
+  },
+  {
+    id: 's4_gate',
+    character: 'vance',
+    chapter: 2,
+    isOneTimeStory: true,
+    requiredFlag: 'chapter_2_unlocked',
+    text: {
+      ar: "اقتربت غواصتي من الهيكل المعدني المدفون قرب القبة.. إنه ليس حطام سفينة، بل بوابة قديمة عليها شعار 'أتلانتس 0'!",
+      en: "My sub approached the buried metal structure.. It's not a shipwreck, it's an ancient gate bearing the emblem 'Atlantis 0'!",
+    },
+    left: {
+      label: { ar: 'فجّر البوابة وافتحها', en: 'Blast the gate open' },
+      effects: { oxygen: -10, order: -10, resources: 15, sanity: -10 },
+      setsFlag: 'gate_opened',
+    },
+    right: {
+      label: { ar: 'ادرس نقوشها أولاً', en: 'Study its engravings first' },
+      effects: { oxygen: -5, sanity: -5 },
+      setsFlag: 'studied_gate',
+    },
+  },
+  {
+    id: 's4_grimoire',
+    character: 'elena',
+    chapter: 2,
+    isOneTimeStory: true,
+    text: {
+      ar: "وجدنا داخل كبسولة قديمة كتاباً بجلد أسود يسمى 'كتاب العرافة الأسود'. صفحاته تتنبأ بنتيجة أي قرار قبل اتخاذه!",
+      en: "Inside an old capsule we found a black leather book called 'The Black Grimoire'. Its pages predict any choice's outcome!",
+    },
+    left: {
+      label: { ar: 'احتفظ به في خزانتك الخاصة', en: 'Keep it in your vault' },
+      effects: { sanity: -5 },
+      item: 'book',
+    },
+    right: {
+      label: { ar: 'استخدمه لكشف أسرار القبة', en: 'Use it to uncover secrets' },
+      effects: { order: -5, sanity: -10 },
+      item: 'book',
+    },
+  },
+  {
+    id: 's4_jellyfish',
+    character: 'aris',
+    chapter: 2,
+    text: {
+      ar: 'رصدت كاميراتنا كائنات شفافة تشبه قناديل البحر العملاقة تلتصق بالزجاج وتمتص حرارة المفاعل.',
+      en: 'Our cameras spotted translucent, giant jellyfish-like creatures clinging to the glass and draining reactor heat.',
+    },
+    left: {
+      label: { ar: 'اصعقها بتيار كهربائي', en: 'Shock them with electricity' },
+      effects: { oxygen: -15, order: 10, sanity: 5 },
+    },
+    right: {
+      label: { ar: 'اتركها، قد تكون مسالمة', en: 'Leave them, maybe peaceful' },
+      effects: { oxygen: -10, sanity: -15 },
+    },
+  },
+  {
+    id: 's4_chanting',
+    character: 'echo',
+    chapter: 2,
+    text: {
+      ar: 'تحذير: بعض السكان يرددون جملاً متطابقة أثناء نومهم بلغة غير معروفة في قواعد البيانات.',
+      en: 'Warning: Several residents are chanting identical phrases in their sleep in a language unknown to my databases.',
+    },
+    left: {
+      label: { ar: 'أعطهم مهدئات قوية', en: 'Administer heavy sedatives' },
+      effects: { resources: -15, sanity: 10 },
+    },
+    right: {
+      label: { ar: 'سجّل كلامهم وحلله', en: 'Record and analyze speech' },
+      effects: { order: -10, sanity: -15 },
+    },
+  },
+  {
+    id: 's4_rumor',
+    character: 'marcus',
+    chapter: 2,
+    text: {
+      ar: 'انتشرت شائعة بين السكان بأن الأكسجين سينفد خلال أسبوع. الحشود تتجمع أمام غرفة التحكم.',
+      en: 'A rumor spread that oxygen will run out in a week. Crowds are gathering outside the control room.',
+    },
+    left: {
+      label: { ar: 'أطلق الغاز المسيل للدموع', en: 'Deploy tear gas' },
+      effects: { order: 15, sanity: -20 },
+    },
+    right: {
+      label: { ar: 'اخرج وتحدث إليهم بصدق', en: 'Speak to them honestly' },
+      effects: { order: -15, sanity: 15 },
+    },
+  },
+  {
+    id: 's4_methane',
+    character: 'lyra',
+    chapter: 2,
+    text: {
+      ar: 'يمكننا استخراج غاز الميثان من قاع المحيط لتوليد طاقة مجانية، لكن الحفر قد يسبب هزة أرضية تحت القبة.',
+      en: 'We can drill seabed methane for free power, but drilling might trigger a tremor beneath the dome.',
+    },
+    left: {
+      label: { ar: 'ابدأ الحفر فوراً', en: 'Start drilling now' },
+      effects: { oxygen: 20, resources: 15, sanity: -15 },
+    },
+    right: {
+      label: { ar: 'لا تخاطر بسلامة القبة', en: "Don't risk dome safety" },
+      effects: { oxygen: -10, order: 5 },
+    },
+  },
+  {
+    id: 's4_morse',
+    character: 'noah',
+    chapter: 2,
+    isOneTimeStory: true,
+    requiredFlag: 'recorded_knocks',
+    text: {
+      ar: "حللنا التسجيل الصوتي للطرق على الزجاج.. إنها شفرة مورس تقول: 'نحن ننتظركم في الأسفل منذ ألف عام'.",
+      en: "We decoded the knocking recording.. It's Morse code saying: 'We have waited for you below for a thousand years'.",
+    },
+    left: {
+      label: { ar: 'دمر التسجيل فوراً', en: 'Destroy the recording' },
+      effects: { order: 15, sanity: 10 },
+    },
+    right: {
+      label: { ar: 'أرسل رداً بالضوء نحو القاع', en: 'Flash a reply into the abyss' },
+      effects: { order: -10, sanity: -15 },
+      setsFlag: 'replied_to_abyss',
+    },
+  },
+  {
+    id: 's4_pills',
+    character: 'silas',
+    chapter: 2,
+    text: {
+      ar: "السكان يتاجرون سراً بـ 'أقراص النسيان' التي تمحو ذكريات الحياة على سطح الأرض.",
+      en: "Residents are secretly trading 'Oblivion Pills' that erase memories of life on Earth's surface.",
+    },
+    left: {
+      label: { ar: 'صادرها وعاقب المروجين', en: 'Confiscate & punish dealers' },
+      effects: { order: 15, sanity: -15 },
+    },
+    right: {
+      label: { ar: 'غض الطرف لتهدئة الناس', en: 'Ignore to keep people calm' },
+      effects: { order: -10, sanity: 15 },
+    },
+  },
+  {
+    id: 's4_blackbox',
+    character: 'mira',
+    chapter: 2,
+    text: {
+      ar: 'وجدت أثناء الغوص صندوقاً أسود يعود لطائرة سقطت في المحيط قبل الكارثة. قد يحتوي على خرائط للسطح.',
+      en: 'While diving I found a black box from a plane that crashed before the collapse. It may hold surface maps.',
+    },
+    left: {
+      label: { ar: 'اسحبه للداخل فوراً', en: 'Bring it inside immediately' },
+      effects: { oxygen: -10, order: -5, sanity: -10 },
+    },
+    right: {
+      label: { ar: 'اتركه، لا نحتاج للماضي', en: 'Leave it, forget the past' },
+      effects: { oxygen: 5, order: 10 },
+    },
+  },
+  {
+    id: 's4_rust',
+    character: 'kael',
+    chapter: 2,
+    text: {
+      ar: 'الصدأ بدأ يأكل أنابيب التهوية الرئيسية. نحتاج لإغلاق نصف المصانع لإعادة تصنيع الأنابيب.',
+      en: 'Rust is eating the main ventilation pipes. We need to shut down half the factories to forge new pipes.',
+    },
+    left: {
+      label: { ar: 'أوقف المصانع وأصلحها', en: 'Halt factories & repair' },
+      effects: { oxygen: 15, resources: -20 },
+    },
+    right: {
+      label: { ar: 'رقّعها مؤقتاً واستمر', en: 'Patch temporarily & continue' },
+      effects: { oxygen: -15, resources: 10 },
+    },
+  },
+  {
+    id: 's4_uvlamps',
+    character: 'sara',
+    chapter: 2,
+    text: {
+      ar: 'نقص ضوء الشمس الطبيعي يسبب هشاشة عظام حادة للأطفال. أحتاج لطاقة إضافية لتشغيل مصابيح الأشعة فوق البنفسجية.',
+      en: 'Lack of natural sunlight is causing severe bone weakness in kids. I need extra power for UV lamps.',
+    },
+    left: {
+      label: { ar: 'امنحها الطاقة اللازمة', en: 'Grant required power' },
+      effects: { oxygen: -15, resources: -5, sanity: 20 },
+    },
+    right: {
+      label: { ar: 'الأولوية لمحطات الأكسجين', en: 'Priority is oxygen plants' },
+      effects: { oxygen: 10, sanity: -15 },
+    },
+  },
+  {
+    id: 's4_claw',
+    character: 'thorne',
+    chapter: 2,
+    text: {
+      ar: 'كائن ضخم بحجم غواصة اصطدم بالدرع الخارجي وترك علامة مخلب عملاقة على الزجاج المقوى.',
+      en: 'A submarine-sized creature rammed the outer shield, leaving a massive claw mark on the reinforced glass.',
+    },
+    left: {
+      label: { ar: 'أطلق طوربيدات التحذير', en: 'Fire warning torpedoes' },
+      effects: { oxygen: -10, order: 15, resources: -15 },
+    },
+    right: {
+      label: { ar: 'أطفئ كل الإشارات الصوتية', en: 'Mute all acoustic signals' },
+      effects: { order: -10, sanity: -15 },
+    },
+  },
+  {
+    id: 's4_mural',
+    character: 'mora',
+    chapter: 2,
+    text: {
+      ar: 'أحد الرسامين رسم لوحة عملاقة على جدار الساحة تظهر بشراً بأجنحة يسبحون في الأعماق. الناس يقدسونها!',
+      en: 'A painter drew a giant mural in the plaza showing winged humans swimming in the deep. People are worshiping it!',
+    },
+    left: {
+      label: { ar: 'امحُ اللوحة فوراً', en: 'Erase the mural immediately' },
+      effects: { order: 15, sanity: -15 },
+    },
+    right: {
+      label: { ar: 'اتركها كفن يرفع المعنويات', en: 'Leave it as morale art' },
+      effects: { order: -15, sanity: 15 },
     },
   },
   ...events,
