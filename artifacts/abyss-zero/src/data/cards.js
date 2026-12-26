@@ -3307,4 +3307,191 @@ export const CARDS = [
       effects: { order: 10, sanity: -10 },
     },
   },
+  {
+    id: 's12_190_oswarning',
+    character: 'echo',
+    chapter: 4,
+    text: {
+      ar: 'تحذير أخير من نظام التشغيل: جميع بروتوكولات الطوارئ تعمل بنسبة 98%. هل نقوم بإغلاق أنظمة الترفيه لتوجيه الطاقة للمحركات؟',
+      en: 'Final OS Warning: All emergency protocols running at 98%. Shut down leisure systems to route power to engines?',
+    },
+    left: {
+      label: { ar: 'نعم، كل الطاقة للمحركات الآن', en: 'Yes, all power to engines now' },
+      effects: { oxygen: 15, order: 10, sanity: -15 },
+    },
+    right: {
+      label: { ar: 'أبقِ الموسيقى تعمل لتهدئة الناس', en: 'Keep music playing to calm people' },
+      effects: { oxygen: -10, sanity: 20 },
+    },
+  },
+  {
+    id: 's12_191_fuelrods',
+    character: 'lyra',
+    chapter: 4,
+    text: {
+      ar: 'قضبان الوقود النووي وصلت لنهايتها! لدينا طاقة تكفي ليوم واحد فقط من التشغيل الكامل.',
+      en: 'Nuclear fuel rods reached their limit! We have enough power for only one final day of full operation.',
+    },
+    left: {
+      label: { ar: 'ارفع الطاقة للحد الأقصى للانطلاق', en: 'Max out power for the launch' },
+      effects: { oxygen: 20, resources: -15, sanity: 10 },
+    },
+    right: {
+      label: { ar: 'وزّع الطاقة بحذر شديد', en: 'Ration power with extreme care' },
+      effects: { oxygen: -10, order: 10, resources: 10 },
+    },
+  },
+  {
+    id: 's12_192_salute',
+    character: 'marcus',
+    chapter: 4,
+    text: {
+      ar: 'حرس القبة يقفون بانتظام تام أمام غرفة القيادة ويؤدون لك التحية العسكرية الأخيرة قبل ساعة الصفر.',
+      en: 'Dome guards stand in perfect formation outside Command, giving you a final military salute before zero hour.',
+    },
+    left: {
+      label: { ar: 'ألقِ عليهم كلمة شرف ووفاء', en: 'Give them a speech of honor & loyalty' },
+      effects: { order: 20, sanity: 15 },
+    },
+    right: {
+      label: { ar: 'اطلب منهم التوجه لمواقعهم بصمت', en: 'Order them to their posts silently' },
+      effects: { order: 15, sanity: -5 },
+    },
+  },
+  {
+    id: 's12_193_lastcrate',
+    character: 'silas',
+    chapter: 4,
+    text: {
+      ar: 'فتحتُ آخر صندوق مؤن في القبة؛ وزّعت كل ما أملك مجاناً على السكان، ولم أحتفظ لنفسي بشيء.',
+      en: 'I opened the last supply crate in the dome; I gave away everything I owned for free, keeping nothing for myself.',
+    },
+    left: {
+      label: { ar: 'كافئه بمقعد في غواصة القيادة', en: 'Reward him with a seat on Command sub' },
+      effects: { order: -5, resources: 15, sanity: 20 },
+    },
+    right: {
+      label: { ar: 'اشكره وضعه في صفوف الشعب', en: 'Thank him and place him with residents' },
+      effects: { order: 10, resources: 15, sanity: 5 },
+    },
+  },
+  {
+    id: 's12_194_medbays',
+    character: 'sara',
+    chapter: 4,
+    text: {
+      ar: 'جميع المرضى والجرحى تم نقلهم بأمان إلى المقصورات الطبية المبطنة استعداداً للحظة الحاسمة.',
+      en: 'All sick and wounded have been safely moved to padded medical bays in preparation for the decisive moment.',
+    },
+    left: {
+      label: { ar: 'تفقدهم بنفسك لرفع معنوياتهم', en: 'Visit them personally to lift spirits' },
+      effects: { order: -5, sanity: 25 },
+    },
+    right: {
+      label: { ar: 'راقب الاستعدادات من غرفة التحكم', en: 'Monitor preparations from Control' },
+      effects: { oxygen: 5, order: 10 },
+    },
+  },
+  {
+    id: 's12_195_struts',
+    character: 'kael',
+    chapter: 4,
+    text: {
+      ar: 'هيكل القبة الزجاجي يئن تحت ضغط الأعماق، لكن الدعامات الفولاذية لا تزال صامدة بفضل صيانتنا المستمرة.',
+      en: 'The glass dome structure groans under deep pressure, yet steel struts still hold strong thanks to our constant repairs.',
+    },
+    left: {
+      label: { ar: 'ضخ هواءً مضغوطاً لدعم القبة', en: 'Pump compressed air to brace dome' },
+      effects: { oxygen: -15, order: 15 },
+    },
+    right: {
+      label: { ar: 'اسحب الفنيين لغواصات النجاة', en: 'Pull technicians into escape subs' },
+      effects: { oxygen: 10, sanity: 10 },
+    },
+  },
+  {
+    id: 's12_196_ignition',
+    character: 'vance',
+    chapter: 4,
+    text: {
+      ar: 'المحركات الرئيسية للأسطول وصلت لدرجة الإقلاع! كل الطواقم تنتظر إشارتك النهائية.',
+      en: 'Main fleet engines reached ignition temperature! All crews await your final signal.',
+    },
+    left: {
+      label: { ar: 'أجرِ فحصاً أخيراً للضغط', en: 'Run one final pressure check' },
+      effects: { oxygen: -10, order: 15 },
+    },
+    right: {
+      label: { ar: 'أبقِ المحركات في وضع الاستعداد', en: 'Keep engines on standby' },
+      effects: { oxygen: 10, sanity: 5 },
+    },
+  },
+  {
+    id: 's12_197_circle',
+    character: 'noah',
+    chapter: 4,
+    text: {
+      ar: 'أتباعي يمسكون بأيدي بعضهم في دائرة كبيرة حول الساحة.. الصمت يعم القبة لأول مرة منذ سنوات.',
+      en: 'My followers hold hands in a giant circle around the plaza.. Silence fills the dome for the first time in years.',
+    },
+    left: {
+      label: { ar: 'انضم لدائرتهم لدقيقة صمت', en: 'Join their circle for a minute of silence' },
+      effects: { order: -10, sanity: 25 },
+    },
+    right: {
+      label: { ar: 'راقب المشهد من شرفة القيادة', en: 'Watch the scene from Command balcony' },
+      effects: { order: 15, sanity: 5 },
+    },
+  },
+  {
+    id: 's12_198_cannons',
+    character: 'thorne',
+    chapter: 4,
+    text: {
+      ar: 'كل الطوربيدات والمدافع الصوتية مشحونة بالكامل وموجهة نحو الأعلى لحماية طريق الخروج.',
+      en: 'All torpedoes and sonic cannons are fully loaded and aimed upward to shield the exit path.',
+    },
+    left: {
+      label: { ar: 'أطلق ستاراً دخانياً مائياً للتمويه', en: 'Launch an underwater smoke screen' },
+      effects: { oxygen: -10, order: 20, resources: -10 },
+    },
+    right: {
+      label: { ar: 'وفّر الذخيرة للمواجهة المباشرة', en: 'Save ammo for direct engagement' },
+      effects: { order: 15, resources: 10 },
+    },
+  },
+  {
+    id: 's12_199_lastdive',
+    character: 'mira',
+    chapter: 4,
+    text: {
+      ar: 'عدتُ من آخر جولة تفتيش خارجية.. أغلقتُ البوابة الخارجية بيدي للمرة الأخيرة. البحر هادئ بشكل مخيف.',
+      en: 'Back from the final outside inspection.. I sealed the outer airlock by hand for the last time. The sea is eerily calm.',
+    },
+    left: {
+      label: { ar: 'اخلعي بدلتك واستعدي للانطلاق', en: 'Take off your suit and prep for launch' },
+      effects: { oxygen: 10, sanity: 15 },
+    },
+    right: {
+      label: { ar: 'ابقي ببدلتك تحسباً لأي طارئ', en: 'Keep your suit on for emergencies' },
+      effects: { oxygen: -5, order: 15 },
+    },
+  },
+  {
+    id: 's12_200_goodluck',
+    character: 'zero',
+    chapter: 4,
+    text: {
+      ar: '(يبتسم لك من الشاشة): مهما كانت النهاية التي ستختارها الآن أيها المُشرف.. لقد كسرتَ الحلقة أخيراً. حظاً موفقاً!',
+      en: '(Smiles at you from the screen): Whichever ending you choose now, Overseer.. you finally broke the cycle. Good luck!',
+    },
+    left: {
+      label: { ar: 'نحو الحرية!', en: 'Toward freedom!' },
+      effects: { oxygen: 10, order: 10, resources: 10, sanity: 10 },
+    },
+    right: {
+      label: { ar: 'نحو المجهول!', en: 'Toward the unknown!' },
+      effects: { oxygen: 10, order: 10, resources: 10, sanity: 10 },
+    },
+  },
 ];
