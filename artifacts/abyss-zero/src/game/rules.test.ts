@@ -58,6 +58,11 @@ assert.notEqual(
   pickCard({ ...start, day: 26, book: true }, [], () => 0),
   's4_grimoire',
 );
+assert.equal(pickCard({ ...start, day: 50 }, []), 's4_signal');
+for (const side of ['left', 'right'] as const)
+  assert(
+    keptFlags(applyChoice({ ...start, cardId: 's4_signal' }, side).flags).includes('chapter_3_unlocked'),
+  );
 const active = activate({ ...start, pact: 'ready' });
 assert.equal(active.stats.sanity, 25);
 assert.equal(active.pact, 'ACTIVE');

@@ -846,5 +846,237 @@ export const CARDS = [
       effects: { order: -15, sanity: 15 },
     },
   },
+  {
+    id: 's4_clone',
+    character: 'zero',
+    chapter: 2,
+    isOneTimeStory: true,
+    minDay: 35,
+    requiredFlag: 'heard_zero_ch1',
+    text: {
+      ar: '(همس في الإذاعة الداخلية): هل ضبطت التردد 99؟ أنا لست شبحاً.. أنا نسختك السابقة، وأنا محبوس في المختبر السري تحت المفاعل!',
+      en: "(Whisper on internal radio): Did you tune to frequency 99? I'm not a ghost.. I'm your previous clone, locked in the secret lab under the reactor!",
+    },
+    left: {
+      label: { ar: 'أبلغ الحرس لتفتيش المفاعل', en: 'Order guards to search reactor' },
+      effects: { order: 10, sanity: -15 },
+    },
+    right: {
+      label: { ar: 'انزل وحدك في منتصف الليل', en: 'Sneak down alone at midnight' },
+      effects: { order: -10, sanity: -10 },
+      setsFlag: 'found_clone_lab',
+    },
+  },
+  {
+    id: 's4_water',
+    character: 'lyra',
+    chapter: 2,
+    text: {
+      ar: 'نظام تدوير المياه العذبة مسدود بالرواسب المعدنية. التنظيف الكيميائي سيلوث المياه ليومين.',
+      en: 'The freshwater recycling system is clogged with mineral deposits. Chemical cleaning will taint water for two days.',
+    },
+    left: {
+      label: { ar: 'نظفه كيميائياً الآن', en: 'Clean chemically now' },
+      effects: { resources: 15, sanity: -15 },
+    },
+    right: {
+      label: { ar: 'استهلك من مخزون الطوارئ', en: 'Use emergency water reserves' },
+      effects: { resources: -20, sanity: 10 },
+    },
+  },
+  {
+    id: 's4_tunnel',
+    character: 'marcus',
+    chapter: 2,
+    text: {
+      ar: 'اكتشفنا نفقاً سرياً يحفره بعض السكان أسفل الساحة لمحاولة الوصول إلى غواصات الهروب.',
+      en: 'We discovered a secret tunnel dug by residents under the plaza to reach the escape submarines.',
+    },
+    left: {
+      label: { ar: 'فجّر النفق فوراً', en: 'Collapse the tunnel' },
+      effects: { oxygen: -5, order: 15, sanity: -15 },
+    },
+    right: {
+      label: { ar: 'حوّله لمخزن إضافي', en: 'Convert into extra storage' },
+      effects: { order: -10, resources: 15 },
+    },
+  },
+  {
+    id: 's4_visions',
+    character: 'noah',
+    chapter: 2,
+    text: {
+      ar: 'أتباعي يقولون إن شرب القليل من مياه المحيط النقية يمنحهم رؤى عن المستقبل. نصفهم في المستشفى الآن!',
+      en: 'My followers claim drinking raw ocean water grants visions of the future. Half of them are in the hospital now!',
+    },
+    left: {
+      label: { ar: 'احبس نوح بتهمة التسميم', en: 'Jail Noah for poisoning' },
+      effects: { order: 15, sanity: -15 },
+    },
+    right: {
+      label: { ar: 'عالجهم بهدوء دون ضجة', en: 'Treat them quietly' },
+      effects: { resources: -15, sanity: 10 },
+    },
+  },
+  {
+    id: 's4_seeds',
+    character: 'silas',
+    chapter: 2,
+    text: {
+      ar: 'وصلتني شحنة نادرة من بذور الفواكه الاستوائية. زراعتها ستسعد الناس، لكنها تستهلك كميات هائلة من الماء.',
+      en: 'I acquired rare tropical fruit seeds. Growing them will delight people, but they consume massive water amounts.',
+    },
+    left: {
+      label: { ar: 'ازرعها في البيوت الزجاجية', en: 'Plant in greenhouses' },
+      effects: { resources: -15, sanity: 20 },
+    },
+    right: {
+      label: { ar: 'بع البذور كطعام جاف', en: 'Sell seeds as dry food' },
+      effects: { resources: 15, sanity: -10 },
+    },
+  },
+  {
+    id: 's4_skeletons',
+    character: 'vance',
+    chapter: 2,
+    isOneTimeStory: true,
+    requiredFlag: 'gate_opened',
+    text: {
+      ar: "دخلنا عبر البوابة القديمة 'أتلانتس 0'.. وجدنا هياكل عظمية بملابس رواد فضاء وأجهزة إرسال موجهة نحو السماء، لا البحر!",
+      en: "We entered the ancient gate 'Atlantis 0'.. We found skeletons in spacesuits and transmitters aimed at the sky, not the sea!",
+    },
+    left: {
+      label: { ar: 'اجلب الأجهزة للتحليل', en: 'Bring devices for analysis' },
+      effects: { oxygen: -10, sanity: -15 },
+      setsFlag: 'sky_transmitters',
+    },
+    right: {
+      label: { ar: 'أغلق البوابة بالخرسانة', en: 'Seal gate with concrete' },
+      effects: { order: 15, sanity: 10 },
+    },
+  },
+  {
+    id: 's4_virus',
+    character: 'sara',
+    chapter: 2,
+    text: {
+      ar: 'الفيروس المائي القديم عاد للنشاط في القطاع الشرقي. يجب حرق الملابس المصابة وتعقيم المنطقة.',
+      en: 'The ancient waterborne virus reactivated in the East Sector. We must burn infected clothes and sterilize the area.',
+    },
+    left: {
+      label: { ar: 'نفّذ التعقيم الشامل', en: 'Execute full sterilization' },
+      effects: { oxygen: -10, resources: -15, sanity: -5 },
+    },
+    right: {
+      label: { ar: 'اكتفِ بتوزيع المضادات', en: 'Just distribute antibiotics' },
+      effects: { resources: -10, sanity: -10 },
+    },
+  },
+  {
+    id: 's4_vibration',
+    character: 'kael',
+    chapter: 2,
+    text: {
+      ar: 'اهتزازات المفاعل تسبب صداعاً مزمناً للسكان القريبين منه. يمكننا خفض طاقته لتقليل الضجيج.',
+      en: 'Reactor vibrations cause chronic headaches for nearby residents. We can lower power output to reduce noise.',
+    },
+    left: {
+      label: { ar: 'خفّض طاقة المفاعل', en: 'Lower reactor output' },
+      effects: { oxygen: -15, sanity: 15 },
+    },
+    right: {
+      label: { ar: 'وزّع سدادات أذن واستمر', en: 'Hand out earplugs & continue' },
+      effects: { oxygen: 10, sanity: -15 },
+    },
+  },
+  {
+    id: 's4_drone',
+    character: 'thorne',
+    chapter: 2,
+    text: {
+      ar: 'طائرة بدون طيار مائية مجهولة الهوية اقتربت من القبة ثم اختفت بسرعة تفوق سرعة غواصاتنا!',
+      en: 'An unidentified underwater drone approached the dome and vanished faster than any of our submarines!',
+    },
+    left: {
+      label: { ar: 'أعلن حالة التأهب القصوى', en: 'Declare red alert' },
+      effects: { oxygen: -10, order: 20, sanity: -15 },
+    },
+    right: {
+      label: { ar: 'أبقِ الأمر سراً عن الجميع', en: 'Keep it strictly secret' },
+      effects: { order: -10, sanity: 10 },
+    },
+  },
+  {
+    id: 's4_fish',
+    character: 'mira',
+    chapter: 2,
+    text: {
+      ar: 'أضواء الكشافات الخارجية جذبت أسراباً ضخمة من الأسماك المضيئة، وهي تسد فتحات سحب المياه.',
+      en: 'Exterior floodlights attracted massive swarms of glowing fish, clogging the water intake vents.',
+    },
+    left: {
+      label: { ar: 'أطلق نبضة صوتية لتفريقها', en: 'Fire sonic pulse to scatter' },
+      effects: { oxygen: 15, order: -5, resources: -5 },
+    },
+    right: {
+      label: { ar: 'اخرج لتنظيفها يدوياً', en: 'Dive to clear manually' },
+      effects: { oxygen: 10, sanity: -10 },
+    },
+  },
+  {
+    id: 's4_audiolog',
+    character: 'elena',
+    chapter: 2,
+    text: {
+      ar: 'عثرت على تسجيل صوتي لآخر رئيس على سطح الأرض قبل الكارثة. هل نذيعه في القبة ليعرف الناس تاريخهم؟',
+      en: 'I found an audio log of the last Earth President before the collapse. Broadcast it so people know their history?',
+    },
+    left: {
+      label: { ar: 'أذعه في مكبرات الصوت', en: 'Broadcast on loudspeakers' },
+      effects: { order: -15, sanity: 20 },
+    },
+    right: {
+      label: { ar: 'احفظه في الأرشيف السري', en: 'Lock in secret archive' },
+      effects: { order: 10, sanity: -10 },
+    },
+  },
+  {
+    id: 's4_elders',
+    character: 'mora',
+    chapter: 2,
+    text: {
+      ar: 'بعض كبار السن يرفضون تناول حصصهم من الطعام ويفضلون توفيرها للأطفال. حالتهم الصحية تتدهور.',
+      en: 'Some elders refuse their food rations to save them for children. Their health is deteriorating rapidly.',
+    },
+    left: {
+      label: { ar: 'أجبرهم على أخذ حصصهم', en: 'Force them to take rations' },
+      effects: { order: 5, resources: -15, sanity: 15 },
+    },
+    right: {
+      label: { ar: 'احترم تضحيتهم بصمت', en: 'Respect their silent sacrifice' },
+      effects: { resources: 10, sanity: -20 },
+    },
+  },
+  {
+    id: 's4_signal',
+    character: 'echo',
+    chapter: 2,
+    isOneTimeStory: true,
+    minDay: 49,
+    forcedDay: 50,
+    setsFlag: 'chapter_3_unlocked',
+    text: {
+      ar: "أكملت 50 يوماً في الأعماق. التقطت هوائيات السطح إشارة راديو ضعيفة قادمة من الأعلى.. هل حان وقت كشف 'كذبة السطح'؟",
+      en: "You completed 50 days in the deep. Surface antennas caught a faint radio signal from above.. Ready to uncover 'The Surface Lie'?",
+    },
+    left: {
+      label: { ar: 'نعم، افتح ملفات السطح', en: 'Yes, open surface files' },
+      effects: { oxygen: -5, order: -10, sanity: -5 },
+    },
+    right: {
+      label: { ar: 'نعم، وحضّر الغواصات', en: 'Yes, prepare submarines' },
+      effects: { oxygen: -5, order: 10, resources: -5 },
+    },
+  },
   ...events,
 ];
