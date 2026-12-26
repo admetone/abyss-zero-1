@@ -2865,4 +2865,225 @@ export const CARDS = [
       effects: { oxygen: 15, sanity: -20 },
     },
   },
+  {
+    id: 's10_164_lastresort',
+    character: 'echo',
+    chapter: 4,
+    text: {
+      ar: 'بروتوكول الملاذ الأخير: يمكنني إغلاق كافة الممرات غير الحيوية وضخ كل الأكسجين المتبقي لغرفة القيادة والغواصات فقط.',
+      en: 'Last Resort Protocol: I can seal all non-vital corridors and pump all remaining oxygen solely to Command and the subs.',
+    },
+    left: {
+      label: { ar: 'ارفض، سنعيش أو نموت معاً', en: 'Refuse, we live or die together' },
+      effects: { oxygen: -15, sanity: 20 },
+    },
+    right: {
+      label: { ar: 'نفّذ البروتوكول لإنقاذ النخبة', en: 'Execute protocol to save the few' },
+      effects: { oxygen: 20, order: -15, sanity: -20 },
+    },
+  },
+  {
+    id: 's10_165_charges',
+    character: 'lyra',
+    chapter: 4,
+    text: {
+      ar: 'يمكننا تحويل وقود المفاعل الاحتياطي إلى متفجرات حرارية لتفجير الجليد والجبال البحرية التي تسد طريق الغواصات.',
+      en: 'We can convert backup reactor fuel into thermal charges to blast ice and sea mounts blocking the subs.',
+    },
+    left: {
+      label: { ar: 'اصنع المتفجرات فوراً', en: 'Craft the explosives now' },
+      effects: { oxygen: -15, resources: -10, order: 15 },
+    },
+    right: {
+      label: { ar: 'احتفظ بالوقود لتوليد الأكسجين', en: 'Keep fuel for oxygen generation' },
+      effects: { oxygen: 15, order: -10 },
+    },
+  },
+  {
+    id: 's10_166_traitor',
+    character: 'marcus',
+    chapter: 4,
+    text: {
+      ar: 'اكتشفنا أن أحد مساعديك المقربين يرسل إحداثيات غواصاتنا لحراس السطح عبر جهاز إرسال مخفي في حذائه!',
+      en: 'We caught one of your close aides transmitting our sub coordinates to surface guards via a bug in his boot!',
+    },
+    left: {
+      label: { ar: 'أرسله لمحاكمة عسكرية فورية', en: 'Send to immediate court-martial' },
+      effects: { order: 15, sanity: -10 },
+    },
+    right: {
+      label: { ar: 'أجبره على إرسال إحداثيات كاذبة', en: 'Force him to send false coordinates' },
+      effects: { order: 20, sanity: 5 },
+    },
+  },
+  {
+    id: 's10_167_fumes',
+    character: 'sara',
+    chapter: 4,
+    text: {
+      ar: 'تسربت غازات سامة من البطاريات المحترقة في القطاع السفلي. نحتاج لتوزيع أقنعة الأكسجين الاحتياطية على العمال.',
+      en: 'Toxic fumes leaked from burned batteries in the lower sector. We need to distribute spare oxygen masks to workers.',
+    },
+    left: {
+      label: { ar: 'وزّع الأقنعة فوراً', en: 'Distribute masks immediately' },
+      effects: { oxygen: -15, resources: -10, sanity: 15 },
+    },
+    right: {
+      label: { ar: 'أخلِ القطاع وأغلقه تماماً', en: 'Evacuate and seal the sector' },
+      effects: { oxygen: 10, resources: -15, sanity: -10 },
+    },
+  },
+  {
+    id: 's10_168_bags',
+    character: 'silas',
+    chapter: 4,
+    text: {
+      ar: 'السكان يتدافعون عند بوابات الغواصات ويحملون حقائب ثقيلة جداً قد تسبب غرق الغواصات بسبب الوزن الزائد!',
+      en: 'Residents are crowding sub gates carrying heavy bags that could sink the subs from excess weight!',
+    },
+    left: {
+      label: { ar: 'صادر كل الحقائب فوراً', en: 'Confiscate all bags immediately' },
+      effects: { order: 15, resources: 10, sanity: -15 },
+    },
+    right: {
+      label: { ar: 'اسمح بحقيبة صغيرة لكل عائلة', en: 'Allow one small bag per family' },
+      effects: { order: -10, sanity: 15 },
+    },
+  },
+  {
+    id: 's10_169_cable',
+    character: 'kael',
+    chapter: 4,
+    text: {
+      ar: 'المضخات الرئيسية توقفت بسبب انقطاع الكابل المركزي! يجب أن ينزل فريق صيانة وسط المياه المكهربة لإصلاحه.',
+      en: 'Main pumps stalled due to a severed central cable! A repair team must wade into electrified water to fix it.',
+    },
+    left: {
+      label: { ar: 'أرسل فريق المتطوعين الشجعان', en: 'Send brave volunteer team' },
+      effects: { oxygen: 20, sanity: -15 },
+    },
+    right: {
+      label: { ar: 'اقطع الكهرباء كلياً أثناء الإصلاح', en: 'Cut all power during repair' },
+      effects: { oxygen: -15, order: -10, sanity: 10 },
+    },
+  },
+  {
+    id: 's10_170_compass',
+    character: 'vance',
+    chapter: 4,
+    text: {
+      ar: 'أنظمة الملاحة في الغواصات تعطلت بسبب التشويش المغناطيسي! سنضطر للإبحار بالاعتماد على البوصلة اليدوية والخرائط الورقية.',
+      en: 'Sub navigation systems fried from magnetic jamming! We must navigate using manual compasses and paper maps.',
+    },
+    left: {
+      label: { ar: 'درّب الطواقم على الملاحة اليدوية', en: 'Train crews on manual navigation' },
+      effects: { order: 10, sanity: 10 },
+    },
+    right: {
+      label: { ar: 'أطلق عوامات توجيه صوتية', en: 'Launch acoustic guide buoys' },
+      effects: { oxygen: -10, resources: -15, order: 15 },
+    },
+  },
+  {
+    id: 's10_171_vision',
+    character: 'noah',
+    chapter: 4,
+    text: {
+      ar: 'رأيتُ في رؤياي أن بوابة السطح مغلقة بسلسلة من الألغام الذكية، وأن المفتاح الوحيد لتعطيلها موجود في خوادم إيكو!',
+      en: "I saw in a vision that the surface gate is locked by smart mines, and the only disarm key lies in ECHO's servers!",
+    },
+    left: {
+      label: { ar: 'اخترق خوادم إيكو للبحث عن المفتاح', en: 'Hack ECHO servers for the key' },
+      effects: { oxygen: -10, order: 15, sanity: 5 },
+    },
+    right: {
+      label: { ar: 'تجاهل الرؤيا واعتمد على المدافع', en: 'Ignore vision and rely on cannons' },
+      effects: { order: -10, resources: -15 },
+    },
+  },
+  {
+    id: 's10_172_raiders',
+    character: 'thorne',
+    chapter: 4,
+    text: {
+      ar: 'قوات الإنزال البحري للسطح تحاول قطع أنابيب الأكسجين الخارجية التي تغذي غواصات الهروب!',
+      en: 'Surface marine raiders are trying to cut the external oxygen hoses feeding our escape subs!',
+    },
+    left: {
+      label: { ar: 'أرسل غواصينا للاشتباك معهم', en: 'Send our divers to engage them' },
+      effects: { oxygen: -10, order: 20, sanity: -10 },
+    },
+    right: {
+      label: { ar: 'افصل الأنابيب واعتمد على الخزانات', en: 'Detach hoses & rely on tanks' },
+      effects: { oxygen: -15, order: 10 },
+    },
+  },
+  {
+    id: 's10_173_reconplane',
+    character: 'mira',
+    chapter: 4,
+    text: {
+      ar: 'وجدتُ طائرة استطلاع غارقة فوق القبة مباشرة؛ بطاريتها النووية الصغيرة لا تزال تعمل ويمكننا ربطها بالشبكة!',
+      en: 'I found a sunken recon plane right above the dome; its micro-nuclear battery still works and can be wired to our grid!',
+    },
+    left: {
+      label: { ar: 'اسحبها واربطها بالمفاعل', en: 'Haul and wire it to reactor' },
+      effects: { oxygen: 20, resources: 10, sanity: -10 },
+    },
+    right: {
+      label: { ar: 'خطرة جداً، قد تنفجر بنا', en: 'Too risky, it might blow up' },
+      effects: { oxygen: -10, order: 10 },
+    },
+  },
+  {
+    id: 's10_174_voicememo',
+    character: 'elena',
+    chapter: 4,
+    text: {
+      ar: "وجدنا رسالة صوتية مسجلة بصوتك أنت.. قبل أن تفقد ذاكرتك! تقول فيها: 'لا تصدق أحداً، حتى نفسك'.",
+      en: "We found a voice memo recorded in your own voice.. before your memory loss! It says: 'Trust no one, not even yourself'.",
+    },
+    left: {
+      label: { ar: 'أذعها لتنبيه الجميع من الخيانة', en: 'Broadcast to warn of betrayal' },
+      effects: { order: -15, sanity: 15 },
+    },
+    right: {
+      label: { ar: 'امسحها، الماضي انتهى', en: 'Delete it, the past is dead' },
+      effects: { order: 15, sanity: -10 },
+    },
+  },
+  {
+    id: 's10_175_serum',
+    character: 'aris',
+    chapter: 4,
+    text: {
+      ar: 'عينات المصل المضاد للضغط تكفي لنصف السكان فقط! البقية سيضطرون للصعود ببطء شديد في غواصات الشحن.',
+      en: 'Pressure-shield serum vials are only enough for half the people! The rest must ascend very slowly in cargo subs.',
+    },
+    left: {
+      label: { ar: 'أعطِ المصل للأطفال والمرضى أولاً', en: 'Give serum to kids & sick first' },
+      effects: { order: -10, sanity: 20 },
+    },
+    right: {
+      label: { ar: 'أعطه للجنود والطيارين لحمايتنا', en: 'Give to soldiers & pilots to protect us' },
+      effects: { order: 20, sanity: -20 },
+    },
+  },
+  {
+    id: 's10_176_emblem',
+    character: 'mora',
+    chapter: 4,
+    text: {
+      ar: "السكان رسموا رمز 'أتلانتس 9' على وجوههم كشعار للوحدة والصمود في الساعات الأخيرة.",
+      en: "Residents painted the 'Atlantis 9' emblem on their faces as a symbol of unity and resilience in the final hours.",
+    },
+    left: {
+      label: { ar: 'ارسم الرمز على وجهك معهم', en: 'Paint the emblem on your face too' },
+      effects: { order: 10, sanity: 25 },
+    },
+    right: {
+      label: { ar: 'حافظ على مظهرك الرسمي كقائد', en: 'Keep your formal commander look' },
+      effects: { order: 15, sanity: -10 },
+    },
+  },
 ];
