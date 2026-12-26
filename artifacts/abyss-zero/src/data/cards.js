@@ -32,7 +32,8 @@ function riddle(chapter, character, ar, en, left, right, correct) {
     chapter,
     character,
     isOneTimeStory: false,
-    drawChance: 0.08,
+    minDay: 18,
+    drawChance: 0.05,
     chapterOnly: true,
     text: { ar, en },
     left: answer(left, 'left'),
@@ -301,7 +302,6 @@ export const CARDS = [
     chapter: 1,
     isOneTimeStory: true,
     minDay: 28,
-    drawChance: 0.1,
     text: {
       ar: 'نحن الثلاثة نراقبك من الظلال. خذ هذا الميثاق؛ إذا تمرد شعبك أو طغى حرسك، سنعيد النظام.. مقابل روح واحدة.',
       en: 'We Three watch you from the shadows. Take this Pact; if your people rebel or guards turn tyrants, we restore order.. for one soul.',

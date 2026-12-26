@@ -19,6 +19,7 @@ import { useGame } from '@/game/useGame';
 import { GameOverScreen } from '@/screens/GameOverScreen';
 import { GameScreen } from '@/screens/GameScreen';
 import { MenuScreen } from '@/screens/MenuScreen';
+import { IntroScreen } from '@/screens/IntroScreen';
 
 function App() {
   const game = useGame();
@@ -27,6 +28,7 @@ function App() {
   const [settings, setSettings] = useState(false);
 
   const view: View = !inGame || !run ? 'menu' : run.ending ? 'over' : 'play';
+  const intro = view === 'play' && game.showIntro && run?.day === 1;
   const won = view === 'over' && !!run?.ending && run.ending in STORIES;
   const toMenu = () => {
     setSettings(false);
@@ -36,7 +38,7 @@ function App() {
   return (
     <MotionConfig reducedMotion="user">
       <Sea
-        view={won ? 'menu' : view}
+        view={won || intro ? 'menu' : view}
         depth={run?.day ?? 0}
         chapter={run ? getChapter(run.day).id : 1}
         alarm={
@@ -59,7 +61,8 @@ function App() {
           transition={{ duration: 0.35 }}
         >
           {view === 'menu' && <MenuScreen game={game} onPlay={() => setInGame(true)} />}
-          {view === 'play' && run && <GameScreen game={game} run={run} paused={settings} />}
+          {intro && <IntroScreen game={game} />}
+          {view === 'play' && !intro && run && <GameScreen game={game} run={run} paused={settings} />}
           {view === 'over' && run?.ending && (
             <GameOverScreen game={game} run={run} ending={run.ending} onMenu={toMenu} />
           )}

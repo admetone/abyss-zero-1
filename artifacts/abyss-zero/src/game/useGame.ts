@@ -92,6 +92,14 @@ export function useGame() {
       if (!save.sound) playSound('click');
       setSave((s) => ({ ...s, sound: !s.sound }));
     },
+    beginShift() {
+      sfx('click');
+      setSave((s) => ({ ...s, showIntro: false }));
+    },
+    toggleIntro() {
+      sfx('click');
+      setSave((s) => ({ ...s, showIntro: !s.showIntro }));
+    },
     resetProgress() {
       sfx('click');
       setSave((s) => ({ ...fresh(), lang: s.lang, sound: s.sound }));

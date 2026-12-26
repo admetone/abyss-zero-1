@@ -46,6 +46,13 @@ export function isDaily(c: Card | undefined) {
     })
   );
 }
+/** Mysterious characters stay hidden early, then share a small slice of each draw per tier. */
+export const MYSTERY_TIERS = [
+  { characters: ['noah', 'aris'], minDay: 10, chance: 0.15 },
+  { characters: ['elena', 'silas'], minDay: 15, chance: 0.12 },
+  { characters: ['zero', 'envoy'], minDay: 20, chance: 0.05 },
+];
+const tierOf = (c: Card) => MYSTERY_TIERS.find((t) => t.characters.includes(c.character));
 export function pickCard(run: Run, completed: string[], random = Math.random) {
   const { day, flags, stats } = run,
     chapter = getChapter(day).id;
@@ -57,30 +64,46 @@ export function pickCard(run: Run, completed: string[], random = Math.random) {
       ![c.left, c.right].some((s) => s.item && !canGain(run, s.item)) &&
       (!c.opening || day === 1) &&
       !followUps.has(c.id) &&
-      day >= (c.minDay ?? 1) &&
+      day >= Math.max(c.minDay ?? 1, tierOf(c)?.minDay ?? 1) &&
       (!c.requiredFlag || flags.includes(c.requiredFlag)) &&
       (c.chapterOnly ? c.chapter === chapter : c.chapter <= chapter),
   );
   const eligible = available.filter((c) => !excluded.has(c.id));
   const opening = eligible.find((c) => c.opening || c.forcedDay === day);
   if (opening) return opening.id;
-  // Disjoint probability intervals keep each rare card's chance independent of deck size.
-  // Roll before chapter preference so late Chapter 1 artifacts remain reachable.
-  const rare = eligible.filter((c) => c.drawChance !== undefined);
-  if (rare.length) {
-    const roll = random();
-    let threshold = 0;
-    for (const card of rare) {
-      threshold += Math.round(card.drawChance! * 10000);
-      if (roll < threshold / 10000) return card.id;
-    }
-  }
-  const ordinary = eligible.filter((c) => c.drawChance === undefined);
+  // Everyday cards come from the ordinary deck: no special odds, no mysterious characters.
+  const isOrdinary = (c: Card) => c.drawChance === undefined && !tierOf(c);
+  const ordinary = eligible.filter(isOrdinary);
   const normal = ordinary.filter((c) => c.chapter === chapter);
   let pool = normal.length ? normal : ordinary;
   if (!pool.length) {
-    pool = available.filter((c) => isDaily(c) && !completed.includes(c.id) && c.id !== run.cardId);
+    pool = available.filter(
+      (c) => isOrdinary(c) && isDaily(c) && !completed.includes(c.id) && c.id !== run.cardId,
+    );
   }
+  const weigh = (cards: Card[]) => cards.flatMap((c) => (c.requiredFlag ? [c, c, c] : [c]));
+  const sample = (cards: Card[]) => {
+    const weighted = weigh(cards);
+    return weighted[Math.floor(random() * weighted.length)]?.id ?? '';
+  };
+  // Disjoint probability intervals keep each chance independent of deck size.
+  // Special cards ignore chapter preference so late Chapter 1 cards remain reachable.
+  const slices = [
+    ...eligible.filter((c) => c.drawChance !== undefined).map((c) => ({ chance: c.drawChance!, cards: [c] })),
+    ...MYSTERY_TIERS.map((t) => ({
+      chance: t.chance,
+      cards: eligible.filter((c) => c.drawChance === undefined && tierOf(c) === t),
+    })),
+  ].filter((slice) => slice.cards.length);
+  if (slices.length) {
+    const roll = random();
+    let threshold = 0;
+    for (const slice of slices) {
+      threshold += Math.round(slice.chance * 10000);
+      if (roll < threshold / 10000) return slice.cards.length === 1 ? slice.cards[0].id : sample(slice.cards);
+    }
+  }
+  if (!pool.length) pool = eligible;
   const critical = STAT_KEYS.filter((k) => stats[k] <= 20 || stats[k] >= 80);
   if (critical.length && random() < 0.4) {
     const rescue = pool.filter((c) =>
@@ -90,8 +113,7 @@ export function pickCard(run: Run, completed: string[], random = Math.random) {
     );
     if (rescue.length) pool = rescue;
   }
-  const weighted = pool.flatMap((c) => (c.requiredFlag ? [c, c, c] : [c]));
-  return weighted[Math.floor(random() * weighted.length)]?.id ?? '';
+  return sample(pool);
 }
 export function draw(run: Run, completed: string[]): Run {
   const cardId = pickCard(run, completed);

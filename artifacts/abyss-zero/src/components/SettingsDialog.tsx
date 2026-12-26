@@ -14,7 +14,7 @@ interface SettingsDialogProps {
 }
 
 export function SettingsDialog({ game, open, onClose, onMenu, onReset }: SettingsDialogProps) {
-  const { t, lang, sound } = game;
+  const { t, lang, sound, showIntro } = game;
   const [asking, setAsking] = useState(false);
   const close = () => {
     setAsking(false);
@@ -58,6 +58,21 @@ export function SettingsDialog({ game, open, onClose, onMenu, onReset }: Setting
           data-testid="switch-sound"
         >
           <span>{t(sound ? 'on' : 'off')}</span>
+          <i aria-hidden="true" />
+        </button>
+      </div>
+      <div className="setting">
+        <span>{t('showIntro')}</span>
+        <button
+          type="button"
+          className="switch"
+          role="switch"
+          aria-checked={showIntro}
+          aria-label={t('showIntro')}
+          onClick={game.toggleIntro}
+          data-testid="switch-intro"
+        >
+          <span>{t(showIntro ? 'on' : 'off')}</span>
           <i aria-hidden="true" />
         </button>
       </div>

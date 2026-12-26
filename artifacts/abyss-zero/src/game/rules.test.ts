@@ -5,6 +5,7 @@ import { CHARACTERS } from '../data/characters';
 import { storyIds } from '../data/endings';
 import {
   previewChoice,
+  MYSTERY_TIERS,
   getChapter,
   getCard,
   applyChoice,
@@ -30,33 +31,45 @@ assert.deepEqual(
   [1, 1, 2, 2, 3, 3, 4],
 );
 const start = createRun([]);
-// Each rare card gets its own slice of the same draw, even across chapters.
+// Special cards and mystery tiers each take their own slice of a draw.
 const fixedRoll = (day: number, roll: number, completed: string[] = []) =>
   pickCard({ ...start, day }, completed, () => roll);
-assert.notEqual(fixedRoll(24, 0), 's3_ring');
-assert.equal(fixedRoll(25, 0), 's3_structure');
-assert.equal(fixedRoll(25, 0.04999, ['s3_structure']), 's3_ring');
-assert.notEqual(fixedRoll(26, 0.05), 's3_ring');
-assert.notEqual(fixedRoll(27, 0.05), 's3_pact');
-assert.equal(fixedRoll(28, 0.05), 's3_pact');
-assert.notEqual(fixedRoll(34, 0.16), 's4_grimoire');
-const rolls = Array.from({ length: 100 }, (_, i) => fixedRoll(35, (i + 0.5) / 100));
-for (const [id, count] of Object.entries({
-  s3_ring: 5,
-  s3_pact: 10,
-  s4_grimoire: 10,
-  riddle_2: 8,
-  sara_abyssal_blood: 5,
-}))
-  assert.equal(rolls.filter((x) => x === id).length, count);
-for (const [i, day] of [2, 26, 51, 81].entries()) {
+// Nothing mysterious or supernatural appears before its unlock day, whatever the dice say.
+for (let day = 2; day < 25; day++)
+  for (let i = 0; i < 200; i++) {
+    const c = getCard(pickCard({ ...start, day, flags: ['read_death_log'] }, [], () => i / 200));
+    const tier = MYSTERY_TIERS.find((t) => t.characters.includes(c.character));
+    assert(!tier || day >= tier.minDay, `${c.id} on day ${day}`);
+    assert(!c.id.startsWith('riddle_') || day >= 18, `${c.id} on day ${day}`);
+  }
+const shares = (day: number, completed: string[] = []) => {
+  const picked = Array.from({ length: 100 }, (_, i) => getCard(fixedRoll(day, (i + 0.5) / 100, completed)));
+  return (characters: string[]) =>
+    picked.filter((c) => c.drawChance === undefined && characters.includes(c.character)).length;
+};
+for (const [day, counts] of [
+  [9, [0, 0, 0]],
+  [10, [15, 0, 0]],
+  [15, [15, 12, 0]],
+  [20, [15, 12, 5]],
+] as const)
+  assert.deepEqual(
+    MYSTERY_TIERS.map((t) => shares(day)(t.characters)),
+    [...counts],
+    `day ${day}`,
+  );
+const late = Array.from({ length: 100 }, (_, i) => fixedRoll(35, (i + 0.5) / 100));
+for (const [id, count] of Object.entries({ s3_ring: 5, s4_grimoire: 10, riddle_2: 5, sara_abyssal_blood: 5 }))
+  assert.equal(late.filter((x) => x === id).length, count, id);
+for (let i = 0; i < 100; i++) assert.notEqual(fixedRoll(27, (i + 0.5) / 100), 's3_pact');
+for (const [i, day] of [20, 26, 51, 81].entries()) {
   const id = `riddle_${i + 1}`;
-  const retired = ['s3_ring', 's3_pact', 's4_grimoire'];
-  assert.equal(fixedRoll(day, 0.07999, retired), id);
-  assert.notEqual(fixedRoll(day, 0.08, retired), id);
+  assert(Array.from({ length: 1000 }, (_, n) => fixedRoll(day, (n + 0.5) / 1000)).includes(id));
   assert.equal(getCard(id).isOneTimeStory, false);
+  assert.equal(getCard(id).drawChance, 0.05);
+  assert.equal(getCard(id).minDay, 18);
   assert.notEqual(
-    pickCard({ ...start, day, playedInCurrentRun: [id] }, retired, () => 0),
+    pickCard({ ...start, day, playedInCurrentRun: [id] }, [], () => 0),
     id,
   );
   for (const side of ['left', 'right'] as const) {
@@ -148,7 +161,7 @@ for (const order of [0, 100]) {
 }
 const critical = { ...start, stats: { ...start.stats, order: 20 } };
 for (const roll of [0.39999, 0.4]) {
-  const values = [0.99, roll, 0]; // no rare draw, then rescue roll and selection
+  const values = [0.99, roll, 0]; // no special draw, then rescue roll and selection
   const c = getCard(pickCard(critical, ['s3_welcome'], () => values.shift()!));
   assert.equal((c.left.effects.order ?? 0) > 0 || (c.right.effects.order ?? 0) > 0, roll < 0.4);
 }

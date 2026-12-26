@@ -29,10 +29,10 @@ function buildDeck() {
     if (!valid(card)) continue;
     const original = byId.get(card.id);
     if (!original && !card.id.startsWith('custom_')) continue;
-    // Older user edits predate rarity; retain their custom text and effects.
+    // Pacing always follows the built-in card; older user edits keep their text and effects.
     byId.set(
       card.id,
-      original?.drawChance !== undefined
+      original
         ? {
             ...card,
             minDay: original.minDay,

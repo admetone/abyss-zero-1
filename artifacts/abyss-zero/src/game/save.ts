@@ -6,6 +6,8 @@ import { clampStats, createRun, draw, emptyItems, getCard, keptFlags, type Run }
 export interface Save {
   lang: Lang;
   sound: boolean;
+  /** Show the prologue before the next run's first day. */
+  showIntro: boolean;
   run: Run | null;
   runNumber: number; // which overseer this is
   best: number;
@@ -22,6 +24,7 @@ export interface Save {
 export const fresh = (): Save => ({
   lang: 'ar',
   sound: true,
+  showIntro: true,
   run: null,
   runNumber: 0,
   best: 0,
@@ -67,6 +70,7 @@ export function migrate(data: Partial<Save>): Save {
   const save = fresh();
   save.lang = data.lang === 'en' ? 'en' : 'ar';
   save.sound = data.sound !== false;
+  save.showIntro = data.showIntro !== false;
   save.lostRing = data.lostRing === true;
   save.isNewBest = data.isNewBest === true;
   for (const key of ['runNumber', 'deaths', 'swipes', 'best'] as const) save[key] = count(data[key]);

@@ -16,6 +16,11 @@ const en = {
   settings: 'Settings',
   language: 'Language',
   sound: 'Sound effects',
+  showIntro: 'Show Intro',
+  prologue: 'Prologue',
+  beginShift: 'Begin Shift',
+  introStory:
+    "Year 2114.. After the Great Solar Storm scorched Earth's surface, humanity's survivors fled to the bottom of the Pacific Ocean inside 'Atlantis 9'—a colossal glass dome sealed beneath thousands of meters of crushing darkness. Today, you awaken in the control room as the new 'Overseer', with no memory of how you arrived.. Your sole duty is to keep the dome alive. Balance Oxygen, Security, Resources, and Sanity—for if any falls to zero or spirals out of control, everyone perishes.",
   on: 'On',
   off: 'Off',
   resetProgress: 'Reset progress',
@@ -63,6 +68,11 @@ const ar: typeof en = {
   settings: 'الإعدادات',
   language: 'اللغة',
   sound: 'المؤثرات الصوتية',
+  showIntro: 'عرض المقدمة',
+  prologue: 'المقدمة',
+  beginShift: 'ابدأ المناوبة',
+  introStory:
+    "عام 2114.. بعد أن اجتاحت العاصفة الشمسية الكبرى سطح الأرض، لجأ من تبقى من البشرية إلى أعماق المحيط الهادئ داخل 'أتلانتس 9' — قبة زجاجية عملاقة معزولة تحت آلاف الأمتار من الظلام والضغط الساحق. اليوم، تستيقظ في غرفة التحكم بصفتك 'المُشرف' الجديد، دون أن تتذكر كيف وصلت إلى هنا.. ومهمتك الوحيدة هي إبقاء القبة حية. حافظ على توازن الأكسجين، الأمن، الموارد، وعقول السكان؛ فأي انهيار أو تطرف في أحدها يعني نهاية الجميع.",
   on: 'تشغيل',
   off: 'إيقاف',
   resetProgress: 'إعادة ضبط التقدم',
