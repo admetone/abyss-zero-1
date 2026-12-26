@@ -2644,4 +2644,225 @@ export const CARDS = [
       effects: { order: 15, sanity: -15 },
     },
   },
+  {
+    id: 's9_151_bombardment',
+    character: 'echo',
+    chapter: 4,
+    text: {
+      ar: 'تحذير حرج: دروع القبة الخارجية تتعرض لقصف سوناري مركز من سفن السطح. الطاقة تنخفض بسرعة!',
+      en: 'Critical warning: Outer dome shields are under concentrated sonar bombardment from surface ships. Power dropping fast!',
+    },
+    left: {
+      label: { ar: 'حوّل كل طاقة المساكن للدروع', en: 'Divert residential power to shields' },
+      effects: { oxygen: -10, order: 15, sanity: -15 },
+    },
+    right: {
+      label: { ar: 'أطلق شحنات تشويش صوتية', en: 'Fire acoustic jamming charges' },
+      effects: { oxygen: -15, resources: -15, order: 10 },
+    },
+  },
+  {
+    id: 's9_152_surrender',
+    character: 'marcus',
+    chapter: 4,
+    text: {
+      ar: 'بعض الجنود المنهكين يريدون فتح بوابات الاستسلام لحراس السطح حقناً للدماء.',
+      en: 'Some exhausted soldiers want to open surrender gates to surface guards to prevent bloodshed.',
+    },
+    left: {
+      label: { ar: 'أعدمهم بتهمة الخيانة العظمى', en: 'Execute them for high treason' },
+      effects: { order: 20, sanity: -20 },
+    },
+    right: {
+      label: { ar: 'اسجنهم وبدّل مواقع الحراسة', en: 'Imprison them & rotate guards' },
+      effects: { order: -15, sanity: 10 },
+    },
+  },
+  {
+    id: 's9_153_core',
+    character: 'lyra',
+    chapter: 4,
+    text: {
+      ar: 'قلب المفاعل النووي يرتجف بعنف بسبب الانفجارات الخارجية! يمكننا ضخ ماء بارد لكنه سيلوث خزانات الشرب.',
+      en: 'The nuclear core is shaking violently from outside blasts! We can pump cold water, but it taints drinking tanks.',
+    },
+    left: {
+      label: { ar: 'برّد المفاعل وأنقذنا من الانفجار', en: 'Cool reactor to prevent meltdown' },
+      effects: { oxygen: 20, resources: -20 },
+    },
+    right: {
+      label: { ar: 'اعتمد على التبريد الهوائي الخطر', en: 'Rely on risky air cooling' },
+      effects: { oxygen: -20, resources: 10 },
+    },
+  },
+  {
+    id: 's9_154_choir',
+    character: 'noah',
+    chapter: 4,
+    text: {
+      ar: 'كائنات الأعماق تصدر أصواتاً تشبه الغناء الجماعي حول القبة.. أتباعي يريدون خلع بدلاتهم والسباحة إليها!',
+      en: 'Deep entities are emitting choir-like sounds around the dome.. My followers want to strip their suits and swim out!',
+    },
+    left: {
+      label: { ar: 'أغلق البوابات وأطلق غازاً منوماً', en: 'Lock gates & release sleeping gas' },
+      effects: { oxygen: -10, order: 15, sanity: -15 },
+    },
+    right: {
+      label: { ar: 'دعهم يصلّون داخل القاعة الكبرى', en: 'Let them pray in the main hall' },
+      effects: { order: -15, sanity: 20 },
+    },
+  },
+  {
+    id: 's9_155_wounded',
+    character: 'sara',
+    chapter: 4,
+    text: {
+      ar: 'الجرحى يتكدسون في الممرات بعد القصف الأخير، ومخزون المخدرات الطبية نفد تماماً!',
+      en: 'Wounded residents crowd the corridors after the latest shelling, and medical anesthetics are completely gone!',
+    },
+    left: {
+      label: { ar: 'استخدم الكحول الصناعي للتعقيم', en: 'Use industrial alcohol to sterilize' },
+      effects: { resources: -15, sanity: -10 },
+    },
+    right: {
+      label: { ar: 'عالج الحالات الحرجة فقط', en: 'Treat critical cases only' },
+      effects: { resources: 10, sanity: -20 },
+    },
+  },
+  {
+    id: 's9_156_vault',
+    character: 'silas',
+    chapter: 4,
+    text: {
+      ar: 'فتحتُ قبوي الشخصي الأخير؛ لدي طعام يكفي لثلاثة أيام وذخيرة ثقيلة. لمن نعطي الأولوية؟',
+      en: 'I opened my final personal vault; I have food for three days and heavy ammo. Who gets priority?',
+    },
+    left: {
+      label: { ar: 'وزع الطعام على العائلات الجائعة', en: 'Give food to starving families' },
+      effects: { resources: 20, sanity: 15 },
+    },
+    right: {
+      label: { ar: 'سلّم الذخيرة لجنود الجبهة', en: 'Hand ammo to frontline soldiers' },
+      effects: { order: 20, resources: -10, sanity: -10 },
+    },
+  },
+  {
+    id: 's9_157_bulkhead',
+    character: 'kael',
+    chapter: 4,
+    text: {
+      ar: 'شرخ عملاق ظهر في قبة القطاع الشرقي! الماء يتدفق بقوة ويجب إغلاق البوابة الفولاذية على من بالداخل فوراً!',
+      en: 'A massive crack split the East Sector dome! Water is gushing in; we must seal the steel bulkhead on those inside now!',
+    },
+    left: {
+      label: { ar: 'أغلق البوابة وأنقذ بقية القبة', en: 'Seal bulkhead & save the rest' },
+      effects: { oxygen: 15, order: 10, sanity: -25 },
+    },
+    right: {
+      label: { ar: 'أرسل فرق إنقاذ لإخراجهم أولاً', en: 'Send rescue teams to pull them out' },
+      effects: { oxygen: -20, sanity: 20 },
+    },
+  },
+  {
+    id: 's9_158_engine',
+    character: 'vance',
+    chapter: 4,
+    text: {
+      ar: 'إحدى غواصات الهروب أصيبت في محركها الرئيسي. إصلاحها سيؤخر الإطلاق الكبير لعدة ساعات.',
+      en: 'One escape sub took a hit to its main engine. Repairing it will delay the grand launch by several hours.',
+    },
+    left: {
+      label: { ar: 'أصلحها، لن نترك أحداً خلفنا', en: 'Repair it, leave no one behind' },
+      effects: { oxygen: -15, resources: -15, sanity: 20 },
+    },
+    right: {
+      label: { ar: 'فكّكها واستخدم قطعها للبقية', en: 'Salvage its parts for the rest' },
+      effects: { resources: 15, sanity: -20 },
+    },
+  },
+  {
+    id: 's9_159_torpedo',
+    character: 'thorne',
+    chapter: 4,
+    text: {
+      ar: 'غواصة قيادة تابعة لحراس السطح اقتربت لتوجيه ضربة قاضية للمفاعل. لدينا طوربيد نووي تكتيكي واحد فقط!',
+      en: 'A surface-guard command sub moved in for a lethal strike on the reactor. We have only one tactical nuclear torpedo!',
+    },
+    left: {
+      label: { ar: 'أطلقه ودمّر غواصتهم فوراً', en: 'Fire it and destroy their sub now' },
+      effects: { oxygen: -15, order: 25, sanity: 10 },
+    },
+    right: {
+      label: { ar: 'احتفظ به للحظة النهائية', en: 'Save it for the final moment' },
+      effects: { oxygen: 10, order: -20, sanity: -10 },
+    },
+  },
+  {
+    id: 's9_160_rudders',
+    character: 'mira',
+    chapter: 4,
+    text: {
+      ar: 'شظايا القصف علقت في دفة التوجيه الخارجية لغواصات الصعود. سأخرج لقصها بالليزر تحت القصف!',
+      en: "Blast shrapnel jammed the external steering rudders of the ascent subs. I'll go cut them with a laser under fire!",
+    },
+    left: {
+      label: { ar: 'اذهبي مع تغطية نارية', en: 'Go with heavy covering fire' },
+      effects: { oxygen: -10, order: 15, sanity: 10 },
+    },
+    right: {
+      label: { ar: 'ارفضي، هذه مهمة انتحارية', en: "Refuse, it's a suicide mission" },
+      effects: { oxygen: 5, order: -15, sanity: -5 },
+    },
+  },
+  {
+    id: 's9_161_servers',
+    character: 'elena',
+    chapter: 4,
+    text: {
+      ar: 'حواسيب الأرشيف تحترق بسبب ارتفاع الحرارة! لا وقت لإنقاذ كل تاريخ البشرية.. ماذا نأخذ معنا؟',
+      en: 'Archive servers are burning from overheating! No time to save all human history.. What do we take?',
+    },
+    left: {
+      label: { ar: 'سجلات العلوم والطب والهندسة', en: 'Science, medicine & engineering logs' },
+      effects: { resources: 15, sanity: 5 },
+    },
+    right: {
+      label: { ar: 'أدلة جرائم النخبة وحقيقة التجربة', en: 'Evidence of elite crimes & experiment' },
+      effects: { order: -10, sanity: 20 },
+    },
+  },
+  {
+    id: 's9_162_creatures',
+    character: 'aris',
+    chapter: 4,
+    text: {
+      ar: 'الكائنات البحرية العملاقة تهاجم سفن السطح في الأعلى وتغرقها! البحر نفسه يقاتل معنا الآن!',
+      en: 'Giant sea creatures are attacking and sinking surface ships above! The ocean itself is fighting alongside us!',
+    },
+    left: {
+      label: { ar: 'أرسل إشارات ضوئية لتوجيهها', en: 'Send light signals to guide them' },
+      effects: { oxygen: -10, order: 20, sanity: 15 },
+    },
+    right: {
+      label: { ar: 'استغل الفوضى لتعزيز دفاعاتنا', en: 'Use chaos to reinforce defenses' },
+      effects: { oxygen: 10, resources: 10 },
+    },
+  },
+  {
+    id: 's9_163_singing',
+    character: 'mora',
+    chapter: 4,
+    text: {
+      ar: 'الأطفال يبكون من صوت الانفجارات التي تهز القبة. طلبت من السكان الغناء معاً لتهدئة روعهم.',
+      en: 'Children are crying from blasts shaking the dome. I asked residents to sing together to calm their fears.',
+    },
+    left: {
+      label: { ar: 'شجّعهم عبر مكبرات الصوت', en: 'Encourage them over loudspeakers' },
+      effects: { order: 10, sanity: 25 },
+    },
+    right: {
+      label: { ar: 'اطلب الصمت التام لتوفير الأكسجين', en: 'Demand total silence to save O2' },
+      effects: { oxygen: 15, sanity: -20 },
+    },
+  },
 ];
