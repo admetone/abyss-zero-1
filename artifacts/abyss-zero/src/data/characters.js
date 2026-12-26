@@ -1,24 +1,56 @@
-// Add new characters here (target: 15). `avatar` picks the artwork in the UI.
-export const CHARACTERS = {
-  lyra: {
-    id: 'lyra',
-    avatar: 'lyra',
-    accent: '#00f0ff',
-    name: { ar: 'د. ليرا', en: 'Dr. Lyra' },
-    role: { ar: 'كبيرة العلماء', en: 'Chief Scientist' },
-  },
-  marcus: {
-    id: 'marcus',
-    avatar: 'marcus',
-    accent: '#ff2a55',
-    name: { ar: 'القائد ماركوس', en: 'Commander Marcus' },
-    role: { ar: 'رئيس الأمن', en: 'Head of Security' },
-  },
-  noah: {
-    id: 'noah',
-    avatar: 'noah',
-    accent: '#b58cff',
-    name: { ar: 'النبي نوح', en: 'Prophet Noah' },
-    role: { ar: 'صوت الأعماق', en: 'Voice of the Deep' },
-  },
-};
+const roster = [
+  ['lyra', 'Dr. Lyra', 'د. ليرا', 'Chief Reactor Engineer', 'كبيرة مهندسي المفاعل'],
+  ['marcus', 'Commander Marcus', 'القائد ماركوس', 'Head of Dome Security', 'رئيس أمن القبة', '#ff2a55'],
+  ['noah', 'Prophet Noah', 'الراهب نوح', 'Leader of the Abyss Cult', 'زعيم طائفة الأعماق', '#b58cff'],
+  ['echo', 'ECHO AI', 'الذكاء الاصطناعي إيكو', 'Dome Central System', 'النظام المركزي للقبة'],
+  ['vance', 'Captain Vance', 'الكابتن فانس', 'Submarine & Expedition Pilot', 'ربان الغواصة وقائد البعثات'],
+  [
+    'sara',
+    'Chief Medic Sara',
+    'الطبيبة سارة',
+    'Bio-Dome & Plague Specialist',
+    'اختصاصية القبة الحيوية والأوبئة',
+  ],
+  [
+    'silas',
+    'Silas the Merchant',
+    'التاجر سيلاس',
+    'Black Market & Smuggler',
+    'مهرّب وتاجر السوق السوداء',
+    '#ffbd74',
+  ],
+  ['kael', 'Engineer Kael', 'المهندس كايل', 'Glass Hull & Pressure Inspector', 'مفتش الهيكل الزجاجي والضغط'],
+  [
+    'elena',
+    'Archivist Elena',
+    'المؤرخة إيلينا',
+    'Keeper of Pre-Collapse Records',
+    'أمينة سجلات ما قبل الانهيار',
+  ],
+  [
+    'thorne',
+    'General Thorne',
+    'الجنرال ثورون',
+    'Deep-Sea Defense Commander',
+    'قائد دفاعات الأعماق',
+    '#ff2a55',
+  ],
+  ['mira', 'Mira the Diver', 'الغواصة ميرا', 'Outside Hull Repair Diver', 'غواصة صيانة الهيكل الخارجي'],
+  ['aris', 'Professor Aris', 'البروفيسور آريس', 'Marine Xenobiologist', 'عالم الأحياء البحرية الغريبة'],
+  ['mora', 'Sister Mora', 'الأخت مورا', 'Shelter & Morale Caretaker', 'مسؤولة المأوى والروح المعنوية'],
+  ['envoy', 'The Masked Envoy', 'المبعوث المقنّع', 'Representative of the Three', 'ممثل الثلاثة', '#b58cff'],
+  [
+    'zero',
+    'Overseer Zero',
+    'المُشرف صفر',
+    'Mysterious Voice from Past Runs',
+    'صوت غامض من دورات سابقة',
+    '#b58cff',
+  ],
+];
+export const CHARACTERS = Object.fromEntries(
+  roster.map(([id, en, ar, role, title, accent = '#00f0ff']) => [
+    id,
+    { id, avatar: id, image: `/images/${id}.png`, accent, name: { en, ar }, role: { en: role, ar: title } },
+  ]),
+);

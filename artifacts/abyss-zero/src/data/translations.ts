@@ -24,7 +24,7 @@ const en = {
   confirm: 'Erase',
   close: 'Close',
   endings: 'Endings',
-  endingsUnlocked: 'Endings unlocked',
+  endingsUnlocked: 'Unlocked Endings',
   locked: 'Undiscovered',
   gameOver: 'Station Lost',
   swipeHint: 'Drag the card left or right',

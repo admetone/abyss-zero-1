@@ -1,11 +1,16 @@
 import type { Localized } from './characters';
 export type StatKey = 'oxygen' | 'order' | 'resources' | 'sanity';
 export interface Choice {
+  oceanFall?: boolean;
+  item?: 'ring' | 'book' | 'pact';
+  ending?: import('./endings').EndingId;
   label: Localized;
   effects: Partial<Record<StatKey, number>>;
   setsFlag?: string;
 }
 export interface Card {
+  isOneTimeStory?: boolean;
+  final?: boolean;
   id: string;
   character: string;
   chapter: number;

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { CARDS } from '@/data/cards';
+import { STORIES, storyIds } from '@/data/endings';
+import { getCard, activate, draw, resolve, emptyItems } from './engine';
 import { translations, type Lang, type TKey } from '@/data/translations';
 import type { EndingId } from '@/data/endings';
 import { applyChoice, createRun, daysSurvived, type Run, type Side } from './engine';
@@ -15,7 +16,12 @@ export interface Save {
   best: number;
   isNewBest: boolean;
   endings: EndingId[];
+  lostRing: boolean;
   legacyFlags: string[];
+  completed: string[];
+  met: string[];
+  deaths: number;
+  swipes: number;
 }
 
 const fresh = (): Save => ({
@@ -26,14 +32,33 @@ const fresh = (): Save => ({
   best: 0,
   isNewBest: false,
   endings: [],
+  lostRing: false,
   legacyFlags: [],
+  completed: [],
+  met: [],
+  deaths: 0,
+  swipes: 0,
 });
 
 function load(): Save {
   try {
     const save: Save = { ...fresh(), ...JSON.parse(localStorage.getItem(KEY) ?? '{}') };
-    // Drop a run that points at a card which no longer exists.
-    if (save.run && !CARDS.some((c) => c.id === save.run!.cardId)) save.run = null;
+    if (save.run) {
+      const { seen, ...old } = save.run as Run & { seen?: string[] };
+      const played = old.playedInCurrentRun ?? seen ?? [];
+      if (seen) {
+        save.swipes = seen.length;
+        save.met = [...new Set(seen.map((id) => getCard(id)?.character).filter(Boolean))];
+        save.deaths = Math.max(Number(!!old.ending), save.endings.length);
+        save.best = Math.max(save.best, old.day - 1);
+      }
+      const run = { ...emptyItems(), ...old, playedInCurrentRun: [...new Set(played)] };
+      save.run =
+        !run.ending &&
+        (!getCard(run.cardId) || played.includes(run.cardId) || save.completed.includes(run.cardId))
+          ? draw(run, save.completed)
+          : run;
+    }
     return save;
   } catch {
     return fresh();
@@ -61,29 +86,60 @@ export function useGame() {
     if (save.sound) playSound(name);
   };
 
+  function commit(run: Run, swiped = false) {
+    const card = swiped && save.run ? getCard(save.run.cardId) : null;
+    const days = daysSurvived(run);
+    const death = !!run.ending && !(run.ending in STORIES);
+    sfx(death ? 'gameover' : swiped ? 'swipe' : 'click');
+    setSave((s) => ({
+      ...s,
+      run,
+      runNumber: s.runNumber + Number(!s.run || !!s.run.ending),
+      lostRing: run.ring === 'consumed',
+      deaths: s.deaths + Number(death),
+      swipes: s.swipes + Number(swiped),
+      met: card ? [...new Set([...s.met, card.character])] : s.met,
+      completed: card?.isOneTimeStory ? [...new Set([...s.completed, card.id])] : s.completed,
+      legacyFlags: [...new Set([...s.legacyFlags, ...run.flags.filter((f) => f.startsWith('legacy:'))])],
+      best: Math.max(s.best, days),
+      isNewBest: days > s.best || s.isNewBest,
+      endings: run.ending ? [...new Set([...s.endings, run.ending])] : s.endings,
+    }));
+  }
   return {
     ...save,
+    storyCount: storyIds.filter((id) => save.endings.includes(id)).length,
+    updateRun(patch: Partial<Run>) {
+      setSave((s) => (s.run ? { ...s, run: { ...s.run, ...patch } } : s));
+    },
+    testRun(patch: Partial<Run>) {
+      const prior =
+        save.run && !save.run.ending ? save.run : createRun(save.legacyFlags, save.completed, save.lostRing);
+      const run = resolve({ ...prior, ...patch });
+      commit(
+        !run.ending && patch.day !== undefined && patch.day !== prior.day
+          ? draw({ ...run, reading: false }, save.completed)
+          : run,
+      );
+    },
+    invoke() {
+      if (save.run && !save.run.ending) commit(activate(save.run));
+    },
+
     t: (key: TKey) => translations[save.lang][key],
     sfx,
     startRun() {
       sfx('click');
-      setSave((s) => ({ ...s, run: createRun(s.legacyFlags), runNumber: s.runNumber + 1, isNewBest: false }));
+      setSave((s) => ({
+        ...s,
+        run: createRun(s.legacyFlags, s.completed, s.lostRing),
+        runNumber: s.runNumber + 1,
+        isNewBest: false,
+      }));
     },
     choose(side: Side) {
       if (!save.run || save.run.ending) return;
-      const run = applyChoice(save.run, side);
-      sfx(run.ending ? 'gameover' : 'swipe');
-      setSave((s) => {
-        const days = daysSurvived(run);
-        return {
-          ...s,
-          run,
-          legacyFlags: [...new Set([...s.legacyFlags, ...run.flags.filter((f) => f.startsWith('legacy:'))])],
-          best: run.ending ? Math.max(s.best, days) : s.best,
-          isNewBest: run.ending ? days > s.best : false,
-          endings: run.ending ? [...new Set([...s.endings, run.ending])] : s.endings,
-        };
-      });
+      commit(applyChoice(save.run, side, save.completed), true);
     },
     setLang(lang: Lang) {
       sfx('click');
@@ -99,3 +155,5 @@ export function useGame() {
     },
   };
 }
+
+export type Game = ReturnType<typeof useGame>;

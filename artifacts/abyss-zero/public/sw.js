@@ -1,5 +1,5 @@
 // Offline support: pages are network-first, hashed assets are cache-first.
-const CACHE = 'abyss-zero-v1';
+const CACHE = 'abyss-zero-v2';
 const scope = self.registration.scope;
 
 self.addEventListener('install', (event) => {
@@ -12,7 +12,14 @@ self.addEventListener('install', (event) => {
       const assets = [...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css|svg))"/g)].map((m) => m[1]);
       await cache.addAll(assets);
       // Artwork is referenced from the script rather than the page.
-      await cache.addAll(['images/station-abyss.jpg', 'images/station-lost.jpg'].map((p) => new URL(p, scope).href));
+      await Promise.allSettled(
+        'lyra marcus noah echo vance sara silas kael elena thorne mira aris mora envoy zero'
+          .split(' ')
+          .map((id) => cache.add(new URL('characters/' + id + '.png', scope).href)),
+      );
+      await cache.addAll(
+        ['images/station-abyss.jpg', 'images/station-lost.jpg'].map((p) => new URL(p, scope).href),
+      );
       // Fonts are referenced from the stylesheet rather than the page.
       for (const css of assets.filter((a) => a.endsWith('.css'))) {
         const text = await (await cache.match(css)).text();
@@ -31,7 +38,9 @@ self.addEventListener('activate', (event) => {
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((k) => k.startsWith('abyss-zero-') && k !== CACHE).map((k) => caches.delete(k))),
+        Promise.all(
+          keys.filter((k) => k.startsWith('abyss-zero-') && k !== CACHE).map((k) => caches.delete(k)),
+        ),
       )
       .then(() => self.clients.claim()),
   );

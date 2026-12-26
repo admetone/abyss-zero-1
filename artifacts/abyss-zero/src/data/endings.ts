@@ -1,9 +1,60 @@
 import type { StatKey } from './cards';
 
-export type EndingId = `${StatKey}_${'low' | 'high'}`;
+export type EndingId = StoryId | 'ocean' | `${StatKey}_${'low' | 'high'}`;
 type Text = { ar: string; en: string };
+function story(en: string, ar: string, body: string, arabic: string) {
+  return { title: { en, ar }, text: { en: body, ar: arabic } };
+}
+export const STORIES = {
+  dawn: story(
+    'First Dawn',
+    'الفجر الأول',
+    'Your broadcast brings a thousand domes to the surface.',
+    'تصعد ألف قبة إلى السطح بفضل بثك.',
+  ),
+  haven: story(
+    'Hidden Shore',
+    'الشاطئ الخفي',
+    'You erase the coordinates and build a refuge on the coast.',
+    'تمحو الإحداثيات وتبني ملجأ على الساحل.',
+  ),
+  reef: story(
+    'Living City',
+    'المدينة الحية',
+    'Coral grows over the glass. The dome learns to breathe.',
+    'ينمو المرجان فوق الزجاج وتتعلم القبة التنفس.',
+  ),
+  mask: story(
+    'The Fourth',
+    'الرابع',
+    'The mask fits. Now four voices answer every pact.',
+    'يناسبك القناع. أربعة أصوات تجيب الآن عن كل ميثاق.',
+  ),
+  free: story(
+    'Shattered Time',
+    'الزمن المحطم',
+    'Every overseer wakes at once. No one has to die again.',
+    'يستيقظ كل المشرفين معاً. لا حاجة للموت مجدداً.',
+  ),
+  loop: story(
+    'Day Zero',
+    'اليوم صفر',
+    'You become the voice that warned your first self.',
+    'تصبح الصوت الذي حذّر ذاتك الأولى.',
+  ),
+};
+export type StoryId = keyof typeof STORIES;
+export const storyIds = Object.keys(STORIES) as StoryId[];
 
 export const ENDINGS: Record<EndingId, { title: Text; text: Text }> = {
+  ...STORIES,
+  ocean: {
+    title: { ar: 'السقوط في المحيط', en: 'Ocean Fall' },
+    text: {
+      ar: 'تلاشى ضوء القبة فوقك ولم يعد هناك هواء.',
+      en: 'The dome faded overhead. There was no air left.',
+    },
+  },
   oxygen_low: {
     title: { ar: 'الاختناق', en: 'Suffocation' },
     text: {

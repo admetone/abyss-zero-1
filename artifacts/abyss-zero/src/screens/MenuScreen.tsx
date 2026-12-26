@@ -1,5 +1,6 @@
+import { Codex } from '@/components/Codex';
 import { useState } from 'react';
-import { ENDINGS, type EndingId } from '@/data/endings';
+import { storyIds } from '@/data/endings';
 import type { useGame } from '@/game/useGame';
 import { EndingsDialog } from '@/components/EndingsDialog';
 import { Modal } from '@/components/Modal';
@@ -9,7 +10,7 @@ interface MenuScreenProps {
   onPlay: () => void;
 }
 
-const ALL_ENDINGS = Object.keys(ENDINGS) as EndingId[];
+const ALL_ENDINGS = storyIds;
 
 export function MenuScreen({ game, onPlay }: MenuScreenProps) {
   const { t, run, best, endings, runNumber } = game;
@@ -36,6 +37,7 @@ export function MenuScreen({ game, onPlay }: MenuScreenProps) {
       </div>
 
       <div className="menu-foot">
+        <Codex game={game} />
         <div className="menu-record">
           <div>
             <small>{t('bestRecord')}</small>
@@ -54,7 +56,7 @@ export function MenuScreen({ game, onPlay }: MenuScreenProps) {
             <span>
               <small>{t('endingsUnlocked')}</small>
               <strong className="num" dir="ltr" data-testid="text-endings-count">
-                {endings.length}/{ALL_ENDINGS.length}
+                {game.storyCount}/{ALL_ENDINGS.length}
               </strong>
             </span>
             <span className="pips" aria-hidden="true">
@@ -81,7 +83,12 @@ export function MenuScreen({ game, onPlay }: MenuScreenProps) {
                 {t('overseer')} {runNumber}, {t('day')} {active.day}
               </span>
             </button>
-            <button type="button" className="btn btn-ghost" onClick={() => setAsking(true)} data-testid="button-new-run">
+            <button
+              type="button"
+              className="btn btn-ghost"
+              onClick={() => setAsking(true)}
+              data-testid="button-new-run"
+            >
               {t('newRun')}
             </button>
           </>
@@ -93,13 +100,29 @@ export function MenuScreen({ game, onPlay }: MenuScreenProps) {
       </div>
 
       <EndingsDialog game={game} open={log} onClose={() => setLog(false)} />
-      <Modal open={asking} onClose={() => setAsking(false)} title={t('newRun')} closeLabel={t('close')} testId="dialog-new-run">
+      <Modal
+        open={asking}
+        onClose={() => setAsking(false)}
+        title={t('newRun')}
+        closeLabel={t('close')}
+        testId="dialog-new-run"
+      >
         <p>{t('newRunConfirm')}</p>
         <div className="pair">
-          <button type="button" className="btn btn-ghost" onClick={() => setAsking(false)} data-testid="button-new-run-cancel">
+          <button
+            type="button"
+            className="btn btn-ghost"
+            onClick={() => setAsking(false)}
+            data-testid="button-new-run-cancel"
+          >
             {t('cancel')}
           </button>
-          <button type="button" className="btn btn-danger" onClick={start} data-testid="button-new-run-confirm">
+          <button
+            type="button"
+            className="btn btn-danger"
+            onClick={start}
+            data-testid="button-new-run-confirm"
+          >
             {t('startOver')}
           </button>
         </div>

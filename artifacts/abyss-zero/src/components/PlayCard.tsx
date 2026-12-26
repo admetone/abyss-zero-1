@@ -14,7 +14,7 @@ import { CHARACTERS } from '@/data/characters';
 import type { Card } from '@/data/cards';
 import type { Lang } from '@/data/translations';
 import type { Side } from '@/game/engine';
-import { Avatar } from './Avatar';
+import { Portrait } from './Portrait';
 
 export interface CardHandle {
   lean: (side: Side | null) => void;
@@ -119,13 +119,16 @@ export function PlayCard({ card, lang, hint, lean, onSide, onChoose, handle }: P
         data-testid={`card-${card.id}`}
       >
         <div className="card-window">
-          <Avatar avatar={character?.avatar ?? card.character} accent={accent} label={name} x={x} />
+          <Portrait key={card.character} id={card.character} lang={lang} />
           <div className="nameplate">
             <h2 className="display" data-testid="text-character-name">
               {name}
             </h2>
             {character && (
-              <p style={{ color: `color-mix(in srgb, ${accent} 62%, #e8f8fc)` }} data-testid="text-character-role">
+              <p
+                style={{ color: `color-mix(in srgb, ${accent} 62%, #e8f8fc)` }}
+                data-testid="text-character-role"
+              >
                 {character.role[lang]}
               </p>
             )}
@@ -135,10 +138,20 @@ export function PlayCard({ card, lang, hint, lean, onSide, onChoose, handle }: P
               {hint}
             </motion.p>
           )}
-          <motion.p className="verdict" style={{ opacity: leftOpacity }} aria-hidden="true" data-testid="text-label-left">
+          <motion.p
+            className="verdict"
+            style={{ opacity: leftOpacity }}
+            aria-hidden="true"
+            data-testid="text-label-left"
+          >
             {card.left.label[lang]}
           </motion.p>
-          <motion.p className="verdict" style={{ opacity: rightOpacity }} aria-hidden="true" data-testid="text-label-right">
+          <motion.p
+            className="verdict"
+            style={{ opacity: rightOpacity }}
+            aria-hidden="true"
+            data-testid="text-label-right"
+          >
             {card.right.label[lang]}
           </motion.p>
         </div>

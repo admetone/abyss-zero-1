@@ -1,3 +1,4 @@
+import { Inventory } from '@/components/Inventory';
 import { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -16,7 +17,8 @@ interface GameScreenProps {
 
 const NOTCH = 24;
 const SIDES: Side[] = ['left', 'right'];
-const sideOf = (key: string): Side | null => (key === 'ArrowLeft' ? 'left' : key === 'ArrowRight' ? 'right' : null);
+const sideOf = (key: string): Side | null =>
+  key === 'ArrowLeft' ? 'left' : key === 'ArrowRight' ? 'right' : null;
 
 export function GameScreen({ game, run, paused }: GameScreenProps) {
   const { t, lang } = game;
@@ -26,6 +28,8 @@ export function GameScreen({ game, run, paused }: GameScreenProps) {
   const handle = useRef<CardHandle>(null);
   const [side, setSide] = useState<Side | null>(null);
   const [named, setNamed] = useState<StatKey | null>(null);
+  const [inventoryOpen, setInventoryOpen] = useState(false);
+  paused = paused || inventoryOpen || !!run.notice;
   const touched = side ? previewChoice(card.id, side) : [];
 
   // Holding an arrow key previews; letting go decides; Escape backs out.
@@ -89,8 +93,18 @@ export function GameScreen({ game, run, paused }: GameScreenProps) {
               onClick={() => setNamed(key)}
               data-testid={`meter-${key}`}
             >
-              <span className="tank-dot" data-size={hit ? (hit.big ? 'big' : 'small') : 'none'} data-testid={`dot-${key}`}>
-                <i />
+              <span
+                className="tank-dot"
+                data-size={hit ? (hit.big ? 'big' : 'small') : 'none'}
+                data-testid={`dot-${key}`}
+              >
+                {run.reading && hit ? (
+                  <b className="direction" dir="ltr">
+                    {(hit.delta > 0 ? '↑' : '↓').repeat(hit.big ? 2 : 1)}
+                  </b>
+                ) : (
+                  <i />
+                )}
               </span>
               <Tank stat={key} value={run.stats[key]} lean={lean} />
             </button>
@@ -115,7 +129,13 @@ export function GameScreen({ game, run, paused }: GameScreenProps) {
       </div>
 
       <div className="story" data-long={card.text[lang].length > 125} aria-live="polite">
-        <motion.p key={run.day} initial={{ opacity: 0.2 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }} data-testid="text-story">
+        <motion.p
+          key={run.day}
+          initial={{ opacity: 0.2 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.35 }}
+          data-testid="text-story"
+        >
           {card.text[lang]}
         </motion.p>
       </div>
@@ -177,6 +197,7 @@ export function GameScreen({ game, run, paused }: GameScreenProps) {
           </button>
         ))}
       </div>
+      <Inventory game={game} onOpen={setInventoryOpen} />
     </main>
   );
 }

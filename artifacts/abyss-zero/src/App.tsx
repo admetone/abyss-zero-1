@@ -1,3 +1,4 @@
+import { Intervention } from './components/Inventory';
 import { useState } from 'react';
 import { motion, MotionConfig } from 'framer-motion';
 import { Settings } from 'lucide-react';
@@ -36,13 +37,22 @@ function App() {
         view={view}
         depth={run?.day ?? 0}
         chapter={run ? getChapter(run.day).id : 1}
-        alarm={view === 'over' || (view === 'play' && !!run && STAT_KEYS.some((k) => isCritical(run.stats[k])))}
+        alarm={
+          view === 'over' || (view === 'play' && !!run && STAT_KEYS.some((k) => isCritical(run.stats[k])))
+        }
       />
       <div className="column">
-        <motion.div key={`${view}-${runNumber}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }}>
+        <motion.div
+          key={`${view}-${runNumber}`}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.35 }}
+        >
           {view === 'menu' && <MenuScreen game={game} onPlay={() => setInGame(true)} />}
           {view === 'play' && run && <GameScreen game={game} run={run} paused={settings} />}
-          {view === 'over' && run?.ending && <GameOverScreen game={game} run={run} ending={run.ending} onMenu={toMenu} />}
+          {view === 'over' && run?.ending && (
+            <GameOverScreen game={game} run={run} ending={run.ending} onMenu={toMenu} />
+          )}
         </motion.div>
         <button
           type="button"
@@ -57,6 +67,7 @@ function App() {
           <Settings size={23} strokeWidth={1.7} />
         </button>
       </div>
+      {inGame && !settings && <Intervention game={game} />}
       <SettingsDialog
         game={game}
         open={settings}

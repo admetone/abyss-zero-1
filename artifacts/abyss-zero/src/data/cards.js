@@ -7,18 +7,19 @@
  * minDay        optional; earliest day
  * requiredFlag  optional; card appears only if the flag is set
  * setsFlag      optional; set when either choice is taken (or put it on one choice)
- * once          optional; at most once per run
+ * isOneTimeStory  permanently retired on play
  * left / right  { label, effects: { oxygen, order, resources, sanity }, setsFlag? }
  *
  * Flags starting with "legacy:" survive death and carry into later runs.
  */
 export const CHAPTERS = [
-  { id: 1, minDay: 1, title: { ar: 'الهبوط', en: 'The Descent' } },
-  { id: 2, minDay: 15, title: { ar: 'الضغط', en: 'The Pressure' } },
-  { id: 3, minDay: 35, title: { ar: 'الصدى', en: 'The Echo' } },
-  { id: 4, minDay: 60, title: { ar: 'أعماق الصفر', en: 'Abyss Zero' } },
+  { id: 1, minDay: 1, title: { ar: 'البقاء في الظلام', en: 'Survival in the Dark' } },
+  { id: 2, minDay: 26, title: { ar: 'همسات خلف الزجاج', en: 'Whispers Beyond the Glass' } },
+  { id: 3, minDay: 51, title: { ar: 'كذبة السطح', en: 'The Surface Lie' } },
+  { id: 4, minDay: 81, title: { ar: 'حساب الأعماق', en: 'Abyssal Reckoning' } },
 ];
 
+import { events } from './events.js';
 export const CARDS = [
   {
     id: 'lyra_filters',
@@ -40,7 +41,11 @@ export const CARDS = [
       en: 'A brawl broke out in the mess hall. Give me a night curfew and it will not happen again.',
     },
     left: { label: { ar: 'لا حظر تجول', en: 'No curfew' }, effects: { order: -12, sanity: 8 } },
-    right: { label: { ar: 'افرض الحظر', en: 'Impose it' }, effects: { order: 14, sanity: -10 }, setsFlag: 'curfew' },
+    right: {
+      label: { ar: 'افرض الحظر', en: 'Impose it' },
+      effects: { order: 14, sanity: -10 },
+      setsFlag: 'curfew',
+    },
   },
   {
     id: 'noah_vigil',
@@ -50,8 +55,15 @@ export const CARDS = [
       ar: 'الأعماق تنادينا. دعني أقيم سهرة إنصات عند النافذة الكبرى.',
       en: 'The deep is calling us. Let me hold a listening vigil at the great window.',
     },
-    left: { label: { ar: 'عودوا للعمل', en: 'Back to work' }, effects: { sanity: -10, order: 6, resources: 6 } },
-    right: { label: { ar: 'أقم السهرة', en: 'Hold the vigil' }, effects: { sanity: 14, order: -8 }, setsFlag: 'vigil' },
+    left: {
+      label: { ar: 'عودوا للعمل', en: 'Back to work' },
+      effects: { sanity: -10, order: 6, resources: 6 },
+    },
+    right: {
+      label: { ar: 'أقم السهرة', en: 'Hold the vigil' },
+      effects: { sanity: 14, order: -8 },
+      setsFlag: 'vigil',
+    },
   },
   {
     id: 'lyra_specimen',
@@ -63,7 +75,11 @@ export const CARDS = [
       en: 'We caught a glowing organism no human has ever seen. I want to keep it alive in the lab.',
     },
     left: { label: { ar: 'أعيديه للبحر', en: 'Release it' }, effects: { sanity: -6, order: -6 } },
-    right: { label: { ar: 'احتفظي به', en: 'Keep it' }, effects: { oxygen: -8, sanity: 8 }, setsFlag: 'specimen' },
+    right: {
+      label: { ar: 'احتفظي به', en: 'Keep it' },
+      effects: { oxygen: -8, sanity: 8 },
+      setsFlag: 'specimen',
+    },
   },
   {
     id: 'marcus_rations',
@@ -74,7 +90,10 @@ export const CARDS = [
       en: 'Stores are thinning. I propose smaller rations, handed out by my guards.',
     },
     left: { label: { ar: 'حصص كاملة', en: 'Full rations' }, effects: { resources: -14, sanity: 10 } },
-    right: { label: { ar: 'قلّص الحصص', en: 'Cut rations' }, effects: { resources: 14, sanity: -10, order: -6 } },
+    right: {
+      label: { ar: 'قلّص الحصص', en: 'Cut rations' },
+      effects: { resources: 14, sanity: -10, order: -6 },
+    },
   },
   {
     id: 'lyra_reactor',
@@ -86,7 +105,10 @@ export const CARDS = [
       en: 'I can push the reactor past its rating. More air and heat, if the welds hold.',
     },
     left: { label: { ar: 'خطر جداً', en: 'Too risky' }, effects: { oxygen: -10, order: -6 } },
-    right: { label: { ar: 'ارفعي الطاقة', en: 'Overclock it' }, effects: { oxygen: 18, resources: -6, sanity: -5 } },
+    right: {
+      label: { ar: 'ارفعي الطاقة', en: 'Overclock it' },
+      effects: { oxygen: 18, resources: -6, sanity: -5 },
+    },
   },
   {
     id: 'noah_harvest',
@@ -112,7 +134,11 @@ export const CARDS = [
       en: 'The organism has multiplied! It produces oxygen, but the crew says it whispers at night.',
     },
     left: { label: { ar: 'أحرقيه', en: 'Burn it' }, effects: { oxygen: -10, sanity: 8 } },
-    right: { label: { ar: 'ازرعيه', en: 'Cultivate it' }, effects: { oxygen: 18, sanity: -14 }, setsFlag: 'legacy:bloom' },
+    right: {
+      label: { ar: 'ازرعيه', en: 'Cultivate it' },
+      effects: { oxygen: 18, sanity: -14 },
+      setsFlag: 'legacy:bloom',
+    },
   },
   {
     id: 'marcus_underground',
@@ -133,7 +159,7 @@ export const CARDS = [
     character: 'noah',
     chapter: 1,
     minDay: 2,
-    requiredFlag: 'legacy:bloom',
+    requiredFlag: 'prior:legacy:bloom',
     once: true,
     text: {
       ar: 'المشرف الذي سبقك زرع النور في المختبر. إنه ما زال هناك، ويتذكر اسمك.',
@@ -142,4 +168,5 @@ export const CARDS = [
     left: { label: { ar: 'أغلق المختبر', en: 'Seal the lab' }, effects: { oxygen: -12, order: 8 } },
     right: { label: { ar: 'خذني إليه', en: 'Take me to it' }, effects: { sanity: -10, oxygen: 14 } },
   },
+  ...events,
 ];

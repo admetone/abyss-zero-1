@@ -1,3 +1,4 @@
+import { Admin } from './Admin';
 import { useState } from 'react';
 import type { useGame } from '@/game/useGame';
 import { Modal } from './Modal';
@@ -24,17 +25,37 @@ export function SettingsDialog({ game, open, onClose, onMenu, onReset }: Setting
       <div className="setting">
         <span id="setting-language">{t('language')}</span>
         <div className="segment" role="group" aria-labelledby="setting-language">
-          <button type="button" lang="ar" aria-pressed={lang === 'ar'} onClick={() => game.setLang('ar')} data-testid="button-lang-ar">
+          <button
+            type="button"
+            lang="ar"
+            aria-pressed={lang === 'ar'}
+            onClick={() => game.setLang('ar')}
+            data-testid="button-lang-ar"
+          >
             {t('langAr')}
           </button>
-          <button type="button" lang="en" aria-pressed={lang === 'en'} onClick={() => game.setLang('en')} data-testid="button-lang-en">
+          <button
+            type="button"
+            lang="en"
+            aria-pressed={lang === 'en'}
+            onClick={() => game.setLang('en')}
+            data-testid="button-lang-en"
+          >
             {t('langEn')}
           </button>
         </div>
       </div>
       <div className="setting">
         <span>{t('sound')}</span>
-        <button type="button" className="switch" role="switch" aria-checked={sound} aria-label={t('sound')} onClick={game.toggleSound} data-testid="switch-sound">
+        <button
+          type="button"
+          className="switch"
+          role="switch"
+          aria-checked={sound}
+          aria-label={t('sound')}
+          onClick={game.toggleSound}
+          data-testid="switch-sound"
+        >
           <span>{t(sound ? 'on' : 'off')}</span>
           <i aria-hidden="true" />
         </button>
@@ -44,7 +65,13 @@ export function SettingsDialog({ game, open, onClose, onMenu, onReset }: Setting
           <div role="alert">
             <p>{t('resetConfirm')}</p>
             <div className="pair">
-              <button type="button" className="btn btn-ghost" onClick={() => setAsking(false)} autoFocus data-testid="button-reset-cancel">
+              <button
+                type="button"
+                className="btn btn-ghost"
+                onClick={() => setAsking(false)}
+                autoFocus
+                data-testid="button-reset-cancel"
+              >
                 {t('cancel')}
               </button>
               <button
@@ -61,7 +88,12 @@ export function SettingsDialog({ game, open, onClose, onMenu, onReset }: Setting
             </div>
           </div>
         ) : (
-          <button type="button" className="reset-link" onClick={() => setAsking(true)} data-testid="button-reset">
+          <button
+            type="button"
+            className="reset-link"
+            onClick={() => setAsking(true)}
+            data-testid="button-reset"
+          >
             {t('resetProgress')}
           </button>
         )}
@@ -71,6 +103,7 @@ export function SettingsDialog({ game, open, onClose, onMenu, onReset }: Setting
           {t('mainMenu')}
         </button>
       )}
+      {open && <Admin game={game} />}
     </Modal>
   );
 }

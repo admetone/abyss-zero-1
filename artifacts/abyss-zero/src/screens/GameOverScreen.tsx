@@ -1,6 +1,6 @@
 import { motion, useMotionValue } from 'framer-motion';
 import type { StatKey } from '@/data/cards';
-import { ENDINGS, type EndingId } from '@/data/endings';
+import { STORIES, ENDINGS, type EndingId } from '@/data/endings';
 import { daysSurvived, type Run } from '@/game/engine';
 import type { useGame } from '@/game/useGame';
 import { Tank } from '@/components/Tank';
@@ -15,7 +15,8 @@ interface GameOverScreenProps {
 export function GameOverScreen({ game, run, ending, onMenu }: GameOverScreenProps) {
   const { t, lang, best, isNewBest, runNumber } = game;
   const lean = useMotionValue(0);
-  const stat = ending.split('_')[0] as StatKey;
+  const story = ending in STORIES;
+  const stat = (story ? 'sanity' : ending === 'ocean' ? 'oxygen' : ending.split('_')[0]) as StatKey;
   const cause = ENDINGS[ending];
 
   return (
@@ -30,7 +31,7 @@ export function GameOverScreen({ game, run, ending, onMenu }: GameOverScreenProp
       >
         <Tank stat={stat} value={run.stats[stat]} lean={lean} iconSize={34} />
       </motion.div>
-      <p className="over-kicker">{t('gameOver')}</p>
+      <p className="over-kicker">{story ? t('endings') : t('gameOver')}</p>
       <motion.h1
         className="display"
         initial={{ scale: 1.16, opacity: 0.3 }}
@@ -64,7 +65,12 @@ export function GameOverScreen({ game, run, ending, onMenu }: GameOverScreenProp
       </div>
 
       <div className="over-actions">
-        <button type="button" className="btn btn-primary" onClick={game.startRun} data-testid="button-next-overseer">
+        <button
+          type="button"
+          className="btn btn-primary"
+          onClick={game.startRun}
+          data-testid="button-next-overseer"
+        >
           {t('nextOverseer')}
         </button>
         <button
