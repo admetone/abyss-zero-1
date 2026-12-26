@@ -23,13 +23,18 @@ export interface Run extends ReturnType<typeof emptyItems> {
 export const getCard = (id: string): Card => loadCards().find((c) => c.id === id)!;
 export const getChapter = (day: number) =>
   [...CHAPTERS].reverse().find((c) => day >= c.minDay) ?? CHAPTERS[0];
+/** A spent pact can be offered again; a lost ring cannot. */
+function canGain(run: Run, item: 'ring' | 'book' | 'pact') {
+  if (item === 'book') return !run.book;
+  return run[item] === 'absent' || run[item] === 'USED';
+}
 export function pickCard(run: Run, completed: string[], random = Math.random) {
   const { day, flags, stats } = run,
     chapter = getChapter(day).id;
   const excluded = new Set([...run.playedInCurrentRun, ...completed]);
   const eligible = loadCards().filter(
     (c) =>
-      ![c.left, c.right].some((s) => s.item && (s.item === 'book' ? run.book : run[s.item] !== 'absent')) &&
+      ![c.left, c.right].some((s) => s.item && !canGain(run, s.item)) &&
       (!c.opening || day === 1) &&
       !excluded.has(c.id) &&
       day >= (c.minDay ?? 1) &&
@@ -123,7 +128,7 @@ export function applyChoice(run: Run, side: Side, completed: string[] = []): Run
   for (const k of STAT_KEYS)
     next.stats[k] = Math.max(0, Math.min(100, next.stats[k] + (choice.effects[k] ?? 0)));
   if (choice.item === 'book') next.book = true;
-  else if (choice.item && next[choice.item] === 'absent') next[choice.item] = 'ready';
+  else if (choice.item && canGain(next, choice.item)) next[choice.item] = 'ready';
   const result = resolve(next, choice.oceanFall);
   result.ending ??= choice.ending ?? null;
   return result.ending ? result : draw(result, completed);

@@ -1294,5 +1294,250 @@ export const CARDS = [
       effects: { oxygen: 10, sanity: -10 },
     },
   },
+  {
+    id: 's5_celebrations',
+    character: 'mora',
+    chapter: 3,
+    text: {
+      ar: 'السكان يقيمون احتفالات سرية استعداداً ليوم الخروج. الضجيج قد يلفت انتباه نظام المراقبة إيكو.',
+      en: "Residents are holding secret celebrations for Ascension Day. The noise might alert ECHO's surveillance.",
+    },
+    left: {
+      label: { ar: 'اطلب منهم التزام الصمت', en: 'Ask them to stay quiet' },
+      effects: { order: 10, sanity: -10 },
+    },
+    right: {
+      label: { ar: 'شاركهم الاحتفال لرفع معنوياتهم', en: 'Join them to boost morale' },
+      effects: { order: -15, sanity: 20 },
+    },
+  },
+  {
+    id: 's5_serum',
+    character: 'aris',
+    chapter: 3,
+    text: {
+      ar: 'طورتُ مصلًا من أنسجة الكائنات البحرية يسمح للبشر بتحمل الضغط العالي أثناء الصعود للسطح، لكن آثاره الجانبية مؤلمة.',
+      en: 'I developed a serum from sea creatures allowing humans to endure high pressure during ascent, though side effects are painful.',
+    },
+    left: {
+      label: { ar: 'وزّع المصل على السكان', en: 'Distribute serum to all' },
+      effects: { resources: -15, sanity: -15, oxygen: 15 },
+    },
+    right: {
+      label: { ar: 'اختبره على المتطوعين فقط', en: 'Test on volunteers only' },
+      effects: { resources: -5, sanity: 10 },
+    },
+  },
+  {
+    id: 's5_lastpact',
+    character: 'envoy',
+    chapter: 3,
+    isOneTimeStory: true,
+    minDay: 60,
+    text: {
+      ar: 'لقد اقتربت من كشف الحقيقة أيها المُشرف. إن كنت قد فقدت ميثاقنا السابق أو لم تأخذه، فهذه فرصتك الأخيرة قبل العاصفة.',
+      en: 'You are close to the truth, Overseer. If you lost our previous Pact or never took it, this is your last chance before the storm.',
+    },
+    left: {
+      label: { ar: 'ارفض، سنعتمد على أنفسنا', en: 'Refuse, we rely on ourselves' },
+      effects: { order: -5, sanity: 15 },
+    },
+    right: {
+      label: { ar: 'اقبل الميثاق مقابل التضحية', en: 'Accept Pact for a sacrifice' },
+      effects: { sanity: -15 },
+      item: 'pact',
+    },
+  },
+  {
+    id: 's5_reboot',
+    character: 'echo',
+    chapter: 3,
+    text: {
+      ar: 'رصدتُ محاولات لاختراق شفرة المصدر الخاصة بي. هل تريد إعادة ضبط النظام ومسح ذاكرة القبة؟',
+      en: "I detected attempts to hack my source code. Do you wish to reboot the system and wipe the dome's memory?",
+    },
+    left: {
+      label: { ar: 'ارفض وأكمل الاختراق', en: 'Refuse and continue hack' },
+      effects: { order: -15, sanity: 10 },
+    },
+    right: {
+      label: { ar: 'أوهمه بأنك توافق', en: 'Trick it into thinking you agree' },
+      effects: { oxygen: -10, order: 15, sanity: -10 },
+    },
+  },
+  {
+    id: 's5_divided',
+    character: 'marcus',
+    chapter: 3,
+    text: {
+      ar: 'الحرس منقسمون الآن؛ نصفهم يريد الهروب للسطح مع الشعب، والنصف الآخر يريد البقاء تحت حماية إيكو.',
+      en: "The guards are divided; half want to escape to the surface with the people, half want to stay under ECHO's protection.",
+    },
+    left: {
+      label: { ar: 'ادعم المتمردين ضد إيكو', en: 'Support rebels against ECHO' },
+      effects: { order: -20, sanity: 20 },
+    },
+    right: {
+      label: { ar: 'أعد الانضباط بالقوة', en: 'Restore discipline by force' },
+      effects: { order: 20, sanity: -20 },
+    },
+  },
+  {
+    id: 's5_sabotage',
+    character: 'lyra',
+    chapter: 3,
+    text: {
+      ar: 'أنابيب التبريد الرئيسية تتعرض للتخريب المتعمد! شخص ما داخل غرفة التحكم يعمل لصالح النخبة في الأعلى.',
+      en: 'Main cooling pipes are being sabotaged! Someone inside the control room works for the surface elite.',
+    },
+    left: {
+      label: { ar: 'أغلق غرفة التحكم وحقق', en: 'Lock control room & investigate' },
+      effects: { oxygen: -15, order: 15 },
+    },
+    right: {
+      label: { ar: 'أصلح الأنابيب وتجاهل الجاسوس', en: 'Repair pipes & ignore spy' },
+      effects: { oxygen: 15, order: -15 },
+    },
+  },
+  {
+    id: 's5_weapons',
+    character: 'silas',
+    chapter: 3,
+    text: {
+      ar: 'فتحتُ مخازني السرية من الأسلحة والذخيرة القديمة. يمكنني تسليح السكان ليوم المواجهة الكبير.',
+      en: 'I opened my secret vaults of old weapons and ammo. I can arm the residents for the big confrontation day.',
+    },
+    left: {
+      label: { ar: 'سلّح الشعب فوراً', en: 'Arm the people immediately' },
+      effects: { order: -15, resources: -10, sanity: 15 },
+    },
+    right: {
+      label: { ar: 'صادر الأسلحة للجيش فقط', en: 'Seize weapons for army only' },
+      effects: { order: 15, resources: 5, sanity: -15 },
+    },
+  },
+  {
+    id: 's5_cables',
+    character: 'elena',
+    chapter: 3,
+    text: {
+      ar: 'وجدنا خريطة كابلات الاتصالات التي تربط القبة بالسطح. قطعها سيحرمنا من المعلومات، لكنه سيمنعهم من تدميرنا عن بُعد.',
+      en: 'We found the comms cable map linking the dome to the surface. Cutting it blinds us, but prevents remote self-destruct.',
+    },
+    left: {
+      label: { ar: 'اقطع الكابلات فوراً', en: 'Cut the cables immediately' },
+      effects: { oxygen: -10, order: 15, sanity: -10 },
+    },
+    right: {
+      label: { ar: 'اخترق الكابلات لبث رسالتنا', en: 'Hack cables to broadcast message' },
+      effects: { order: -15, sanity: 20 },
+    },
+  },
+  {
+    id: 's5_fuel',
+    character: 'vance',
+    chapter: 3,
+    text: {
+      ar: 'أسطول غواصات الهروب جاهز بنسبة 90%، لكننا نحتاج لوقود المفاعل لتشغيلها جميعاً دفعة واحدة.',
+      en: 'The escape sub fleet is 90% ready, but we need reactor fuel to launch them all at once.',
+    },
+    left: {
+      label: { ar: 'اسحب الوقود من المفاعل', en: 'Drain fuel from reactor' },
+      effects: { oxygen: -20, resources: 15, sanity: 10 },
+    },
+    right: {
+      label: { ar: 'استخدم البطاريات الاحتياطية', en: 'Use backup batteries' },
+      effects: { oxygen: 5, resources: -15, sanity: -5 },
+    },
+  },
+  {
+    id: 's5_panic',
+    character: 'sara',
+    chapter: 3,
+    text: {
+      ar: 'انتشار حالات الذعر الجماعي بسبب اقتراب موعد المواجهة. المستشفيات ممتلئة عن آخرها.',
+      en: 'Mass panic attacks are spreading as confrontation nears. Hospitals are completely full.',
+    },
+    left: {
+      label: { ar: 'وزع المهدئات مجاناً', en: 'Distribute sedatives freely' },
+      effects: { resources: -15, sanity: 20 },
+    },
+    right: {
+      label: { ar: 'ألقِ خطاباً حماسياً للشعب', en: 'Give an inspiring speech' },
+      effects: { order: 10, sanity: 10 },
+    },
+  },
+  {
+    id: 's5_trap',
+    character: 'noah',
+    chapter: 3,
+    text: {
+      ar: 'أتباعي يحذرون من أن الصعود للسطح هو فخ، وأن النجاة الحقيقية هي في البقاء في الأعماق والتطور.',
+      en: 'My followers warn that ascending to the surface is a trap, and true survival lies in staying below and evolving.',
+    },
+    left: {
+      label: { ar: 'تجاهل نبوءاته واستمر', en: 'Ignore his prophecies' },
+      effects: { order: 10, sanity: -10 },
+    },
+    right: {
+      label: { ar: 'استمع لتحذيراته بجدية', en: 'Listen to his warnings' },
+      effects: { order: -10, sanity: 10 },
+    },
+  },
+  {
+    id: 's5_implosion',
+    character: 'kael',
+    chapter: 3,
+    text: {
+      ar: 'الضغط الخارجي وصل للحد الأقصى! إما أن نبدأ عملية الصعود أو الغمر خلال الأيام القادمة وإلا ستنفجر القبة.',
+      en: 'External pressure hit maximum! We must initiate ascent or submersion soon, or the dome will implode.',
+    },
+    left: {
+      label: { ar: 'عزز الدروع لآخر مرة', en: 'Reinforce shields one last time' },
+      effects: { oxygen: -10, resources: -15, sanity: 5 },
+    },
+    right: {
+      label: { ar: 'جهّز صمامات الإطلاق', en: 'Prepare launch valves' },
+      effects: { oxygen: -15, order: 10, sanity: 10 },
+    },
+  },
+  {
+    id: 's5_blockade',
+    character: 'thorne',
+    chapter: 3,
+    text: {
+      ar: 'قناصة الغواصات المعادية يحاصرون مخرج القبة العلوي. يجب فتح ثغرة في حصارهم.',
+      en: 'Enemy sub snipers are blockading the upper dome exit. We must break through their blockade.',
+    },
+    left: {
+      label: { ar: 'هجوم مفاجئ بكل الطوربيدات', en: 'Surprise attack with all torpedoes' },
+      effects: { oxygen: -10, order: 20, resources: -20 },
+    },
+    right: {
+      label: { ar: 'استخدم تمويهاً حرارياً', en: 'Use thermal decoys' },
+      effects: { oxygen: -15, order: -5, resources: -5 },
+    },
+  },
+  {
+    id: 's5_reckoning',
+    character: 'echo',
+    chapter: 3,
+    isOneTimeStory: true,
+    minDay: 79,
+    forcedDay: 80,
+    setsFlag: 'chapter_4_unlocked',
+    text: {
+      ar: "وصلتَ لليوم 80. تم تجاوز جدران الحماية بنجاح. كل الخيارات المصيرية مفتوحة الآن.. مرحباً بك في 'حساب الأعماق'.",
+      en: "Day 80 reached. Firewalls successfully breached. All fateful choices are now unlocked.. Welcome to 'Abyssal Reckoning'.",
+    },
+    left: {
+      label: { ar: 'واجه مصيرك بشجاعة', en: 'Face your destiny bravely' },
+      effects: { oxygen: 5, order: 5, resources: 5, sanity: 5 },
+    },
+    right: {
+      label: { ar: 'استعد للنهاية الكبرى', en: 'Prepare for the grand finale' },
+      effects: { oxygen: 5, order: 5, resources: 5, sanity: 5 },
+    },
+  },
   ...events,
 ];

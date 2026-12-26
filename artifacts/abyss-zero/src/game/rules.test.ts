@@ -65,6 +65,8 @@ for (const side of ['left', 'right'] as const)
   );
 assert.equal(applyChoice({ ...start, cardId: 's5_bomb' }, 'right').ending, 'ocean');
 assert.equal(applyChoice({ ...start, cardId: 's5_bomb', ring: 'ready' }, 'right').ring, 'consumed');
+assert.equal(applyChoice({ ...start, cardId: 's5_lastpact', pact: 'USED' }, 'right').pact, 'ready');
+assert.equal(pickCard({ ...start, day: 80 }, []), 's5_reckoning');
 const active = activate({ ...start, pact: 'ready' });
 assert.equal(active.stats.sanity, 25);
 assert.equal(active.pact, 'ACTIVE');
@@ -84,7 +86,7 @@ let seed = 1299;
 Math.random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const reached = new Set(),
   completed = ['contract', 'memory'];
-for (let i = 0; i < 50; i++) {
+for (let i = 0; i < 400; i++) {
   let run = createRun([], completed);
   while (!run.ending) {
     assert(!completed.includes(run.cardId));
