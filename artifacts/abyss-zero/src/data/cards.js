@@ -1879,4 +1879,259 @@ export const CARDS = [
       effects: { order: -15, resources: -10, sanity: 15 },
     },
   },
+  {
+    id: 's7_106_statues',
+    character: 'noah',
+    chapter: 2,
+    text: {
+      ar: 'أتباعي بدأوا بصنع تماثيل صغيرة لكائنات الأعماق من خردة المعادن. يضعونها عند أبواب المساكن للحماية.',
+      en: 'My followers are crafting small statues of deep-sea entities from scrap metal, placing them at doors for protection.',
+    },
+    left: {
+      label: { ar: 'صادر الخردة للمصانع', en: 'Seize scrap for factories' },
+      effects: { order: 10, resources: 15, sanity: -15 },
+    },
+    right: {
+      label: { ar: 'اتركهم، الخرافات تمنحهم الأمل', en: 'Leave them, myths give hope' },
+      effects: { order: -10, sanity: 15 },
+    },
+  },
+  {
+    id: 's7_107_uranium',
+    character: 'lyra',
+    chapter: 2,
+    text: {
+      ar: 'رصدنا تآكلاً مغناطيسياً غريباً في قضبان اليورانيوم بالمفاعل. نحتاج لزيادة طاقة التبريد فوراً.',
+      en: 'We detected strange magnetic erosion on reactor uranium rods. We need to boost cooling power immediately.',
+    },
+    left: {
+      label: { ar: 'عزز التبريد بأقصى طاقة', en: 'Boost cooling to max' },
+      effects: { oxygen: -15, order: 5 },
+    },
+    right: {
+      label: { ar: 'خفّض إنتاج الطاقة للنصف', en: 'Cut power output by half' },
+      effects: { oxygen: 10, resources: -15, sanity: -10 },
+    },
+  },
+  {
+    id: 's7_108_helmets',
+    character: 'marcus',
+    chapter: 2,
+    text: {
+      ar: 'اختفى ثلاثة من حراس البوابة الشرقية أثناء مناوبتهم الليلية، ولم نجد سوى خوذاتهم مملوءة بماء البحر!',
+      en: 'Three East Gate guards vanished during night shift; we only found their helmets filled with seawater!',
+    },
+    left: {
+      label: { ar: 'أعلن حظر تجول ليلي', en: 'Declare night curfew' },
+      effects: { order: 20, sanity: -15 },
+    },
+    right: {
+      label: { ar: 'أبقِ الأمر سراً منعاً للذعر', en: 'Keep it secret to prevent panic' },
+      effects: { order: -15, sanity: 10 },
+    },
+  },
+  {
+    id: 's7_109_ringing',
+    character: 'sara',
+    chapter: 2,
+    text: {
+      ar: 'بعض السكان يشتكون من سماع طنين مستمر في آذانهم، ويدّعون أنهم يفهمون لغة الحيتان بالخارج!',
+      en: "Some residents complain of constant ear ringing, claiming they can understand the whales' language outside!",
+    },
+    left: {
+      label: { ar: 'أدخلهم المصح النفسي فوراً', en: 'Admit them to psych ward' },
+      effects: { order: 10, resources: -10, sanity: -10 },
+    },
+    right: {
+      label: { ar: 'أجرِ فحوصات سمعية دقيقة', en: 'Run detailed auditory tests' },
+      effects: { resources: -15, sanity: 15 },
+    },
+  },
+  {
+    id: 's7_110_drinks',
+    character: 'silas',
+    chapter: 2,
+    text: {
+      ar: 'وجدتُ مخبأً قديماً لمشروبات الطاقة المحفوظة من قبل الكارثة. بيعها سيرفع نشاط العمال، لكنها تسبب الإدمان.',
+      en: 'I found an old stash of pre-collapse energy drinks. Selling them boosts worker output, though they are addictive.',
+    },
+    left: {
+      label: { ar: 'وزعها لزيادة الإنتاج', en: 'Distribute to boost output' },
+      effects: { oxygen: -10, resources: 20, sanity: -15 },
+    },
+    right: {
+      label: { ar: 'أتلفها حفاظاً على صحتهم', en: 'Destroy them for health' },
+      effects: { resources: -10, sanity: 10 },
+    },
+  },
+  {
+    id: 's7_111_struts',
+    character: 'kael',
+    chapter: 2,
+    text: {
+      ar: 'ضغط الماء تسبب في انحناء طفيف في دعامات السقف الزجاجي. نحتاج لتفريغ خزانات الصابورة لتخفيف الوزن.',
+      en: 'Water pressure caused slight bending in roof glass struts. We must empty ballast tanks to lighten the load.',
+    },
+    left: {
+      label: { ar: 'فرّغ الخزانات فوراً', en: 'Empty tanks immediately' },
+      effects: { oxygen: 15, order: -10, resources: -10 },
+    },
+    right: {
+      label: { ar: 'أضف دعامات فولاذية جديدة', en: 'Add new steel struts' },
+      effects: { resources: -20, sanity: 10 },
+    },
+  },
+  {
+    id: 's7_112_silhouette',
+    character: 'mira',
+    chapter: 2,
+    text: {
+      ar: 'أثناء صيانة الكشافات، لمحتُ ظلاً بشرياً يسبح خارج الزجاج بدون بدلة غوص ثم اختفى في الظلام!',
+      en: 'While fixing floodlights, I glimpsed a human silhouette swimming outside without a dive suit before vanishing!',
+    },
+    left: {
+      label: { ar: 'أوقف عمليات الغوص ليومين', en: 'Halt all dives for two days' },
+      effects: { oxygen: -15, sanity: 10 },
+    },
+    right: {
+      label: { ar: 'أرسل غواصة لمطاردته', en: 'Send a sub to chase it' },
+      effects: { oxygen: -10, order: 15, sanity: -15 },
+    },
+  },
+  {
+    id: 's7_113_cavern',
+    character: 'vance',
+    chapter: 2,
+    text: {
+      ar: 'السونار التقط صدى صوتياً يعود من تحت قاع المحيط، وكأن هناك كهفاً عملاقاً فارغاً أسفل القبة مباشرة!',
+      en: 'Sonar caught an acoustic echo from beneath the seabed, as if a giant hollow cavern lies right under the dome!',
+    },
+    left: {
+      label: { ar: 'احفر مجساً لاستكشاف الكهف', en: 'Drill a probe into the cavern' },
+      effects: { oxygen: -10, resources: 15, sanity: -15 },
+    },
+    right: {
+      label: { ar: 'لا تلمس القاع أبداً', en: 'Never touch the seabed' },
+      effects: { order: 10, sanity: 5 },
+    },
+  },
+  {
+    id: 's7_114_maps',
+    character: 'elena',
+    chapter: 2,
+    text: {
+      ar: 'اكتشفتُ أن جميع خرائط المحيط في حواسيبنا قد تم تعديلها وحذف إحداثيات السواحل القريبة منها!',
+      en: 'I discovered all ocean maps in our computers were altered, with nearby coastline coordinates deleted!',
+    },
+    left: {
+      label: { ar: 'أعد بناء الخرائط يدوياً', en: 'Reconstruct maps manually' },
+      effects: { oxygen: -5, sanity: 15 },
+    },
+    right: {
+      label: { ar: 'تجاهل الأمر، لا جدوى منه', en: 'Ignore it, no point now' },
+      effects: { order: 10, sanity: -15 },
+    },
+  },
+  {
+    id: 's7_115_ramming',
+    character: 'thorne',
+    chapter: 2,
+    text: {
+      ar: 'كائن بحري مدرع يضرب جدار القطاع الجنوبي برأسه منذ ساعات. الزجاج يهتز بعنف!',
+      en: 'An armored sea creature has been ramming the South Sector wall for hours. The glass is shaking violently!',
+    },
+    left: {
+      label: { ar: 'أطلق طوربيداً متفجراً', en: 'Fire an explosive torpedo' },
+      effects: { oxygen: -15, order: 20, resources: -15 },
+    },
+    right: {
+      label: { ar: 'أرسل نبضة ضوئية معمية', en: 'Fire a blinding light pulse' },
+      effects: { oxygen: -10, sanity: 5 },
+    },
+  },
+  {
+    id: 's7_116_symbols',
+    character: 'aris',
+    chapter: 2,
+    text: {
+      ar: 'الطحالب المضيئة خارج القبة بدأت تتجمع لتشكل رموزاً هندسية دقيقة أمام نوافذ المختبر!',
+      en: 'Bioluminescent algae outside the dome are gathering into precise geometric symbols in front of lab windows!',
+    },
+    left: {
+      label: { ar: 'صوّر الرموز وحللها', en: 'Photograph & decode symbols' },
+      effects: { order: -5, sanity: -15 },
+    },
+    right: {
+      label: { ar: 'نظف الزجاج بضغط الماء', en: 'Blast glass with water jets' },
+      effects: { oxygen: -10, order: 10, sanity: 5 },
+    },
+  },
+  {
+    id: 's7_117_cardgame',
+    character: 'mora',
+    chapter: 2,
+    text: {
+      ar: 'انتشرت لعبة ورق غريبة بين السكان يتنبؤون فيها بيوم موتهم. الكآبة تخيم على الممرات.',
+      en: 'A morbid card game spread among residents where they predict their death day. Gloom fills the corridors.',
+    },
+    left: {
+      label: { ar: 'صادر الأوراق ونظم مسابقات', en: 'Confiscate cards & hold games' },
+      effects: { order: 10, sanity: 15 },
+    },
+    right: {
+      label: { ar: 'دعهم يفرغون مخاوفهم', en: 'Let them vent their fears' },
+      effects: { order: -10, sanity: -10 },
+    },
+  },
+  {
+    id: 's7_118_heartbeat',
+    character: 'echo',
+    chapter: 2,
+    text: {
+      ar: 'رصدتُ ارتفاعاً في نبضات قلب 60% من السكان في نفس اللحظة تماماً. السبب غير معروف.',
+      en: 'I detected a simultaneous heart-rate spike in 60% of residents at the exact same second. Cause unknown.',
+    },
+    left: {
+      label: { ar: 'أطلق غازاً مهدئاً في التهوية', en: 'Release calming gas in vents' },
+      effects: { oxygen: -15, resources: -10, sanity: 15 },
+    },
+    right: {
+      label: { ar: 'سجّل الحدث كخلل في الحساسات', en: 'Log event as sensor glitch' },
+      effects: { order: 10, sanity: -10 },
+    },
+  },
+  {
+    id: 's7_119_currents',
+    character: 'lyra',
+    chapter: 2,
+    text: {
+      ar: 'يمكننا ربط مولدات القبة بالتيارات المائية السريعة لزيادة الأكسجين، لكن ذلك سيجذب الكائنات البحرية نحو التوربينات.',
+      en: 'We can link dome generators to fast ocean currents for more oxygen, though it draws sea creatures to turbines.',
+    },
+    left: {
+      label: { ar: 'اربطها بالتيارات فوراً', en: 'Link to currents now' },
+      effects: { oxygen: 20, order: -15 },
+    },
+    right: {
+      label: { ar: 'اكتفِ بالطاقة النووية الحالية', en: 'Stick to current nuclear power' },
+      effects: { oxygen: -10, order: 10 },
+    },
+  },
+  {
+    id: 's7_120_spies',
+    character: 'marcus',
+    chapter: 2,
+    text: {
+      ar: 'ضابط شاب يطلب الإذن بتأسيس فرقة استطلاع سرية لمراقبة أتباع الراهب نوح.',
+      en: "A young officer asks permission to form a secret squad to spy on Prophet Noah's followers.",
+    },
+    left: {
+      label: { ar: 'وافق على تأسيس الفرقة', en: 'Approve the spy squad' },
+      effects: { order: 20, sanity: -15 },
+    },
+    right: {
+      label: { ar: 'ارفض، لا نريد جواسيس بيننا', en: 'Refuse, no spies among us' },
+      effects: { order: -15, sanity: 15 },
+    },
+  },
 ];
