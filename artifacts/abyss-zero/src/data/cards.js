@@ -2134,4 +2134,89 @@ export const CARDS = [
       effects: { order: -15, sanity: 15 },
     },
   },
+  {
+    id: 's7_121_flour',
+    character: 'silas',
+    chapter: 2,
+    text: {
+      ar: 'عطل في مطبخ القطاع الغربي أحرق نصف مخزون الدقيق. يمكنني تعويضه من السوق السوداء بسعر باهظ.',
+      en: 'A fire in the West Sector kitchen burned half the flour stock. I can replace it via black market at high cost.',
+    },
+    left: {
+      label: { ar: 'اشترِ الدقيق فوراً', en: 'Buy the flour immediately' },
+      effects: { order: -10, resources: 15, sanity: 10 },
+    },
+    right: {
+      label: { ar: 'قلّص حصص الخبز هذا الأسبوع', en: 'Cut bread rations this week' },
+      effects: { resources: -15, sanity: -15 },
+    },
+  },
+  {
+    id: 's7_122_firstborn',
+    character: 'sara',
+    chapter: 2,
+    text: {
+      ar: 'ولادة أول طفل داخل القبة منذ الكارثة! السكان يريدون إقامة احتفال كبير بهذه المناسبة.',
+      en: 'First baby born inside the dome since the collapse! Residents want to hold a huge celebration.',
+    },
+    left: {
+      label: { ar: 'موّل الاحتفال من المخازن', en: 'Fund celebration from vaults' },
+      effects: { resources: -15, sanity: 25 },
+    },
+    right: {
+      label: { ar: 'احتفال بسيط لتوفير الموارد', en: 'Keep it small to save stocks' },
+      effects: { resources: 5, sanity: -5 },
+    },
+  },
+  {
+    id: 's7_123_alarm',
+    character: 'kael',
+    chapter: 2,
+    text: {
+      ar: 'جرس الإنذار الخاص بالضغط يعمل بالخطأ كل فجر ويوقظ القبة بأكملها. إصلاحه يتطلب إيقاف نظام الإنذار ليوم كامل.',
+      en: 'The pressure alarm triggers falsely every dawn, waking the whole dome. Fixing it requires disabling alarms for a day.',
+    },
+    left: {
+      label: { ar: 'أوقف الإنذار وأصلحه', en: 'Disable alarm and fix it' },
+      effects: { order: -15, sanity: 15 },
+    },
+    right: {
+      label: { ar: 'تحمّل الإزعاج حفاظاً على الأمان', en: 'Endure noise for safety' },
+      effects: { order: 10, sanity: -15 },
+    },
+  },
+  {
+    id: 's7_124_cable',
+    character: 'mira',
+    chapter: 2,
+    text: {
+      ar: 'وجدتُ كابلاً سميكاً يمتد من قاع القبة نحو الظلام الدامس، ولم يكن موجوداً في مخططات البناء!',
+      en: "I found a thick cable running from the dome's base into the pitch dark, absent from all construction blueprints!",
+    },
+    left: {
+      label: { ar: 'اقطع الكابل فوراً', en: 'Sever the cable immediately' },
+      effects: { oxygen: -10, order: 15, sanity: -10 },
+    },
+    right: {
+      label: { ar: 'تتبع مصدره بالكاميرات', en: 'Trace its source with cameras' },
+      effects: { oxygen: -15, sanity: -15 },
+    },
+  },
+  {
+    id: 's7_125_warmcurrent',
+    character: 'vance',
+    chapter: 2,
+    text: {
+      ar: 'تيار مائي دافئ يمر فوق القبة الآن. يمكننا الصعود بالغواصة 500 متر لأعلى لالتقاط إشارات أوضح.',
+      en: 'A warm current is passing above the dome. We can take the sub 500m higher to catch clearer signals.',
+    },
+    left: {
+      label: { ar: 'أرسل الغواصة للأعلى', en: 'Send the sub upward' },
+      effects: { oxygen: -10, order: -10, sanity: 15 },
+    },
+    right: {
+      label: { ar: 'التزم بالعمق الآمن', en: 'Stay at safe depth' },
+      effects: { oxygen: 5, order: 10 },
+    },
+  },
 ];
