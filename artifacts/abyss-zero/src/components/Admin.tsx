@@ -40,7 +40,7 @@ export function Admin({ game: g }: { game: Game }) {
         onPointerUp={stop}
         onLostPointerCapture={stop}
       >
-        v1.0
+        v2.0
       </button>
       <Modal
         open={view !== 'hidden'}
@@ -114,6 +114,9 @@ function Tests({ game: g }: { game: Game }) {
         mark(true);
       }}
     >
+      <small>
+        {ar ? 'تؤثر الاختبارات على الحفظ والإحصائيات الفعلية.' : 'Tests affect your live save and records.'}
+      </small>
       {!r && <small>{ar ? 'سيبدأ الاختبار دورة جديدة' : 'Testing will start a new run.'}</small>}
       <label>
         {g.t('chapter')}
@@ -151,7 +154,7 @@ function Tests({ game: g }: { game: Game }) {
       <button className="btn btn-primary">
         {done ? (ar ? 'تم التطبيق' : 'Applied') : ar ? 'تطبيق' : 'Apply'}
       </button>
-      {(['ring', 'book', 'pact'] as const).map((k) => {
+      {(['ring', 'book', 'pact', 'vial'] as const).map((k) => {
         const has = r && (k === 'book' ? r.book : ['ready', 'ACTIVE'].includes(r[k]));
         return (
           <button

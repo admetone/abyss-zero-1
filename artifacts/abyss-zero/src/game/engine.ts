@@ -8,6 +8,7 @@ export const balanced = () => ({ oxygen: 50, order: 50, resources: 50, sanity: 5
 export const emptyItems = () => ({
   ring: 'absent' as 'absent' | 'ready' | 'consumed',
   pact: 'absent' as 'absent' | 'ready' | 'ACTIVE' | 'USED',
+  vial: 'absent' as 'absent' | 'ready' | 'used',
   book: false,
   reading: false,
 });
@@ -18,15 +19,32 @@ export interface Run extends ReturnType<typeof emptyItems> {
   playedInCurrentRun: string[];
   cardId: string;
   ending: EndingId | null;
-  notice?: 'ring' | 'pact' | 'activated';
+  notice?: 'ring' | 'pact' | 'activated' | 'vial';
 }
 export const getCard = (id: string): Card => lookupCard(id)!;
 export const getChapter = (day: number) =>
   [...CHAPTERS].reverse().find((c) => day >= c.minDay) ?? CHAPTERS[0];
 /** A spent pact can be offered again; a lost ring cannot. */
-function canGain(run: Run, item: 'ring' | 'book' | 'pact') {
+function canGain(run: Run, item: NonNullable<Card['left']['item']>) {
   if (item === 'book') return !run.book;
   return run[item] === 'absent' || run[item] === 'USED';
+}
+// Never recycle story branches, scripted draws, rare offers, or emergencies.
+export function isDaily(c: Card | undefined) {
+  return (
+    !!c &&
+    !c.isOneTimeStory &&
+    !c.opening &&
+    !c.forcedDay &&
+    !c.requiredFlag &&
+    c.drawChance === undefined &&
+    [c.left, c.right].every((choice) => {
+      const count = STAT_KEYS.filter((k) => choice.effects[k]).length;
+      return (
+        count >= 1 && count <= 2 && !choice.item && !choice.ending && !choice.nextCardId && !choice.oceanFall
+      );
+    })
+  );
 }
 export function pickCard(run: Run, completed: string[], random = Math.random) {
   const { day, flags, stats } = run,
@@ -34,16 +52,16 @@ export function pickCard(run: Run, completed: string[], random = Math.random) {
   const excluded = new Set([...run.playedInCurrentRun, ...completed]);
   const cards = loadCards();
   const followUps = new Set(cards.flatMap((c) => [c.left.nextCardId, c.right.nextCardId]));
-  const eligible = cards.filter(
+  const available = cards.filter(
     (c) =>
       ![c.left, c.right].some((s) => s.item && !canGain(run, s.item)) &&
       (!c.opening || day === 1) &&
-      !excluded.has(c.id) &&
       !followUps.has(c.id) &&
       day >= (c.minDay ?? 1) &&
       (!c.requiredFlag || flags.includes(c.requiredFlag)) &&
       (c.chapterOnly ? c.chapter === chapter : c.chapter <= chapter),
   );
+  const eligible = available.filter((c) => !excluded.has(c.id));
   const opening = eligible.find((c) => c.opening || c.forcedDay === day);
   if (opening) return opening.id;
   // Disjoint probability intervals keep each rare card's chance independent of deck size.
@@ -60,6 +78,9 @@ export function pickCard(run: Run, completed: string[], random = Math.random) {
   const ordinary = eligible.filter((c) => c.drawChance === undefined);
   const normal = ordinary.filter((c) => c.chapter === chapter);
   let pool = normal.length ? normal : ordinary;
+  if (!pool.length) {
+    pool = available.filter((c) => isDaily(c) && !completed.includes(c.id) && c.id !== run.cardId);
+  }
   const critical = STAT_KEYS.filter((k) => stats[k] <= 20 || stats[k] >= 80);
   if (critical.length && random() < 0.4) {
     const rescue = pool.filter((c) =>
@@ -74,9 +95,18 @@ export function pickCard(run: Run, completed: string[], random = Math.random) {
 }
 export function draw(run: Run, completed: string[]): Run {
   const cardId = pickCard(run, completed);
-  return { ...run, cardId, ending: cardId ? null : 'silence' };
+  // A reused card starts a fresh daily cycle. Keep story, crisis and rare history intact.
+  const playedInCurrentRun = run.playedInCurrentRun.includes(cardId)
+    ? run.playedInCurrentRun.filter((id) => id === run.cardId || !isDaily(getCard(id)))
+    : run.playedInCurrentRun;
+  return { ...run, playedInCurrentRun, cardId, ending: cardId ? null : 'silence' };
 }
-export function createRun(legacyFlags: string[], completed: string[] = [], lostRing = false): Run {
+export function createRun(
+  legacyFlags: string[],
+  completed: string[] = [],
+  lostRing = false,
+  prior = emptyItems(),
+): Run {
   return draw(
     {
       day: 1,
@@ -85,8 +115,11 @@ export function createRun(legacyFlags: string[], completed: string[] = [], lostR
       playedInCurrentRun: [],
       cardId: '',
       ending: null,
-      ...emptyItems(),
-      ring: lostRing ? 'consumed' : 'absent',
+      ring: lostRing ? 'consumed' : prior.ring,
+      pact: prior.pact,
+      book: prior.book,
+      vial: prior.vial,
+      reading: false,
     },
     completed,
   );
@@ -99,8 +132,16 @@ export function previewChoice(cardId: string, side: Side) {
     big: Math.abs(effects[key]!) >= 15,
   }));
 }
+export function clampStats(stats: Partial<Stats>): Stats {
+  const result = balanced();
+  for (const k of STAT_KEYS) {
+    const value = stats[k];
+    if (typeof value === 'number' && !Number.isNaN(value)) result[k] = Math.max(0, Math.min(100, value));
+  }
+  return result;
+}
 export function resolve(input: Run, fall = false) {
-  const run = { ...input, stats: { ...input.stats } };
+  const run = { ...input, stats: clampStats(input.stats) };
   if ((fall || !run.stats.oxygen) && run.ring === 'ready')
     return { ...run, stats: balanced(), ring: 'consumed', notice: 'ring' } as Run;
   if (fall) run.ending = 'ocean';
@@ -109,10 +150,16 @@ export function resolve(input: Run, fall = false) {
     run.pact = 'USED';
     run.notice = 'pact';
   }
-  for (const key of STAT_KEYS) {
-    if (run.stats[key] === 0 || run.stats[key] === 100) {
-      run.ending ??= `${key}_${run.stats[key] ? 'high' : 'low'}`;
-    }
+  // One dose covers all lethal bars on this swipe, not unrelated story deaths.
+  const lethal = STAT_KEYS.filter((key) => [0, 100].includes(run.stats[key]));
+  if (!run.ending && run.vial === 'ready' && lethal.length) {
+    for (const key of lethal) run.stats[key] = 50;
+    run.vial = 'used';
+    run.notice = 'vial';
+    return run;
+  }
+  for (const key of lethal) {
+    run.ending ??= `${key}_${run.stats[key] ? 'high' : 'low'}`;
   }
   return run;
 }

@@ -44,6 +44,13 @@ function App() {
           (view === 'play' && !!run && STAT_KEYS.some((k) => isCritical(run.stats[k])))
         }
       />
+      {game.saveWarning && (
+        <div role="alert" className="save-warning">
+          {game.lang === 'ar'
+            ? 'تعذّر الحفظ. تقدّمك الحالي مؤقت. تحقّق من تخزين المتصفح وعلامات التبويب الأخرى.'
+            : 'Saving unavailable. Progress is temporary. Check browser storage and other tabs.'}
+        </div>
+      )}
       <div className="column">
         <motion.div
           key={`${view}-${runNumber}`}

@@ -91,11 +91,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أبقِ التدفئة للسكان', en: 'Keep heating on' },
-      effects: { oxygen: -15, sanity: 10 },
+      effects: { oxygen: -15, order: 0, resources: 0, sanity: 10 },
     },
     right: {
       label: { ar: 'برّد المفاعل فوراً', en: 'Cool the reactor' },
-      effects: { oxygen: 15, order: -5, sanity: -10 },
+      effects: { oxygen: 15, order: 0, resources: 0, sanity: -10 },
     },
   },
   {
@@ -108,11 +108,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'اعفُ عنهم ووزع الطعام', en: 'Pardon & share food' },
-      effects: { order: -15, resources: -10, sanity: 15 },
+      effects: { oxygen: 0, order: -15, resources: -10, sanity: 15 },
     },
     right: {
       label: { ar: 'اسجنهم في الزنازين', en: 'Lock them up' },
-      effects: { order: 15, resources: 10, sanity: -15 },
+      effects: { oxygen: 0, order: 15, resources: 10, sanity: -15 },
     },
   },
   {
@@ -126,11 +126,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'مجرد تيارات مائية، اصمت', en: 'Just currents, silence' },
-      effects: { order: 10, sanity: -5 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'سجّل هذه الأصوات سراً', en: 'Record sounds secretly' },
-      effects: { oxygen: -5, order: -5, sanity: -10 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
       setsFlag: 'recorded_knocks',
     },
   },
@@ -144,11 +144,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'افتح مخزون الأدوية', en: 'Open medical stocks' },
-      effects: { resources: -15, sanity: 15 },
+      effects: { oxygen: 0, order: 0, resources: -15, sanity: 15 },
     },
     right: {
       label: { ar: 'اعزل المصابين بالقوة', en: 'Quarantine by force' },
-      effects: { order: 10, resources: 5, sanity: -15 },
+      effects: { oxygen: 0, order: 10, resources: 0, sanity: -15 },
     },
   },
   {
@@ -161,11 +161,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أغلق الأكسجين وأصلحه', en: 'Cut O2 and repair' },
-      effects: { oxygen: -15, order: -5, resources: 10, sanity: -10 },
+      effects: { oxygen: -15, order: 0, resources: 10, sanity: -10 },
     },
     right: {
       label: { ar: 'دعّمه بصفائح حديدية', en: 'Reinforce with steel' },
-      effects: { oxygen: 10, resources: -15, sanity: 5 },
+      effects: { oxygen: 10, order: 0, resources: -15, sanity: 5 },
     },
   },
   {
@@ -181,12 +181,12 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'صادره باسم القانون', en: 'Confiscate by law' },
-      effects: { order: 15, resources: -10 },
+      effects: { oxygen: 0, order: 15, resources: -10, sanity: 0 },
       item: 'ring',
     },
     right: {
       label: { ar: 'اشتره بمخزون الغذاء', en: 'Buy with food rations' },
-      effects: { order: -5, resources: -20, sanity: 5 },
+      effects: { oxygen: 0, order: -5, resources: -20, sanity: 0 },
       item: 'ring',
     },
   },
@@ -200,11 +200,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'ارفض، الخطر كبير', en: 'Deny, too dangerous' },
-      effects: { oxygen: -15, sanity: 5 },
+      effects: { oxygen: -15, order: 0, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'اسمح لها بالمهمة', en: 'Approve the dive' },
-      effects: { oxygen: 20, resources: -5, sanity: -5 },
+      effects: { oxygen: 20, order: 0, resources: -5, sanity: 0 },
     },
   },
   {
@@ -217,11 +217,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'شغّل شاشات السماء الوهمية', en: 'Run fake sky screens' },
-      effects: { oxygen: -10, resources: -5, sanity: 15 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 15 },
     },
     right: {
       label: { ar: 'وفّر الطاقة للمصانع', en: 'Save power for factories' },
-      effects: { oxygen: 10, resources: 10, sanity: -15 },
+      effects: { oxygen: 10, order: 0, resources: 0, sanity: -15 },
     },
   },
   {
@@ -234,11 +234,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أرسلها فوراً', en: 'Launch expedition' },
-      effects: { oxygen: -10, resources: 20, sanity: -5 },
+      effects: { oxygen: -10, order: 0, resources: 20, sanity: 0 },
     },
     right: {
       label: { ar: 'أبقها لحالات الطوارئ', en: 'Keep for emergencies' },
-      effects: { oxygen: 5, order: 10, resources: -10 },
+      effects: { oxygen: 0, order: 10, resources: -10, sanity: 0 },
     },
   },
   {
@@ -251,10 +251,13 @@ export const CARDS = [
       ar: 'وجدت في الأرشيف أن آخر 5 مشرفين ماتوا جميعاً في نفس اليوم من الشهر! هناك نمط يتكرر هنا.',
       en: 'I found in the archives that the last 5 Overseers all died on the exact same day of the month! A dark pattern repeats.',
     },
-    left: { label: { ar: 'أحرق هذه الوثائق', en: 'Burn these records' }, effects: { order: 10, sanity: 5 } },
+    left: {
+      label: { ar: 'أحرق هذه الوثائق', en: 'Burn these records' },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
+    },
     right: {
       label: { ar: 'ابحث عن أسمائهم', en: 'Investigate their names' },
-      effects: { order: -10, sanity: -15 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
       setsFlag: 'knows_cycle',
     },
   },
@@ -268,11 +271,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'اشحن الأسلحة فوراً', en: 'Charge weapons now' },
-      effects: { oxygen: -15, order: 15, resources: -10 },
+      effects: { oxygen: -15, order: 15, resources: -10, sanity: 0 },
     },
     right: {
       label: { ar: 'أطفئ الأضواء واختبئ', en: 'Lights out & hide' },
-      effects: { oxygen: 10, order: -10, sanity: -15 },
+      effects: { oxygen: 10, order: -10, resources: 0, sanity: -15 },
     },
   },
   {
@@ -285,11 +288,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'ازرعها في كل مكان', en: 'Grow them everywhere' },
-      effects: { oxygen: 20, resources: 5, sanity: -20 },
+      effects: { oxygen: 20, order: 0, resources: 5, sanity: -20 },
     },
     right: {
       label: { ar: 'أتلف العيّنات فوراً', en: 'Destroy the samples' },
-      effects: { oxygen: -10, order: 5, resources: -5, sanity: 10 },
+      effects: { oxygen: -10, order: 0, resources: -5, sanity: 10 },
     },
   },
   {
@@ -305,11 +308,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'ارفض عرض الظلال', en: 'Refuse the dark offer' },
-      effects: { order: -5, sanity: 10 },
+      effects: { oxygen: 0, order: -5, resources: 0, sanity: 10 },
     },
     right: {
       label: { ar: 'اقبل ميثاق الثلاثة', en: 'Accept Pact of Three' },
-      effects: { sanity: -10 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: -10 },
       item: 'pact',
     },
   },
@@ -323,11 +326,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'فرّغها في الشبكة', en: 'Dump into grid' },
-      effects: { oxygen: -10, order: -10, resources: 15 },
+      effects: { oxygen: -10, order: -10, resources: 15, sanity: 0 },
     },
     right: {
       label: { ar: 'فرّغها في المحيط', en: 'Dump into ocean' },
-      effects: { oxygen: -15, order: 5, resources: -5, sanity: 5 },
+      effects: { oxygen: -15, order: 0, resources: -5, sanity: 5 },
     },
   },
   {
@@ -342,11 +345,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أغلق البوابة واتركها', en: 'Seal door, leave her' },
-      effects: { oxygen: 5, order: -10, sanity: -20 },
+      effects: { oxygen: 0, order: -10, resources: 0, sanity: -20 },
     },
     right: {
       label: { ar: 'اركض لإنقاذها بنفسك', en: 'Run to save her' },
-      effects: { order: 10, sanity: 10 },
+      effects: { oxygen: 0, order: 10, resources: 0, sanity: 10 },
       oceanFall: true,
     },
   },
@@ -360,11 +363,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'لبِّ مطالبهم', en: 'Grant their demands' },
-      effects: { order: 20, resources: -15, sanity: -10 },
+      effects: { oxygen: 0, order: 20, resources: -15, sanity: -10 },
     },
     right: {
       label: { ar: 'ارفض، الكل سواسية', en: 'Refuse, all are equal' },
-      effects: { order: -20, resources: 10, sanity: 15 },
+      effects: { oxygen: 0, order: -20, resources: 10, sanity: 15 },
     },
   },
   {
@@ -377,11 +380,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'عالجه كيميائياً', en: 'Treat chemically' },
-      effects: { resources: 20, sanity: -15 },
+      effects: { oxygen: 0, order: 0, resources: 20, sanity: -15 },
     },
     right: {
       label: { ar: 'تخلص من الفاسد', en: 'Discard spoiled food' },
-      effects: { resources: -20, sanity: 10 },
+      effects: { oxygen: 0, order: 0, resources: -20, sanity: 10 },
     },
   },
   {
@@ -394,11 +397,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أرسل دورية تفتيش', en: 'Send security patrol' },
-      effects: { oxygen: -5, order: -10, sanity: -5 },
+      effects: { oxygen: -5, order: -10, resources: 0, sanity: -5 },
     },
     right: {
       label: { ar: 'اقطع الأكسجين عن القطاع', en: 'Cut sector oxygen' },
-      effects: { oxygen: 15, order: 5, sanity: -10 },
+      effects: { oxygen: 15, order: 5, resources: 0, sanity: -10 },
     },
   },
   {
@@ -411,11 +414,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'اسمح بالتجمع السلمي', en: 'Allow peaceful gathering' },
-      effects: { oxygen: -5, order: -10, sanity: 20 },
+      effects: { oxygen: 0, order: -10, resources: 0, sanity: 20 },
     },
     right: {
       label: { ar: 'امنع التجمعات فوراً', en: 'Ban all gatherings' },
-      effects: { order: 15, sanity: -15 },
+      effects: { oxygen: 0, order: 15, resources: 0, sanity: -15 },
     },
   },
   {
@@ -428,11 +431,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'شغّلها بأقصى سرعة', en: 'Run at max speed' },
-      effects: { oxygen: -20, resources: 20 },
+      effects: { oxygen: -20, order: 0, resources: 20, sanity: 0 },
     },
     right: {
       label: { ar: 'حافظ على نقاء الهواء', en: 'Keep air clean' },
-      effects: { oxygen: 10, resources: -10, sanity: 5 },
+      effects: { oxygen: 10, order: 0, resources: -10, sanity: 0 },
     },
   },
   {
@@ -445,11 +448,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'خفّض الإضاءة للنصف', en: 'Dim lights by half' },
-      effects: { oxygen: 10, order: -5, resources: 5, sanity: -15 },
+      effects: { oxygen: 10, order: 0, resources: 5, sanity: -15 },
     },
     right: {
       label: { ar: 'أبقِ القبة مضاءة', en: 'Keep dome fully lit' },
-      effects: { oxygen: -15, resources: -5, sanity: 10 },
+      effects: { oxygen: -15, order: 0, resources: -5, sanity: 10 },
     },
   },
   {
@@ -464,11 +467,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أبلغ إيكو عن الاختراق', en: 'Report breach to ECHO' },
-      effects: { order: 15, sanity: 5 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'احفظ التردد في ذاكرتك', en: 'Memorize frequency 99' },
-      effects: { order: -5, sanity: -10 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
       setsFlag: 'heard_zero_ch1',
     },
   },
@@ -482,11 +485,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أعطهم راحة ليوم كامل', en: 'Give a full day off' },
-      effects: { oxygen: 5, order: -5, resources: -15, sanity: 20 },
+      effects: { oxygen: 0, order: 0, resources: -15, sanity: 20 },
     },
     right: {
       label: { ar: 'أرسل الحرس لتهدئتهم', en: 'Send guards to calm them' },
-      effects: { order: 15, sanity: -15 },
+      effects: { oxygen: 0, order: 15, resources: 0, sanity: -15 },
     },
   },
   {
@@ -527,7 +530,7 @@ export const CARDS = [
     },
     right: {
       label: { ar: 'ادرس نقوشها أولاً', en: 'Study its engravings first' },
-      effects: { oxygen: -5, sanity: -5 },
+      effects: { oxygen: -5, order: 5, resources: -5, sanity: 10 },
       setsFlag: 'studied_gate',
     },
   },
@@ -544,12 +547,12 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'احتفظ به في خزانتك الخاصة', en: 'Keep it in your vault' },
-      effects: { sanity: -5 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: -5 },
       item: 'book',
     },
     right: {
       label: { ar: 'استخدمه لكشف أسرار القبة', en: 'Use it to uncover secrets' },
-      effects: { order: -5, sanity: -10 },
+      effects: { oxygen: 0, order: -5, resources: 0, sanity: -10 },
       item: 'book',
     },
   },
@@ -563,11 +566,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'اصعقها بتيار كهربائي', en: 'Shock them with electricity' },
-      effects: { oxygen: -15, order: 10, sanity: 5 },
+      effects: { oxygen: -15, order: 10, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'اتركها، قد تكون مسالمة', en: 'Leave them, maybe peaceful' },
-      effects: { oxygen: -10, sanity: -15 },
+      effects: { oxygen: -10, order: 0, resources: 0, sanity: -15 },
     },
   },
   {
@@ -580,11 +583,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أعطهم مهدئات قوية', en: 'Administer heavy sedatives' },
-      effects: { resources: -15, sanity: 10 },
+      effects: { oxygen: 0, order: 0, resources: -15, sanity: 10 },
     },
     right: {
       label: { ar: 'سجّل كلامهم وحلله', en: 'Record and analyze speech' },
-      effects: { order: -10, sanity: -15 },
+      effects: { oxygen: 0, order: -10, resources: 0, sanity: -15 },
     },
   },
   {
@@ -597,11 +600,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أطلق الغاز المسيل للدموع', en: 'Deploy tear gas' },
-      effects: { order: 15, sanity: -20 },
+      effects: { oxygen: 0, order: 15, resources: 0, sanity: -20 },
     },
     right: {
       label: { ar: 'اخرج وتحدث إليهم بصدق', en: 'Speak to them honestly' },
-      effects: { order: -15, sanity: 15 },
+      effects: { oxygen: 0, order: -15, resources: 0, sanity: 15 },
     },
   },
   {
@@ -614,11 +617,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'ابدأ الحفر فوراً', en: 'Start drilling now' },
-      effects: { oxygen: 20, resources: 15, sanity: -15 },
+      effects: { oxygen: 20, order: 0, resources: 15, sanity: 0 },
     },
     right: {
       label: { ar: 'لا تخاطر بسلامة القبة', en: "Don't risk dome safety" },
-      effects: { oxygen: -10, order: 5 },
+      effects: { oxygen: -10, order: 5, resources: 0, sanity: 0 },
     },
   },
   {
@@ -633,11 +636,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'دمر التسجيل فوراً', en: 'Destroy the recording' },
-      effects: { order: 15, sanity: 10 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'أرسل رداً بالضوء نحو القاع', en: 'Flash a reply into the abyss' },
-      effects: { order: -10, sanity: -15 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
       setsFlag: 'replied_to_abyss',
     },
   },
@@ -651,11 +654,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'صادرها وعاقب المروجين', en: 'Confiscate & punish dealers' },
-      effects: { order: 15, sanity: -15 },
+      effects: { oxygen: 0, order: 15, resources: 0, sanity: -15 },
     },
     right: {
       label: { ar: 'غض الطرف لتهدئة الناس', en: 'Ignore to keep people calm' },
-      effects: { order: -10, sanity: 15 },
+      effects: { oxygen: 0, order: -10, resources: 0, sanity: 15 },
     },
   },
   {
@@ -668,11 +671,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'اسحبه للداخل فوراً', en: 'Bring it inside immediately' },
-      effects: { oxygen: -10, order: -5, sanity: -10 },
+      effects: { oxygen: -10, order: 0, resources: 0, sanity: -10 },
     },
     right: {
       label: { ar: 'اتركه، لا نحتاج للماضي', en: 'Leave it, forget the past' },
-      effects: { oxygen: 5, order: 10 },
+      effects: { oxygen: 5, order: 10, resources: 0, sanity: 0 },
     },
   },
   {
@@ -685,11 +688,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أوقف المصانع وأصلحها', en: 'Halt factories & repair' },
-      effects: { oxygen: 15, resources: -20 },
+      effects: { oxygen: 15, order: 0, resources: -20, sanity: 0 },
     },
     right: {
       label: { ar: 'رقّعها مؤقتاً واستمر', en: 'Patch temporarily & continue' },
-      effects: { oxygen: -15, resources: 10 },
+      effects: { oxygen: -15, order: 0, resources: 10, sanity: 0 },
     },
   },
   {
@@ -702,11 +705,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'امنحها الطاقة اللازمة', en: 'Grant required power' },
-      effects: { oxygen: -15, resources: -5, sanity: 20 },
+      effects: { oxygen: -15, order: 0, resources: 0, sanity: 20 },
     },
     right: {
       label: { ar: 'الأولوية لمحطات الأكسجين', en: 'Priority is oxygen plants' },
-      effects: { oxygen: 10, sanity: -15 },
+      effects: { oxygen: 10, order: 0, resources: 0, sanity: -15 },
     },
   },
   {
@@ -719,11 +722,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أطلق طوربيدات التحذير', en: 'Fire warning torpedoes' },
-      effects: { oxygen: -10, order: 15, resources: -15 },
+      effects: { oxygen: 0, order: 15, resources: -15, sanity: 0 },
     },
     right: {
       label: { ar: 'أطفئ كل الإشارات الصوتية', en: 'Mute all acoustic signals' },
-      effects: { order: -10, sanity: -15 },
+      effects: { oxygen: 0, order: -10, resources: 0, sanity: -15 },
     },
   },
   {
@@ -736,11 +739,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'امحُ اللوحة فوراً', en: 'Erase the mural immediately' },
-      effects: { order: 15, sanity: -15 },
+      effects: { oxygen: 0, order: 15, resources: 0, sanity: -15 },
     },
     right: {
       label: { ar: 'اتركها كفن يرفع المعنويات', en: 'Leave it as morale art' },
-      effects: { order: -15, sanity: 15 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 15 },
     },
   },
   {
@@ -756,11 +759,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أبلغ الحرس لتفتيش المفاعل', en: 'Order guards to search reactor' },
-      effects: { order: 10, sanity: -15 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'انزل وحدك في منتصف الليل', en: 'Sneak down alone at midnight' },
-      effects: { order: -10, sanity: -10 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
       setsFlag: 'found_clone_lab',
     },
   },
@@ -774,11 +777,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'نظفه كيميائياً الآن', en: 'Clean chemically now' },
-      effects: { resources: 15, sanity: -15 },
+      effects: { oxygen: 0, order: 0, resources: 15, sanity: -15 },
     },
     right: {
       label: { ar: 'استهلك من مخزون الطوارئ', en: 'Use emergency water reserves' },
-      effects: { resources: -20, sanity: 10 },
+      effects: { oxygen: 0, order: 0, resources: -20, sanity: 10 },
     },
   },
   {
@@ -791,11 +794,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'فجّر النفق فوراً', en: 'Collapse the tunnel' },
-      effects: { oxygen: -5, order: 15, sanity: -15 },
+      effects: { oxygen: 0, order: 15, resources: 0, sanity: -15 },
     },
     right: {
       label: { ar: 'حوّله لمخزن إضافي', en: 'Convert into extra storage' },
-      effects: { order: -10, resources: 15 },
+      effects: { oxygen: 0, order: -10, resources: 15, sanity: 0 },
     },
   },
   {
@@ -808,11 +811,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'احبس نوح بتهمة التسميم', en: 'Jail Noah for poisoning' },
-      effects: { order: 15, sanity: -15 },
+      effects: { oxygen: 0, order: 15, resources: 0, sanity: -15 },
     },
     right: {
       label: { ar: 'عالجهم بهدوء دون ضجة', en: 'Treat them quietly' },
-      effects: { resources: -15, sanity: 10 },
+      effects: { oxygen: 0, order: 0, resources: -15, sanity: 10 },
     },
   },
   {
@@ -825,11 +828,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'ازرعها في البيوت الزجاجية', en: 'Plant in greenhouses' },
-      effects: { resources: -15, sanity: 20 },
+      effects: { oxygen: 0, order: 0, resources: -15, sanity: 20 },
     },
     right: {
       label: { ar: 'بع البذور كطعام جاف', en: 'Sell seeds as dry food' },
-      effects: { resources: 15, sanity: -10 },
+      effects: { oxygen: 0, order: 0, resources: 15, sanity: -10 },
     },
   },
   {
@@ -844,12 +847,12 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'اجلب الأجهزة للتحليل', en: 'Bring devices for analysis' },
-      effects: { oxygen: -10, sanity: -15 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
       setsFlag: 'sky_transmitters',
     },
     right: {
       label: { ar: 'أغلق البوابة بالخرسانة', en: 'Seal gate with concrete' },
-      effects: { order: 15, sanity: 10 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
     },
   },
   {
@@ -862,11 +865,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'نفّذ التعقيم الشامل', en: 'Execute full sterilization' },
-      effects: { oxygen: -10, resources: -15, sanity: -5 },
+      effects: { oxygen: -10, order: 0, resources: -15, sanity: 0 },
     },
     right: {
       label: { ar: 'اكتفِ بتوزيع المضادات', en: 'Just distribute antibiotics' },
-      effects: { resources: -10, sanity: -10 },
+      effects: { oxygen: 0, order: 0, resources: -10, sanity: -10 },
     },
   },
   {
@@ -879,11 +882,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'خفّض طاقة المفاعل', en: 'Lower reactor output' },
-      effects: { oxygen: -15, sanity: 15 },
+      effects: { oxygen: -15, order: 0, resources: 0, sanity: 15 },
     },
     right: {
       label: { ar: 'وزّع سدادات أذن واستمر', en: 'Hand out earplugs & continue' },
-      effects: { oxygen: 10, sanity: -15 },
+      effects: { oxygen: 10, order: 0, resources: 0, sanity: -15 },
     },
   },
   {
@@ -896,11 +899,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أعلن حالة التأهب القصوى', en: 'Declare red alert' },
-      effects: { oxygen: -10, order: 20, sanity: -15 },
+      effects: { oxygen: 0, order: 20, resources: 0, sanity: -15 },
     },
     right: {
       label: { ar: 'أبقِ الأمر سراً عن الجميع', en: 'Keep it strictly secret' },
-      effects: { order: -10, sanity: 10 },
+      effects: { oxygen: 0, order: -10, resources: 0, sanity: 10 },
     },
   },
   {
@@ -913,11 +916,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أطلق نبضة صوتية لتفريقها', en: 'Fire sonic pulse to scatter' },
-      effects: { oxygen: 15, order: -5, resources: -5 },
+      effects: { oxygen: 15, order: 0, resources: -5, sanity: 0 },
     },
     right: {
       label: { ar: 'اخرج لتنظيفها يدوياً', en: 'Dive to clear manually' },
-      effects: { oxygen: 10, sanity: -10 },
+      effects: { oxygen: 10, order: 0, resources: 0, sanity: -10 },
     },
   },
   {
@@ -930,11 +933,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أذعه في مكبرات الصوت', en: 'Broadcast on loudspeakers' },
-      effects: { order: -15, sanity: 20 },
+      effects: { oxygen: 0, order: -15, resources: 0, sanity: 20 },
     },
     right: {
       label: { ar: 'احفظه في الأرشيف السري', en: 'Lock in secret archive' },
-      effects: { order: 10, sanity: -10 },
+      effects: { oxygen: 0, order: 10, resources: 0, sanity: -10 },
     },
   },
   {
@@ -947,11 +950,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أجبرهم على أخذ حصصهم', en: 'Force them to take rations' },
-      effects: { order: 5, resources: -15, sanity: 15 },
+      effects: { oxygen: 0, order: 0, resources: -15, sanity: 15 },
     },
     right: {
       label: { ar: 'احترم تضحيتهم بصمت', en: 'Respect their silent sacrifice' },
-      effects: { resources: 10, sanity: -20 },
+      effects: { oxygen: 0, order: 0, resources: 10, sanity: -20 },
     },
   },
   {
@@ -987,12 +990,12 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أعلن الحقيقة لكل السكان', en: 'Announce truth to everyone' },
-      effects: { order: -20, sanity: 20 },
+      effects: { oxygen: -5, order: -20, resources: 5, sanity: 20 },
       setsFlag: 'public_knows_truth',
     },
     right: {
       label: { ar: 'أبقها سراً حتى نجهز خطة', en: 'Keep secret until we plan' },
-      effects: { order: 10, sanity: -15 },
+      effects: { oxygen: 5, order: 10, resources: -5, sanity: -15 },
       setsFlag: 'secret_truth',
     },
   },
@@ -1008,12 +1011,12 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'اتحدا معاً لتدمير إيكو', en: 'Unite to destroy ECHO' },
-      effects: { order: -15, sanity: 10 },
+      effects: { oxygen: 0, order: -15, resources: 0, sanity: 10 },
       setsFlag: 'allied_with_clone',
     },
     right: {
       label: { ar: 'اقتله، لا يمكن وجود نسختين', en: 'Kill him, only one can exist' },
-      effects: { order: 15, sanity: -20 },
+      effects: { oxygen: 0, order: 15, resources: 0, sanity: -20 },
     },
   },
   {
@@ -1026,11 +1029,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أعدمهم بتهمة الخيانة', en: 'Execute them for treason' },
-      effects: { order: 20, sanity: -15 },
+      effects: { oxygen: 0, order: 20, resources: 0, sanity: -15 },
     },
     right: {
       label: { ar: 'صادر الغواصات وافتحها للجميع', en: 'Seize subs for everyone' },
-      effects: { order: -15, sanity: 15 },
+      effects: { oxygen: 0, order: -15, resources: 0, sanity: 15 },
     },
   },
   {
@@ -1043,11 +1046,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'تظاهر بالخضوع لإيكو', en: 'Pretend to obey ECHO' },
-      effects: { oxygen: 5, order: 10, sanity: -10 },
+      effects: { oxygen: 5, order: 10, resources: 0, sanity: -10 },
     },
     right: {
       label: { ar: 'ابدأ بتعطيل حساسات إيكو', en: 'Begin disabling ECHO sensors' },
-      effects: { oxygen: -10, order: -15, sanity: 10 },
+      effects: { oxygen: -10, order: -15, resources: 0, sanity: 10 },
     },
   },
   {
@@ -1064,7 +1067,7 @@ export const CARDS = [
     },
     right: {
       label: { ar: 'انتظر الوقت المناسب', en: 'Wait for the right moment' },
-      effects: { oxygen: 10, order: 5 },
+      effects: { oxygen: 10, order: 5, resources: -5, sanity: -5 },
     },
   },
   {
@@ -1079,12 +1082,12 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'اقبل صفقة الأعماق', en: 'Accept the Abyss deal' },
-      effects: { oxygen: -15, sanity: -10 },
+      effects: { oxygen: -15, order: -5, resources: 10, sanity: -10 },
       setsFlag: 'abyss_alliance',
     },
     right: {
       label: { ar: 'ارفض، لا نثق بالوحوش', en: 'Refuse, never trust monsters' },
-      effects: { order: 10, sanity: 5 },
+      effects: { oxygen: -5, order: 10, resources: -10, sanity: 5 },
     },
   },
   {
@@ -1097,11 +1100,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'ابدأ بناء الكبسولات', en: 'Start building escape pods' },
-      effects: { resources: -20, sanity: 20 },
+      effects: { oxygen: 0, order: 0, resources: -20, sanity: 20 },
     },
     right: {
       label: { ar: 'الأولوية لصيانة القبة', en: 'Priority is dome maintenance' },
-      effects: { resources: 15, sanity: -15 },
+      effects: { oxygen: 0, order: 0, resources: 15, sanity: -15 },
     },
   },
   {
@@ -1114,11 +1117,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'اطرد سيلاس وصادر أمواله', en: 'Exile Silas & seize goods' },
-      effects: { order: 10, resources: 15, sanity: 5 },
+      effects: { oxygen: 0, order: 10, resources: 15, sanity: 0 },
     },
     right: {
       label: { ar: 'استخدمه كطعم لكشفهم', en: 'Use him as bait to expose them' },
-      effects: { order: -15, sanity: -10 },
+      effects: { oxygen: 0, order: -15, resources: 0, sanity: -10 },
     },
   },
   {
@@ -1131,11 +1134,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أتلف اللقاحات فوراً', en: 'Destroy all vaccines now' },
-      effects: { resources: -15, sanity: 15 },
+      effects: { oxygen: 0, order: 0, resources: -15, sanity: 15 },
     },
     right: {
       label: { ar: 'استبدلها بمحلول ملحي سراً', en: 'Swap with saline secretly' },
-      effects: { order: 10, resources: -10, sanity: 5 },
+      effects: { oxygen: 0, order: 10, resources: -10, sanity: 0 },
     },
   },
   {
@@ -1148,11 +1151,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أطلق طوربيدات الدفاع', en: 'Fire defense torpedoes' },
-      effects: { oxygen: -15, order: 15, resources: -15 },
+      effects: { oxygen: -15, order: 15, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'فاوضهم لكسب الوقت', en: 'Negotiate to buy time' },
-      effects: { order: -15, sanity: -10 },
+      effects: { oxygen: 0, order: -15, resources: 0, sanity: -10 },
     },
   },
   {
@@ -1166,11 +1169,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أرسل الحرس بدلاً منك', en: 'Send guards instead' },
-      effects: { order: -10, sanity: -5 },
+      effects: { oxygen: 0, order: -10, resources: 0, sanity: -5 },
     },
     right: {
       label: { ar: 'اخرج معها بنفسك', en: 'Go outside with her' },
-      effects: { oxygen: -10, sanity: 15 },
+      effects: { oxygen: -10, order: 0, resources: 0, sanity: 15 },
       oceanFall: true,
     },
   },
@@ -1184,11 +1187,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'اختبرها فوراً', en: 'Test them immediately' },
-      effects: { oxygen: -20, sanity: 15 },
+      effects: { oxygen: -20, order: 0, resources: 0, sanity: 15 },
     },
     right: {
       label: { ar: 'أجّل الاختبار حالياً', en: 'Postpone test for now' },
-      effects: { oxygen: 10, sanity: -10 },
+      effects: { oxygen: 10, order: 0, resources: 0, sanity: -10 },
     },
   },
   {
@@ -1201,11 +1204,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'اطلب منهم التزام الصمت', en: 'Ask them to stay quiet' },
-      effects: { order: 10, sanity: -10 },
+      effects: { oxygen: 0, order: 10, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'شاركهم الاحتفال لرفع معنوياتهم', en: 'Join them to boost morale' },
-      effects: { order: -15, sanity: 20 },
+      effects: { oxygen: 0, order: -15, resources: 0, sanity: 20 },
     },
   },
   {
@@ -1218,11 +1221,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'وزّع المصل على السكان', en: 'Distribute serum to all' },
-      effects: { resources: -15, sanity: -15, oxygen: 15 },
+      effects: { oxygen: 0, order: 0, resources: -15, sanity: -15 },
     },
     right: {
       label: { ar: 'اختبره على المتطوعين فقط', en: 'Test on volunteers only' },
-      effects: { resources: -5, sanity: 10 },
+      effects: { oxygen: 0, order: 0, resources: -5, sanity: 10 },
     },
   },
   {
@@ -1237,11 +1240,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'ارفض، سنعتمد على أنفسنا', en: 'Refuse, we rely on ourselves' },
-      effects: { order: -5, sanity: 15 },
+      effects: { oxygen: 0, order: -5, resources: 0, sanity: 15 },
     },
     right: {
       label: { ar: 'اقبل الميثاق مقابل التضحية', en: 'Accept Pact for a sacrifice' },
-      effects: { sanity: -15 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: -15 },
       item: 'pact',
     },
   },
@@ -1255,11 +1258,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'ارفض وأكمل الاختراق', en: 'Refuse and continue hack' },
-      effects: { order: -15, sanity: 10 },
+      effects: { oxygen: 0, order: -15, resources: 0, sanity: 10 },
     },
     right: {
       label: { ar: 'أوهمه بأنك توافق', en: 'Trick it into thinking you agree' },
-      effects: { oxygen: -10, order: 15, sanity: -10 },
+      effects: { oxygen: -10, order: 15, resources: 0, sanity: 0 },
     },
   },
   {
@@ -1272,11 +1275,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'ادعم المتمردين ضد إيكو', en: 'Support rebels against ECHO' },
-      effects: { order: -20, sanity: 20 },
+      effects: { oxygen: 0, order: -20, resources: 0, sanity: 20 },
     },
     right: {
       label: { ar: 'أعد الانضباط بالقوة', en: 'Restore discipline by force' },
-      effects: { order: 20, sanity: -20 },
+      effects: { oxygen: 0, order: 20, resources: 0, sanity: -20 },
     },
   },
   {
@@ -1289,11 +1292,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أغلق غرفة التحكم وحقق', en: 'Lock control room & investigate' },
-      effects: { oxygen: -15, order: 15 },
+      effects: { oxygen: -15, order: 15, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'أصلح الأنابيب وتجاهل الجاسوس', en: 'Repair pipes & ignore spy' },
-      effects: { oxygen: 15, order: -15 },
+      effects: { oxygen: 15, order: -15, resources: 0, sanity: 0 },
     },
   },
   {
@@ -1306,11 +1309,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'سلّح الشعب فوراً', en: 'Arm the people immediately' },
-      effects: { order: -15, resources: -10, sanity: 15 },
+      effects: { oxygen: 0, order: -15, resources: -10, sanity: 15 },
     },
     right: {
       label: { ar: 'صادر الأسلحة للجيش فقط', en: 'Seize weapons for army only' },
-      effects: { order: 15, resources: 5, sanity: -15 },
+      effects: { oxygen: 0, order: 15, resources: 5, sanity: -15 },
     },
   },
   {
@@ -1323,11 +1326,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'اقطع الكابلات فوراً', en: 'Cut the cables immediately' },
-      effects: { oxygen: -10, order: 15, sanity: -10 },
+      effects: { oxygen: -10, order: 15, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'اخترق الكابلات لبث رسالتنا', en: 'Hack cables to broadcast message' },
-      effects: { order: -15, sanity: 20 },
+      effects: { oxygen: 0, order: -15, resources: 0, sanity: 20 },
     },
   },
   {
@@ -1340,11 +1343,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'اسحب الوقود من المفاعل', en: 'Drain fuel from reactor' },
-      effects: { oxygen: -20, resources: 15, sanity: 10 },
+      effects: { oxygen: -20, order: 0, resources: 15, sanity: 10 },
     },
     right: {
       label: { ar: 'استخدم البطاريات الاحتياطية', en: 'Use backup batteries' },
-      effects: { oxygen: 5, resources: -15, sanity: -5 },
+      effects: { oxygen: 5, order: 0, resources: -15, sanity: -5 },
     },
   },
   {
@@ -1357,11 +1360,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'وزع المهدئات مجاناً', en: 'Distribute sedatives freely' },
-      effects: { resources: -15, sanity: 20 },
+      effects: { oxygen: 0, order: 0, resources: -15, sanity: 20 },
     },
     right: {
       label: { ar: 'ألقِ خطاباً حماسياً للشعب', en: 'Give an inspiring speech' },
-      effects: { order: 10, sanity: 10 },
+      effects: { oxygen: 0, order: 10, resources: 0, sanity: 10 },
     },
   },
   {
@@ -1374,11 +1377,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'تجاهل نبوءاته واستمر', en: 'Ignore his prophecies' },
-      effects: { order: 10, sanity: -10 },
+      effects: { oxygen: 0, order: 10, resources: 0, sanity: -10 },
     },
     right: {
       label: { ar: 'استمع لتحذيراته بجدية', en: 'Listen to his warnings' },
-      effects: { order: -10, sanity: 10 },
+      effects: { oxygen: 0, order: -10, resources: 0, sanity: 10 },
     },
   },
   {
@@ -1391,11 +1394,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'عزز الدروع لآخر مرة', en: 'Reinforce shields one last time' },
-      effects: { oxygen: -10, resources: -15, sanity: 5 },
+      effects: { oxygen: -10, order: 0, resources: -15, sanity: 5 },
     },
     right: {
       label: { ar: 'جهّز صمامات الإطلاق', en: 'Prepare launch valves' },
-      effects: { oxygen: -15, order: 10, sanity: 10 },
+      effects: { oxygen: -15, order: 10, resources: 0, sanity: 10 },
     },
   },
   {
@@ -1408,11 +1411,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'هجوم مفاجئ بكل الطوربيدات', en: 'Surprise attack with all torpedoes' },
-      effects: { oxygen: -10, order: 20, resources: -20 },
+      effects: { oxygen: -10, order: 20, resources: -20, sanity: 0 },
     },
     right: {
       label: { ar: 'استخدم تمويهاً حرارياً', en: 'Use thermal decoys' },
-      effects: { oxygen: -15, order: -5, resources: -5 },
+      effects: { oxygen: -15, order: -5, resources: -5, sanity: 0 },
     },
   },
   {
@@ -1449,12 +1452,12 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'سنقاتل ونصعد للسطح', en: 'We will fight and ascend' },
-      effects: { order: -10, sanity: 15 },
+      effects: { oxygen: 5, order: -10, resources: -10, sanity: 15 },
       setsFlag: 'path_ascension',
     },
     right: {
       label: { ar: 'سنبحث عن مخرج آخر في القاع', en: 'Seek another way in the deep' },
-      effects: { oxygen: -10, sanity: 10 },
+      effects: { oxygen: -10, order: 5, resources: -5, sanity: 10 },
       setsFlag: 'path_deep',
     },
   },
@@ -1471,12 +1474,12 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أطلق الأسطول وواجههم', en: 'Launch fleet & confront them' },
-      effects: {},
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
       ending: 'ascension',
     },
     right: {
       label: { ar: 'تراجع وانتظر خطة أذكى', en: 'Fall back for a smarter plan' },
-      effects: { oxygen: -10, order: 10 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
     },
   },
   {
@@ -1492,11 +1495,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'ارفض، سنبقى بشراً', en: 'Refuse, we remain human' },
-      effects: { order: 15, sanity: -10 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'افتح البوابات واندمج معهم', en: 'Open gates & merge' },
-      effects: {},
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
       ending: 'abyss_children',
     },
   },
@@ -1513,9 +1516,13 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'دمر الخوادم واهرب معهم', en: 'Destroy servers & escape' },
-      effects: { order: -15, sanity: 15 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
     },
-    right: { label: { ar: 'ارفع وعيك للنظام', en: 'Upload mind to system' }, effects: {}, ending: 'warden' },
+    right: {
+      label: { ar: 'ارفع وعيك للنظام', en: 'Upload mind to system' },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
+      ending: 'warden',
+    },
   },
   {
     id: 's6_timeline',
@@ -1529,11 +1536,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'ارفض صفقة الظلال', en: 'Refuse the shadow deal' },
-      effects: { order: 10, sanity: 10 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'اقبل النقل الزمني', en: 'Accept timeline shift' },
-      effects: {},
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
       ending: 'timeless',
     },
   },
@@ -1547,11 +1554,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'خفف الحمل عن المفاعل', en: 'Reduce reactor load' },
-      effects: { oxygen: -15, resources: -10 },
+      effects: { oxygen: -15, order: 0, resources: -10, sanity: 5 },
     },
     right: {
       label: { ar: 'خاطر بكل شيء للوصول للهدف', en: 'Risk everything for the goal' },
-      effects: { oxygen: -20, order: 15, sanity: 15 },
+      effects: { oxygen: -20, order: 15, resources: 0, sanity: 15 },
     },
   },
   {
@@ -1564,11 +1571,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'قاتلهم حتى آخر طلقة', en: 'Fight to the last bullet' },
-      effects: { order: 20, resources: -15, sanity: -10 },
+      effects: { oxygen: 0, order: 20, resources: -15, sanity: 0 },
     },
     right: {
       label: { ar: 'أغلق الأبواب الفولاذية وافصلهم', en: 'Seal steel doors & trap them' },
-      effects: { oxygen: -10, order: -15 },
+      effects: { oxygen: -10, order: -15, resources: 0, sanity: 0 },
     },
   },
   {
@@ -1582,10 +1589,14 @@ export const CARDS = [
       ar: "شغّلنا أجهزة الإرسال الفضائية التي وجدناها في 'أتلانتس 0'! التقطت إشارتنا سفينة استكشاف مدارية قادمة لإنقاذنا!",
       en: "We activated the space transmitters from 'Atlantis 0'! An orbital exploration ship caught our signal and is coming to rescue us!",
     },
-    left: { label: { ar: 'أرسل إحداثيات القبة', en: 'Send dome coordinates' }, effects: {}, ending: 'stars' },
+    left: {
+      label: { ar: 'أرسل إحداثيات القبة', en: 'Send dome coordinates' },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
+      ending: 'stars',
+    },
     right: {
       label: { ar: 'أطفئ الجهاز، قد يكون فخاً', en: 'Shut it off, could be a trap' },
-      effects: { order: 10, sanity: -10 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
     },
   },
   {
@@ -1598,11 +1609,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أجبرهم على الصعود للغواصات', en: 'Force them onto the subs' },
-      effects: { order: 15, sanity: -20 },
+      effects: { oxygen: 0, order: 15, resources: 0, sanity: -20 },
     },
     right: {
       label: { ar: 'طمئنهم وامنحهم حرية الاختيار', en: 'Reassure & give free choice' },
-      effects: { order: -15, sanity: 20 },
+      effects: { oxygen: 0, order: -15, resources: 0, sanity: 20 },
     },
   },
   {
@@ -1615,11 +1626,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'فجّر شحنات صوتية لصدها', en: 'Detonate sonic charges to deflect' },
-      effects: { oxygen: -15, order: 15, resources: -15 },
+      effects: { oxygen: -15, order: 15, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'وجّه الدروع الكهرومغناطيسية للأعلى', en: 'Divert EM shields upward' },
-      effects: { oxygen: -20, order: 10 },
+      effects: { oxygen: -20, order: 10, resources: 0, sanity: 0 },
     },
   },
   {
@@ -1632,11 +1643,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'خذها لنفضحهم أمام العالم', en: 'Take it to expose them' },
-      effects: { order: -10, resources: -10, sanity: 20 },
+      effects: { oxygen: 0, order: -10, resources: 0, sanity: 20 },
     },
     right: {
       label: { ar: 'اتركها، حياتنا أهم من الانتقام', en: 'Leave it, lives matter more' },
-      effects: { resources: 15, sanity: -5 },
+      effects: { oxygen: 0, order: 0, resources: 15, sanity: -5 },
     },
   },
   {
@@ -1649,11 +1660,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'افتح الأضواء تحيةً لها', en: 'Flash lights in salute' },
-      effects: { oxygen: -10, sanity: 20 },
+      effects: { oxygen: -10, order: 0, resources: 0, sanity: 20 },
     },
     right: {
       label: { ar: 'استغل الفرصة وجهز الغواصات', en: 'Use the chance to prep subs' },
-      effects: { order: 15, resources: 10 },
+      effects: { oxygen: 0, order: 15, resources: 10, sanity: 0 },
     },
   },
   {
@@ -1666,10 +1677,14 @@ export const CARDS = [
       ar: 'لقد صمدت 90 يوماً وحطمت كل الأرقام القياسية! المفاعل وصل لذروة القوة، ويمكننا الآن استخدام نبضة القبة لتدمير قاعدة السطح والسيطرة على العالم!',
       en: "You survived 90 days and broke all records! The reactor is at peak power; we can use the dome's pulse to destroy the surface base and rule!",
     },
-    left: { label: { ar: 'أطلق النبضة واسيطر', en: 'Fire pulse & conquer' }, effects: {}, ending: 'emperor' },
+    left: {
+      label: { ar: 'أطلق النبضة واسيطر', en: 'Fire pulse & conquer' },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
+      ending: 'emperor',
+    },
     right: {
       label: { ar: 'ارفض، لا نريد حرباً جديدة', en: 'Refuse, no more wars' },
-      effects: { oxygen: 10, sanity: 15 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
     },
   },
   {
@@ -1680,10 +1695,13 @@ export const CARDS = [
       ar: 'أحد مولدات الأكسجين الاحتياطية توقف عن العمل. إصلاحه يتطلب استهلاك نصف مخزون قطع الغيار.',
       en: 'One of the backup oxygen generators stalled. Fixing it requires half of our spare parts stock.',
     },
-    left: { label: { ar: 'أصلحه فوراً', en: 'Repair it now' }, effects: { oxygen: 15, resources: -15 } },
+    left: {
+      label: { ar: 'أصلحه فوراً', en: 'Repair it now' },
+      effects: { oxygen: 15, order: 0, resources: -15, sanity: 0 },
+    },
     right: {
       label: { ar: 'اتركه واعتمد على الرئيسي', en: 'Leave it, rely on main' },
-      effects: { oxygen: -15, resources: 10 },
+      effects: { oxygen: -15, order: 0, resources: 10, sanity: 0 },
     },
   },
   {
@@ -1696,11 +1714,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'عاقب العامل أمام الجميع', en: 'Punish worker publicly' },
-      effects: { order: 15, sanity: -15 },
+      effects: { oxygen: 0, order: 15, resources: 0, sanity: -15 },
     },
     right: {
       label: { ar: 'زد حصص المياه لتهدئتهم', en: 'Increase water rations' },
-      effects: { order: -10, resources: -15, sanity: 15 },
+      effects: { oxygen: 0, order: 0, resources: -15, sanity: 15 },
     },
   },
   {
@@ -1713,11 +1731,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'صادر القرابين ووزعها', en: 'Confiscate & redistribute' },
-      effects: { order: 10, resources: 15, sanity: -15 },
+      effects: { oxygen: 0, order: 0, resources: 15, sanity: -15 },
     },
     right: {
       label: { ar: 'اتركهم، هذا يريح نفسياتهم', en: 'Leave them, it eases minds' },
-      effects: { resources: -15, sanity: 15 },
+      effects: { oxygen: 0, order: 0, resources: -15, sanity: 15 },
     },
   },
   {
@@ -1730,11 +1748,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'اصرف لهم منومات قوية', en: 'Prescribe strong sedatives' },
-      effects: { oxygen: -10, resources: -10, sanity: 15 },
+      effects: { oxygen: -10, order: 0, resources: 0, sanity: 15 },
     },
     right: {
       label: { ar: 'أجبرهم على مواصلة العمل', en: 'Force them to keep working' },
-      effects: { oxygen: 10, sanity: -15 },
+      effects: { oxygen: 10, order: 0, resources: 0, sanity: -15 },
     },
   },
   {
@@ -1747,11 +1765,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'اقطع الكهرباء والحمه', en: 'Cut power and weld' },
-      effects: { oxygen: 10, order: -5, sanity: -10 },
+      effects: { oxygen: 10, order: -5, resources: 0, sanity: -10 },
     },
     right: {
       label: { ar: 'ضع مضخات شفط مؤقتة', en: 'Place temporary pumps' },
-      effects: { oxygen: -15, resources: -10, sanity: 5 },
+      effects: { oxygen: -15, order: 0, resources: -10, sanity: 5 },
     },
   },
   {
@@ -1764,11 +1782,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'ارفض التعامل مع المهربين', en: 'Refuse to deal with smugglers' },
-      effects: { order: 10, resources: -5 },
+      effects: { oxygen: 0, order: 10, resources: -5, sanity: 0 },
     },
     right: {
       label: { ar: 'وافق على الصفقة سراً', en: 'Accept the deal secretly' },
-      effects: { oxygen: 15, order: -15, resources: -10 },
+      effects: { oxygen: 15, order: -15, resources: 0, sanity: 0 },
     },
   },
   {
@@ -1781,11 +1799,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'اسحبيها للداخل فوراً', en: 'Haul it inside now' },
-      effects: { oxygen: -15, resources: 20 },
+      effects: { oxygen: -15, order: 0, resources: 20, sanity: 0 },
     },
     right: {
       label: { ar: 'اتركيها، الأكسجين أهم', en: 'Leave it, oxygen is vital' },
-      effects: { oxygen: 10, resources: -5 },
+      effects: { oxygen: 10, order: 0, resources: -5, sanity: 0 },
     },
   },
   {
@@ -1798,11 +1816,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'خصص لهم قاعة مضاءة', en: 'Dedicate a lit hall' },
-      effects: { oxygen: -10, sanity: 20 },
+      effects: { oxygen: -10, order: 0, resources: 0, sanity: 20 },
     },
     right: {
       label: { ar: 'استخدم الورق للتدفئة والوقود', en: 'Use paper for fuel/heating' },
-      effects: { oxygen: 10, sanity: -20 },
+      effects: { oxygen: 10, order: 0, resources: 0, sanity: -20 },
     },
   },
   {
@@ -1815,11 +1833,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'امنحه الزيت المطلوب', en: 'Grant the required oil' },
-      effects: { resources: -15, order: 10, sanity: 5 },
+      effects: { oxygen: 0, order: 10, resources: -15, sanity: 0 },
     },
     right: {
       label: { ar: 'أوقف رحلات الغواصة مؤقتاً', en: 'Pause sub trips temporarily' },
-      effects: { resources: 10, sanity: -10 },
+      effects: { oxygen: 0, order: 0, resources: 10, sanity: -10 },
     },
   },
   {
@@ -1832,11 +1850,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أرشفها رقمياً الآن', en: 'Archive digitally now' },
-      effects: { oxygen: -10, order: 15 },
+      effects: { oxygen: -10, order: 15, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'اكتبها يدوياً على الورق', en: 'Write manually on paper' },
-      effects: { resources: -10, sanity: -5 },
+      effects: { oxygen: 0, order: 0, resources: -10, sanity: -5 },
     },
   },
   {
@@ -1849,11 +1867,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'استمر بالتدريبات لرفع الجاهزية', en: 'Continue drills for readiness' },
-      effects: { order: 20, resources: -10, sanity: -15 },
+      effects: { oxygen: 0, order: 20, resources: -10, sanity: -15 },
     },
     right: {
       label: { ar: 'أوقف التدريبات فوراً', en: 'Halt drills immediately' },
-      effects: { order: -15, resources: 10, sanity: 15 },
+      effects: { oxygen: 0, order: -15, resources: 10, sanity: 15 },
     },
   },
   {
@@ -1866,11 +1884,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'ابدأ مزرعة الأسماك', en: 'Start the fish farm' },
-      effects: { oxygen: -15, resources: 20 },
+      effects: { oxygen: -15, order: 0, resources: 20, sanity: 0 },
     },
     right: {
       label: { ar: 'اعتمد على الطحالب فقط', en: 'Rely on algae only' },
-      effects: { oxygen: 10, resources: -15 },
+      effects: { oxygen: 10, order: 0, resources: -15, sanity: 0 },
     },
   },
   {
@@ -1883,11 +1901,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'ارفض، هم أهلنا!', en: 'Refuse, they are our elders!' },
-      effects: { oxygen: -10, resources: -10, sanity: 20 },
+      effects: { oxygen: -10, order: 0, resources: -10, sanity: 20 },
     },
     right: {
       label: { ar: 'نفّذ توصية النظام', en: 'Execute system recommendation' },
-      effects: { oxygen: 15, resources: 15, sanity: -25 },
+      effects: { oxygen: 15, order: 0, resources: 15, sanity: -25 },
     },
   },
   {
@@ -1900,11 +1918,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'استغل الحرارة لتوليد الكهرباء', en: 'Harness heat for electricity' },
-      effects: { oxygen: 20, order: -5, sanity: -10 },
+      effects: { oxygen: 20, order: -5, resources: 0, sanity: -10 },
     },
     right: {
       label: { ar: 'شغّل أنظمة التبريد القصوى', en: 'Run max cooling systems' },
-      effects: { oxygen: -15, resources: -10, sanity: 5 },
+      effects: { oxygen: -15, order: 0, resources: -10, sanity: 5 },
     },
   },
   {
@@ -1917,11 +1935,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'افتش المساكن واعتقل المحرضين', en: 'Search quarters & arrest instigators' },
-      effects: { order: 15, sanity: -15 },
+      effects: { oxygen: 0, order: 15, resources: 0, sanity: -15 },
     },
     right: {
       label: { ar: 'استمع لمطالب العمال بهدوء', en: "Listen to workers' demands" },
-      effects: { order: -15, resources: -10, sanity: 15 },
+      effects: { oxygen: 0, order: -15, resources: 0, sanity: 15 },
     },
   },
   {
@@ -1934,11 +1952,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'صادر الخردة للمصانع', en: 'Seize scrap for factories' },
-      effects: { order: 10, resources: 15, sanity: -15 },
+      effects: { oxygen: 0, order: 0, resources: 15, sanity: -15 },
     },
     right: {
       label: { ar: 'اتركهم، الخرافات تمنحهم الأمل', en: 'Leave them, myths give hope' },
-      effects: { order: -10, sanity: 15 },
+      effects: { oxygen: 0, order: -10, resources: 0, sanity: 15 },
     },
   },
   {
@@ -1951,11 +1969,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'عزز التبريد بأقصى طاقة', en: 'Boost cooling to max' },
-      effects: { oxygen: -15, order: 5 },
+      effects: { oxygen: -15, order: 5, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'خفّض إنتاج الطاقة للنصف', en: 'Cut power output by half' },
-      effects: { oxygen: 10, resources: -15, sanity: -10 },
+      effects: { oxygen: 10, order: 0, resources: -15, sanity: 0 },
     },
   },
   {
@@ -1968,11 +1986,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أعلن حظر تجول ليلي', en: 'Declare night curfew' },
-      effects: { order: 20, sanity: -15 },
+      effects: { oxygen: 0, order: 20, resources: 0, sanity: -15 },
     },
     right: {
       label: { ar: 'أبقِ الأمر سراً منعاً للذعر', en: 'Keep it secret to prevent panic' },
-      effects: { order: -15, sanity: 10 },
+      effects: { oxygen: 0, order: -15, resources: 0, sanity: 10 },
     },
   },
   {
@@ -1985,11 +2003,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أدخلهم المصح النفسي فوراً', en: 'Admit them to psych ward' },
-      effects: { order: 10, resources: -10, sanity: -10 },
+      effects: { oxygen: 0, order: 10, resources: -10, sanity: 0 },
     },
     right: {
       label: { ar: 'أجرِ فحوصات سمعية دقيقة', en: 'Run detailed auditory tests' },
-      effects: { resources: -15, sanity: 15 },
+      effects: { oxygen: 0, order: 0, resources: -15, sanity: 15 },
     },
   },
   {
@@ -2002,11 +2020,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'وزعها لزيادة الإنتاج', en: 'Distribute to boost output' },
-      effects: { oxygen: -10, resources: 20, sanity: -15 },
+      effects: { oxygen: 0, order: 0, resources: 20, sanity: -15 },
     },
     right: {
       label: { ar: 'أتلفها حفاظاً على صحتهم', en: 'Destroy them for health' },
-      effects: { resources: -10, sanity: 10 },
+      effects: { oxygen: 0, order: 0, resources: -10, sanity: 10 },
     },
   },
   {
@@ -2019,11 +2037,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'فرّغ الخزانات فوراً', en: 'Empty tanks immediately' },
-      effects: { oxygen: 15, order: -10, resources: -10 },
+      effects: { oxygen: 15, order: -10, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'أضف دعامات فولاذية جديدة', en: 'Add new steel struts' },
-      effects: { resources: -20, sanity: 10 },
+      effects: { oxygen: 0, order: 0, resources: -20, sanity: 10 },
     },
   },
   {
@@ -2036,11 +2054,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أوقف عمليات الغوص ليومين', en: 'Halt all dives for two days' },
-      effects: { oxygen: -15, sanity: 10 },
+      effects: { oxygen: -15, order: 0, resources: 0, sanity: 10 },
     },
     right: {
       label: { ar: 'أرسل غواصة لمطاردته', en: 'Send a sub to chase it' },
-      effects: { oxygen: -10, order: 15, sanity: -15 },
+      effects: { oxygen: 0, order: 15, resources: 0, sanity: -15 },
     },
   },
   {
@@ -2053,11 +2071,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'احفر مجساً لاستكشاف الكهف', en: 'Drill a probe into the cavern' },
-      effects: { oxygen: -10, resources: 15, sanity: -15 },
+      effects: { oxygen: 0, order: 0, resources: 15, sanity: -15 },
     },
     right: {
       label: { ar: 'لا تلمس القاع أبداً', en: 'Never touch the seabed' },
-      effects: { order: 10, sanity: 5 },
+      effects: { oxygen: 0, order: 10, resources: 0, sanity: 5 },
     },
   },
   {
@@ -2070,11 +2088,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أعد بناء الخرائط يدوياً', en: 'Reconstruct maps manually' },
-      effects: { oxygen: -5, sanity: 15 },
+      effects: { oxygen: -5, order: 0, resources: 0, sanity: 15 },
     },
     right: {
       label: { ar: 'تجاهل الأمر، لا جدوى منه', en: 'Ignore it, no point now' },
-      effects: { order: 10, sanity: -15 },
+      effects: { oxygen: 0, order: 10, resources: 0, sanity: -15 },
     },
   },
   {
@@ -2087,11 +2105,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أطلق طوربيداً متفجراً', en: 'Fire an explosive torpedo' },
-      effects: { oxygen: -15, order: 20, resources: -15 },
+      effects: { oxygen: -15, order: 20, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'أرسل نبضة ضوئية معمية', en: 'Fire a blinding light pulse' },
-      effects: { oxygen: -10, sanity: 5 },
+      effects: { oxygen: -10, order: 0, resources: 0, sanity: 5 },
     },
   },
   {
@@ -2104,11 +2122,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'صوّر الرموز وحللها', en: 'Photograph & decode symbols' },
-      effects: { order: -5, sanity: -15 },
+      effects: { oxygen: 0, order: -5, resources: 0, sanity: -15 },
     },
     right: {
       label: { ar: 'نظف الزجاج بضغط الماء', en: 'Blast glass with water jets' },
-      effects: { oxygen: -10, order: 10, sanity: 5 },
+      effects: { oxygen: -10, order: 10, resources: 0, sanity: 0 },
     },
   },
   {
@@ -2121,11 +2139,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'صادر الأوراق ونظم مسابقات', en: 'Confiscate cards & hold games' },
-      effects: { order: 10, sanity: 15 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 15 },
     },
     right: {
       label: { ar: 'دعهم يفرغون مخاوفهم', en: 'Let them vent their fears' },
-      effects: { order: -10, sanity: -10 },
+      effects: { oxygen: 0, order: -10, resources: 0, sanity: -10 },
     },
   },
   {
@@ -2138,11 +2156,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أطلق غازاً مهدئاً في التهوية', en: 'Release calming gas in vents' },
-      effects: { oxygen: -15, resources: -10, sanity: 15 },
+      effects: { oxygen: -15, order: 0, resources: 0, sanity: 15 },
     },
     right: {
       label: { ar: 'سجّل الحدث كخلل في الحساسات', en: 'Log event as sensor glitch' },
-      effects: { order: 10, sanity: -10 },
+      effects: { oxygen: 0, order: 10, resources: 0, sanity: -10 },
     },
   },
   {
@@ -2155,11 +2173,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'اربطها بالتيارات فوراً', en: 'Link to currents now' },
-      effects: { oxygen: 20, order: -15 },
+      effects: { oxygen: 20, order: -15, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'اكتفِ بالطاقة النووية الحالية', en: 'Stick to current nuclear power' },
-      effects: { oxygen: -10, order: 10 },
+      effects: { oxygen: -10, order: 10, resources: 0, sanity: 0 },
     },
   },
   {
@@ -2172,11 +2190,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'وافق على تأسيس الفرقة', en: 'Approve the spy squad' },
-      effects: { order: 20, sanity: -15 },
+      effects: { oxygen: 0, order: 20, resources: 0, sanity: -15 },
     },
     right: {
       label: { ar: 'ارفض، لا نريد جواسيس بيننا', en: 'Refuse, no spies among us' },
-      effects: { order: -15, sanity: 15 },
+      effects: { oxygen: 0, order: -15, resources: 0, sanity: 15 },
     },
   },
   {
@@ -2189,11 +2207,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'اشترِ الدقيق فوراً', en: 'Buy the flour immediately' },
-      effects: { order: -10, resources: 15, sanity: 10 },
+      effects: { oxygen: 0, order: -10, resources: 15, sanity: 0 },
     },
     right: {
       label: { ar: 'قلّص حصص الخبز هذا الأسبوع', en: 'Cut bread rations this week' },
-      effects: { resources: -15, sanity: -15 },
+      effects: { oxygen: 0, order: 0, resources: -15, sanity: -15 },
     },
   },
   {
@@ -2206,11 +2224,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'موّل الاحتفال من المخازن', en: 'Fund celebration from vaults' },
-      effects: { resources: -15, sanity: 25 },
+      effects: { oxygen: 0, order: 0, resources: -15, sanity: 25 },
     },
     right: {
       label: { ar: 'احتفال بسيط لتوفير الموارد', en: 'Keep it small to save stocks' },
-      effects: { resources: 5, sanity: -5 },
+      effects: { oxygen: 0, order: 0, resources: 5, sanity: -5 },
     },
   },
   {
@@ -2223,11 +2241,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أوقف الإنذار وأصلحه', en: 'Disable alarm and fix it' },
-      effects: { order: -15, sanity: 15 },
+      effects: { oxygen: 0, order: -15, resources: 0, sanity: 15 },
     },
     right: {
       label: { ar: 'تحمّل الإزعاج حفاظاً على الأمان', en: 'Endure noise for safety' },
-      effects: { order: 10, sanity: -15 },
+      effects: { oxygen: 0, order: 10, resources: 0, sanity: -15 },
     },
   },
   {
@@ -2240,11 +2258,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'اقطع الكابل فوراً', en: 'Sever the cable immediately' },
-      effects: { oxygen: -10, order: 15, sanity: -10 },
+      effects: { oxygen: -10, order: 15, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'تتبع مصدره بالكاميرات', en: 'Trace its source with cameras' },
-      effects: { oxygen: -15, sanity: -15 },
+      effects: { oxygen: -15, order: 0, resources: 0, sanity: -15 },
     },
   },
   {
@@ -2257,11 +2275,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أرسل الغواصة للأعلى', en: 'Send the sub upward' },
-      effects: { oxygen: -10, order: -10, sanity: 15 },
+      effects: { oxygen: -10, order: 0, resources: 0, sanity: 15 },
     },
     right: {
       label: { ar: 'التزم بالعمق الآمن', en: 'Stay at safe depth' },
-      effects: { oxygen: 5, order: 10 },
+      effects: { oxygen: 5, order: 10, resources: 0, sanity: 0 },
     },
   },
   {
@@ -2274,11 +2292,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'حطم كل كاميرات المراقبة', en: 'Smash all security cameras' },
-      effects: { order: -20, sanity: 20 },
+      effects: { oxygen: 0, order: -20, resources: 0, sanity: 20 },
     },
     right: {
       label: { ar: 'تظاهر بأننا لا نعلم شيئاً', en: 'Pretend we know nothing' },
-      effects: { order: 15, sanity: -20 },
+      effects: { oxygen: 0, order: 15, resources: 0, sanity: -20 },
     },
   },
   {
@@ -2291,11 +2309,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'شغّل التشويش فوراً', en: 'Activate jamming now' },
-      effects: { oxygen: -15, order: 15, sanity: -10 },
+      effects: { oxygen: -15, order: 15, resources: 0, sanity: -10 },
     },
     right: {
       label: { ar: 'حافظ على إضاءة القبة', en: 'Keep dome lights running' },
-      effects: { oxygen: 10, order: -15, sanity: 10 },
+      effects: { oxygen: 10, order: -15, resources: 0, sanity: 10 },
     },
   },
   {
@@ -2308,11 +2326,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'وافق على الاغتيال السري', en: 'Approve secret assassination' },
-      effects: { order: 20, sanity: -20 },
+      effects: { oxygen: 5, order: 20, resources: -10, sanity: -20 },
     },
     right: {
       label: { ar: 'ارفض، لا نريد دماءً بيننا', en: 'Refuse, no blood among us' },
-      effects: { order: -15, sanity: 15 },
+      effects: { oxygen: -5, order: -15, resources: 5, sanity: 15 },
     },
   },
   {
@@ -2325,11 +2343,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'سلمها للجيش مجاناً', en: 'Hand them to the army' },
-      effects: { order: 15, resources: 5, sanity: -15 },
+      effects: { oxygen: 0, order: 15, resources: 0, sanity: -15 },
     },
     right: {
       label: { ar: 'وزعها على العائلات', en: 'Distribute to families' },
-      effects: { order: -10, resources: -10, sanity: 20 },
+      effects: { oxygen: 0, order: -10, resources: 0, sanity: 20 },
     },
   },
   {
@@ -2342,11 +2360,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'افرض نظام التقشف الصارم', en: 'Enforce strict rationing' },
-      effects: { resources: 10, sanity: -20 },
+      effects: { oxygen: 0, order: 0, resources: 10, sanity: -20 },
     },
     right: {
       label: { ar: 'اقتحم مخازن الطوارئ المغلقة', en: 'Break into sealed vaults' },
-      effects: { order: -10, resources: 20, sanity: 10 },
+      effects: { oxygen: 0, order: -10, resources: 20, sanity: 0 },
     },
   },
   {
@@ -2359,11 +2377,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'ابدأ عمليات الإزالة فوراً', en: 'Start removals immediately' },
-      effects: { resources: -15, order: -15, sanity: 20 },
+      effects: { oxygen: 0, order: 0, resources: -15, sanity: 20 },
     },
     right: {
       label: { ar: 'اتركها حالياً، الوقت ضيق', en: 'Leave them for now' },
-      effects: { order: 10, sanity: -15 },
+      effects: { oxygen: 0, order: 10, resources: 0, sanity: -15 },
     },
   },
   {
@@ -2376,11 +2394,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'فجّر الغواصة بما فيها', en: 'Blow up the sub and cargo' },
-      effects: { order: 15, resources: -10, sanity: 15 },
+      effects: { oxygen: 0, order: 15, resources: -10, sanity: 15 },
     },
     right: {
       label: { ar: 'صادر حمولتها من الطعام', en: 'Seize its food cargo' },
-      effects: { order: -10, resources: 20, sanity: -15 },
+      effects: { oxygen: 0, order: -10, resources: 20, sanity: -15 },
     },
   },
   {
@@ -2393,11 +2411,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'اسكته، لا تزرع الشك الآن', en: 'Silence him, no doubts now' },
-      effects: { order: 15, sanity: -15 },
+      effects: { oxygen: 0, order: 15, resources: 0, sanity: -15 },
     },
     right: {
       label: { ar: 'انشر تحذيره ليكون الناس مستعدين', en: 'Share warning to prepare people' },
-      effects: { order: -10, sanity: 10 },
+      effects: { oxygen: 0, order: -10, resources: 0, sanity: 10 },
     },
   },
   {
@@ -2410,11 +2428,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أوقف المصانع لتنظيفها', en: 'Halt factories to clear them' },
-      effects: { oxygen: 10, resources: -15 },
+      effects: { oxygen: 10, order: 0, resources: -15, sanity: 0 },
     },
     right: {
       label: { ar: 'استخدم ضغط البخار لتفتيتها', en: 'Use steam pressure to blast them' },
-      effects: { oxygen: -15, resources: 10 },
+      effects: { oxygen: -15, order: 0, resources: 10, sanity: 0 },
     },
   },
   {
@@ -2427,11 +2445,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أرسل غواصين لتفكيكها', en: 'Send divers to disarm them' },
-      effects: { oxygen: -10, order: 15, sanity: -10 },
+      effects: { oxygen: -10, order: 15, resources: 0, sanity: -10 },
     },
     right: {
       label: { ar: 'استخدم طوربيدات لتفجيرها عن بُعد', en: 'Use torpedoes to detonate remotely' },
-      effects: { oxygen: -15, resources: -15, order: 10 },
+      effects: { oxygen: -15, order: 10, resources: -15, sanity: 0 },
     },
   },
   {
@@ -2444,11 +2462,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'سلمها للجنرال ثورون فوراً', en: 'Hand it to General Thorne' },
-      effects: { order: 20, sanity: 10 },
+      effects: { oxygen: 0, order: 20, resources: 0, sanity: 10 },
     },
     right: {
       label: { ar: 'احتفظ بها في خزانتك السرية', en: 'Keep it in your secret safe' },
-      effects: { order: -5, sanity: 15 },
+      effects: { oxygen: 0, order: -5, resources: 0, sanity: 15 },
     },
   },
   {
@@ -2461,11 +2479,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'وافق وخصص لهم معلمين', en: 'Approve and assign teachers' },
-      effects: { oxygen: -5, resources: -10, sanity: 20 },
+      effects: { oxygen: 0, order: 0, resources: -10, sanity: 20 },
     },
     right: {
       label: { ar: 'ارفض، الكل يجب أن يعمل الآن', en: 'Refuse, everyone must work now' },
-      effects: { resources: 15, sanity: -20 },
+      effects: { oxygen: 0, order: 0, resources: 15, sanity: -20 },
     },
   },
   {
@@ -2478,11 +2496,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أوقف شرب مياه الكبسولات فوراً', en: 'Stop drinking drop water now' },
-      effects: { resources: -20, sanity: 15 },
+      effects: { oxygen: 0, order: 0, resources: -20, sanity: 15 },
     },
     right: {
       label: { ar: 'أضف مضاداً كيميائياً سراً', en: 'Add a secret chemical antidote' },
-      effects: { oxygen: -10, resources: -10, sanity: 10 },
+      effects: { oxygen: -10, order: 0, resources: -10, sanity: 0 },
     },
   },
   {
@@ -2495,11 +2513,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'ردّ عليهم وانسق معهم', en: 'Reply and coordinate with them' },
-      effects: { order: -15, sanity: 20 },
+      effects: { oxygen: 0, order: -15, resources: 0, sanity: 20 },
     },
     right: {
       label: { ar: 'تجاهلها، قد يكون فخاً من السطح', en: 'Ignore, could be a surface trap' },
-      effects: { order: 15, sanity: -15 },
+      effects: { oxygen: 0, order: 15, resources: 0, sanity: -15 },
     },
   },
   {
@@ -2512,11 +2530,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'اشحن الغواصات طوال الليل', en: 'Charge subs all night' },
-      effects: { oxygen: -10, order: 15, sanity: -15 },
+      effects: { oxygen: 0, order: 15, resources: 0, sanity: -15 },
     },
     right: {
       label: { ar: 'أجّل الشحن حفاظاً على هدوء الناس', en: 'Delay charging to keep calm' },
-      effects: { order: -10, sanity: 10 },
+      effects: { oxygen: 0, order: -10, resources: 0, sanity: 10 },
     },
   },
   {
@@ -2529,11 +2547,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'وزّع الأسلحة على الحرس الموالين', en: 'Give weapons to loyal guards' },
-      effects: { order: 20, sanity: -10 },
+      effects: { oxygen: 0, order: 20, resources: 0, sanity: -10 },
     },
     right: {
       label: { ar: 'احتفظ بها لفرقة الاقتحام الخاصة', en: 'Keep for special assault squad' },
-      effects: { order: 10, resources: 10, sanity: 5 },
+      effects: { oxygen: 0, order: 10, resources: 10, sanity: 0 },
     },
   },
   {
@@ -2546,11 +2564,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'اقبل الصفقة وخذ الرموز', en: 'Accept deal and take codes' },
-      effects: { order: -15, sanity: 15 },
+      effects: { oxygen: 0, order: -15, resources: 0, sanity: 15 },
     },
     right: {
       label: { ar: 'أعدمه فوراً أمام الحرس', en: 'Execute him before the guards' },
-      effects: { order: 20, sanity: -15 },
+      effects: { oxygen: 0, order: 20, resources: 0, sanity: -15 },
     },
   },
   {
@@ -2563,11 +2581,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'انشر الوثائق لإشعال الحماس', en: 'Publish docs to ignite fury' },
-      effects: { order: -15, sanity: 20 },
+      effects: { oxygen: 0, order: -15, resources: 0, sanity: 20 },
     },
     right: {
       label: { ar: 'اخفها حتى لا يصاب الناس بالجنون', en: 'Hide them to prevent madness' },
-      effects: { order: 15, sanity: -15 },
+      effects: { oxygen: 0, order: 15, resources: 0, sanity: -15 },
     },
   },
   {
@@ -2580,11 +2598,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'فجّر الصخور بالديناميت', en: 'Blast rocks with dynamite' },
-      effects: { oxygen: -10, resources: -15, order: 10 },
+      effects: { oxygen: -10, order: 0, resources: -15, sanity: 0 },
     },
     right: {
       label: { ar: 'ابحث عن ممر بديل أطول', en: 'Search for a longer bypass' },
-      effects: { oxygen: -15, sanity: -10 },
+      effects: { oxygen: -15, order: 0, resources: 0, sanity: -10 },
     },
   },
   {
@@ -2597,11 +2615,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'جهّز غواصة طبية لهم', en: 'Equip a medical sub for them' },
-      effects: { resources: -20, sanity: 20 },
+      effects: { oxygen: 0, order: 0, resources: -20, sanity: 20 },
     },
     right: {
       label: { ar: 'لا نملك وقتاً أو موارد كافية', en: 'Not enough time or resources' },
-      effects: { order: 10, sanity: -20 },
+      effects: { oxygen: 0, order: 10, resources: 0, sanity: -20 },
     },
   },
   {
@@ -2614,11 +2632,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'استعد للتحرك في ذلك الموعد', en: 'Prepare to move at that time' },
-      effects: { order: -10, sanity: 15 },
+      effects: { oxygen: 0, order: -10, resources: 0, sanity: 15 },
     },
     right: {
       label: { ar: 'لا تبنِ خططك على الخرافات', en: "Don't base plans on myths" },
-      effects: { order: 15, sanity: -10 },
+      effects: { oxygen: 0, order: 15, resources: 0, sanity: -10 },
     },
   },
   {
@@ -2631,11 +2649,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'اصنع فلاتر من أقمشة المساكن', en: 'Craft filters from housing fabrics' },
-      effects: { oxygen: 15, sanity: -15 },
+      effects: { oxygen: 15, order: 0, resources: 0, sanity: -15 },
     },
     right: {
       label: { ar: 'قلّص ضخ الأكسجين ليلاً', en: 'Reduce oxygen flow at night' },
-      effects: { oxygen: -15, resources: 10, sanity: -10 },
+      effects: { oxygen: -15, order: 0, resources: 10, sanity: 0 },
     },
   },
   {
@@ -2648,11 +2666,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أرسل غواصين لأسرها سليمة', en: 'Send divers to capture it intact' },
-      effects: { oxygen: -10, order: 15, sanity: 10 },
+      effects: { oxygen: -10, order: 15, resources: 0, sanity: 10 },
     },
     right: {
       label: { ar: 'اسحقها بذراع الرافعة الخارجية', en: 'Crush it with outer crane arm' },
-      effects: { oxygen: -5, order: 10, sanity: -5 },
+      effects: { oxygen: -5, order: 10, resources: 0, sanity: -5 },
     },
   },
   {
@@ -2665,11 +2683,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أصلح الكشافات فوراً', en: 'Repair floodlights immediately' },
-      effects: { oxygen: -15, resources: -15 },
+      effects: { oxygen: -15, order: 0, resources: -15, sanity: 0 },
     },
     right: {
       label: { ar: 'اعتمد على السونار في الظلام', en: 'Rely on sonar in the dark' },
-      effects: { order: -10, sanity: -15 },
+      effects: { oxygen: 0, order: -10, resources: 0, sanity: -15 },
     },
   },
   {
@@ -2682,11 +2700,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'ألقِ خطاباً يبث الأمل والقوة', en: 'Give a speech of hope & strength' },
-      effects: { order: 10, sanity: 20 },
+      effects: { oxygen: 0, order: 10, resources: 0, sanity: 20 },
     },
     right: {
       label: { ar: 'اطلب من الحرس ضبط النظام', en: 'Order guards to maintain order' },
-      effects: { order: 15, sanity: -15 },
+      effects: { oxygen: 0, order: 15, resources: 0, sanity: -15 },
     },
   },
   {
@@ -2699,11 +2717,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'حوّل كل طاقة المساكن للدروع', en: 'Divert residential power to shields' },
-      effects: { oxygen: -10, order: 15, sanity: -15 },
+      effects: { oxygen: -10, order: 15, resources: 0, sanity: -15 },
     },
     right: {
       label: { ar: 'أطلق شحنات تشويش صوتية', en: 'Fire acoustic jamming charges' },
-      effects: { oxygen: -15, resources: -15, order: 10 },
+      effects: { oxygen: -15, order: 10, resources: -15, sanity: 0 },
     },
   },
   {
@@ -2716,11 +2734,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أعدمهم بتهمة الخيانة العظمى', en: 'Execute them for high treason' },
-      effects: { order: 20, sanity: -20 },
+      effects: { oxygen: 0, order: 20, resources: 0, sanity: -20 },
     },
     right: {
       label: { ar: 'اسجنهم وبدّل مواقع الحراسة', en: 'Imprison them & rotate guards' },
-      effects: { order: -15, sanity: 10 },
+      effects: { oxygen: 0, order: -15, resources: 0, sanity: 10 },
     },
   },
   {
@@ -2733,11 +2751,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'برّد المفاعل وأنقذنا من الانفجار', en: 'Cool reactor to prevent meltdown' },
-      effects: { oxygen: 20, resources: -20 },
+      effects: { oxygen: 20, order: 10, resources: -20, sanity: 0 },
     },
     right: {
       label: { ar: 'اعتمد على التبريد الهوائي الخطر', en: 'Rely on risky air cooling' },
-      effects: { oxygen: -20, resources: 10 },
+      effects: { oxygen: -20, order: 0, resources: 10, sanity: -10 },
     },
   },
   {
@@ -2750,11 +2768,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أغلق البوابات وأطلق غازاً منوماً', en: 'Lock gates & release sleeping gas' },
-      effects: { oxygen: -10, order: 15, sanity: -15 },
+      effects: { oxygen: 0, order: 15, resources: 0, sanity: -15 },
     },
     right: {
       label: { ar: 'دعهم يصلّون داخل القاعة الكبرى', en: 'Let them pray in the main hall' },
-      effects: { order: -15, sanity: 20 },
+      effects: { oxygen: 0, order: -15, resources: 0, sanity: 20 },
     },
   },
   {
@@ -2767,11 +2785,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'استخدم الكحول الصناعي للتعقيم', en: 'Use industrial alcohol to sterilize' },
-      effects: { resources: -15, sanity: -10 },
+      effects: { oxygen: 0, order: 0, resources: -15, sanity: -10 },
     },
     right: {
       label: { ar: 'عالج الحالات الحرجة فقط', en: 'Treat critical cases only' },
-      effects: { resources: 10, sanity: -20 },
+      effects: { oxygen: 0, order: 0, resources: 10, sanity: -20 },
     },
   },
   {
@@ -2784,11 +2802,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'وزع الطعام على العائلات الجائعة', en: 'Give food to starving families' },
-      effects: { resources: 20, sanity: 15 },
+      effects: { oxygen: 0, order: 0, resources: 20, sanity: 15 },
     },
     right: {
       label: { ar: 'سلّم الذخيرة لجنود الجبهة', en: 'Hand ammo to frontline soldiers' },
-      effects: { order: 20, resources: -10, sanity: -10 },
+      effects: { oxygen: 0, order: 20, resources: -10, sanity: 0 },
     },
   },
   {
@@ -2801,11 +2819,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أغلق البوابة وأنقذ بقية القبة', en: 'Seal bulkhead & save the rest' },
-      effects: { oxygen: 15, order: 10, sanity: -25 },
+      effects: { oxygen: 15, order: 10, resources: 5, sanity: -25 },
     },
     right: {
       label: { ar: 'أرسل فرق إنقاذ لإخراجهم أولاً', en: 'Send rescue teams to pull them out' },
-      effects: { oxygen: -20, sanity: 20 },
+      effects: { oxygen: -20, order: -5, resources: -10, sanity: 20 },
     },
   },
   {
@@ -2818,11 +2836,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أصلحها، لن نترك أحداً خلفنا', en: 'Repair it, leave no one behind' },
-      effects: { oxygen: -15, resources: -15, sanity: 20 },
+      effects: { oxygen: -15, order: 0, resources: 0, sanity: 20 },
     },
     right: {
       label: { ar: 'فكّكها واستخدم قطعها للبقية', en: 'Salvage its parts for the rest' },
-      effects: { resources: 15, sanity: -20 },
+      effects: { oxygen: 0, order: 0, resources: 15, sanity: -20 },
     },
   },
   {
@@ -2835,11 +2853,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أطلقه ودمّر غواصتهم فوراً', en: 'Fire it and destroy their sub now' },
-      effects: { oxygen: -15, order: 25, sanity: 10 },
+      effects: { oxygen: -15, order: 25, resources: -10, sanity: 10 },
     },
     right: {
       label: { ar: 'احتفظ به للحظة النهائية', en: 'Save it for the final moment' },
-      effects: { oxygen: 10, order: -20, sanity: -10 },
+      effects: { oxygen: 10, order: -20, resources: 10, sanity: -10 },
     },
   },
   {
@@ -2852,11 +2870,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'اذهبي مع تغطية نارية', en: 'Go with heavy covering fire' },
-      effects: { oxygen: -10, order: 15, sanity: 10 },
+      effects: { oxygen: -10, order: 15, resources: 0, sanity: 10 },
     },
     right: {
       label: { ar: 'ارفضي، هذه مهمة انتحارية', en: "Refuse, it's a suicide mission" },
-      effects: { oxygen: 5, order: -15, sanity: -5 },
+      effects: { oxygen: 5, order: -15, resources: 0, sanity: -5 },
     },
   },
   {
@@ -2869,11 +2887,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'سجلات العلوم والطب والهندسة', en: 'Science, medicine & engineering logs' },
-      effects: { resources: 15, sanity: 5 },
+      effects: { oxygen: 0, order: 0, resources: 15, sanity: 5 },
     },
     right: {
       label: { ar: 'أدلة جرائم النخبة وحقيقة التجربة', en: 'Evidence of elite crimes & experiment' },
-      effects: { order: -10, sanity: 20 },
+      effects: { oxygen: 0, order: -10, resources: 0, sanity: 20 },
     },
   },
   {
@@ -2886,11 +2904,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أرسل إشارات ضوئية لتوجيهها', en: 'Send light signals to guide them' },
-      effects: { oxygen: -10, order: 20, sanity: 15 },
+      effects: { oxygen: 0, order: 20, resources: 0, sanity: 15 },
     },
     right: {
       label: { ar: 'استغل الفوضى لتعزيز دفاعاتنا', en: 'Use chaos to reinforce defenses' },
-      effects: { oxygen: 10, resources: 10 },
+      effects: { oxygen: 10, order: 0, resources: 10, sanity: 0 },
     },
   },
   {
@@ -2903,11 +2921,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'شجّعهم عبر مكبرات الصوت', en: 'Encourage them over loudspeakers' },
-      effects: { order: 10, sanity: 25 },
+      effects: { oxygen: 0, order: 10, resources: 0, sanity: 25 },
     },
     right: {
       label: { ar: 'اطلب الصمت التام لتوفير الأكسجين', en: 'Demand total silence to save O2' },
-      effects: { oxygen: 15, sanity: -20 },
+      effects: { oxygen: 15, order: 0, resources: 0, sanity: -20 },
     },
   },
   {
@@ -2920,11 +2938,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'ارفض، سنعيش أو نموت معاً', en: 'Refuse, we live or die together' },
-      effects: { oxygen: -15, sanity: 20 },
+      effects: { oxygen: -15, order: 10, resources: -5, sanity: 20 },
     },
     right: {
       label: { ar: 'نفّذ البروتوكول لإنقاذ النخبة', en: 'Execute protocol to save the few' },
-      effects: { oxygen: 20, order: -15, sanity: -20 },
+      effects: { oxygen: 20, order: -15, resources: 5, sanity: -20 },
     },
   },
   {
@@ -2937,11 +2955,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'اصنع المتفجرات فوراً', en: 'Craft the explosives now' },
-      effects: { oxygen: -15, resources: -10, order: 15 },
+      effects: { oxygen: -15, order: 15, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'احتفظ بالوقود لتوليد الأكسجين', en: 'Keep fuel for oxygen generation' },
-      effects: { oxygen: 15, order: -10 },
+      effects: { oxygen: 15, order: -10, resources: 0, sanity: 0 },
     },
   },
   {
@@ -2954,11 +2972,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أرسله لمحاكمة عسكرية فورية', en: 'Send to immediate court-martial' },
-      effects: { order: 15, sanity: -10 },
+      effects: { oxygen: 0, order: 15, resources: 0, sanity: -10 },
     },
     right: {
       label: { ar: 'أجبره على إرسال إحداثيات كاذبة', en: 'Force him to send false coordinates' },
-      effects: { order: 20, sanity: 5 },
+      effects: { oxygen: 0, order: 20, resources: 0, sanity: 5 },
     },
   },
   {
@@ -2971,11 +2989,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'وزّع الأقنعة فوراً', en: 'Distribute masks immediately' },
-      effects: { oxygen: -15, resources: -10, sanity: 15 },
+      effects: { oxygen: -15, order: 0, resources: -10, sanity: 15 },
     },
     right: {
       label: { ar: 'أخلِ القطاع وأغلقه تماماً', en: 'Evacuate and seal the sector' },
-      effects: { oxygen: 10, resources: -15, sanity: -10 },
+      effects: { oxygen: 10, order: 0, resources: -15, sanity: -10 },
     },
   },
   {
@@ -2988,11 +3006,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'صادر كل الحقائب فوراً', en: 'Confiscate all bags immediately' },
-      effects: { order: 15, resources: 10, sanity: -15 },
+      effects: { oxygen: 0, order: 15, resources: 0, sanity: -15 },
     },
     right: {
       label: { ar: 'اسمح بحقيبة صغيرة لكل عائلة', en: 'Allow one small bag per family' },
-      effects: { order: -10, sanity: 15 },
+      effects: { oxygen: 0, order: -10, resources: 0, sanity: 15 },
     },
   },
   {
@@ -3005,11 +3023,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أرسل فريق المتطوعين الشجعان', en: 'Send brave volunteer team' },
-      effects: { oxygen: 20, sanity: -15 },
+      effects: { oxygen: 20, order: 0, resources: 0, sanity: -15 },
     },
     right: {
       label: { ar: 'اقطع الكهرباء كلياً أثناء الإصلاح', en: 'Cut all power during repair' },
-      effects: { oxygen: -15, order: -10, sanity: 10 },
+      effects: { oxygen: -15, order: -10, resources: 0, sanity: 0 },
     },
   },
   {
@@ -3022,11 +3040,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'درّب الطواقم على الملاحة اليدوية', en: 'Train crews on manual navigation' },
-      effects: { order: 10, sanity: 10 },
+      effects: { oxygen: 0, order: 10, resources: 0, sanity: 10 },
     },
     right: {
       label: { ar: 'أطلق عوامات توجيه صوتية', en: 'Launch acoustic guide buoys' },
-      effects: { oxygen: -10, resources: -15, order: 15 },
+      effects: { oxygen: 0, order: 15, resources: -15, sanity: 0 },
     },
   },
   {
@@ -3039,11 +3057,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'اخترق خوادم إيكو للبحث عن المفتاح', en: 'Hack ECHO servers for the key' },
-      effects: { oxygen: -10, order: 15, sanity: 5 },
+      effects: { oxygen: -10, order: 15, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'تجاهل الرؤيا واعتمد على المدافع', en: 'Ignore vision and rely on cannons' },
-      effects: { order: -10, resources: -15 },
+      effects: { oxygen: 0, order: -10, resources: -15, sanity: 0 },
     },
   },
   {
@@ -3056,11 +3074,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أرسل غواصينا للاشتباك معهم', en: 'Send our divers to engage them' },
-      effects: { oxygen: -10, order: 20, sanity: -10 },
+      effects: { oxygen: -10, order: 20, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'افصل الأنابيب واعتمد على الخزانات', en: 'Detach hoses & rely on tanks' },
-      effects: { oxygen: -15, order: 10 },
+      effects: { oxygen: -15, order: 10, resources: 0, sanity: 0 },
     },
   },
   {
@@ -3073,11 +3091,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'اسحبها واربطها بالمفاعل', en: 'Haul and wire it to reactor' },
-      effects: { oxygen: 20, resources: 10, sanity: -10 },
+      effects: { oxygen: 20, order: 0, resources: 10, sanity: 0 },
     },
     right: {
       label: { ar: 'خطرة جداً، قد تنفجر بنا', en: 'Too risky, it might blow up' },
-      effects: { oxygen: -10, order: 10 },
+      effects: { oxygen: -10, order: 10, resources: 0, sanity: 0 },
     },
   },
   {
@@ -3090,11 +3108,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أذعها لتنبيه الجميع من الخيانة', en: 'Broadcast to warn of betrayal' },
-      effects: { order: -15, sanity: 15 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'امسحها، الماضي انتهى', en: 'Delete it, the past is dead' },
-      effects: { order: 15, sanity: -10 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
     },
   },
   {
@@ -3107,11 +3125,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أعطِ المصل للأطفال والمرضى أولاً', en: 'Give serum to kids & sick first' },
-      effects: { order: -10, sanity: 20 },
+      effects: { oxygen: 0, order: -10, resources: 0, sanity: 20 },
     },
     right: {
       label: { ar: 'أعطه للجنود والطيارين لحمايتنا', en: 'Give to soldiers & pilots to protect us' },
-      effects: { order: 20, sanity: -20 },
+      effects: { oxygen: 0, order: 20, resources: 0, sanity: -20 },
     },
   },
   {
@@ -3124,11 +3142,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'ارسم الرمز على وجهك معهم', en: 'Paint the emblem on your face too' },
-      effects: { order: 10, sanity: 25 },
+      effects: { oxygen: 0, order: 10, resources: 0, sanity: 25 },
     },
     right: {
       label: { ar: 'حافظ على مظهرك الرسمي كقائد', en: 'Keep your formal commander look' },
-      effects: { order: 15, sanity: -10 },
+      effects: { oxygen: 0, order: 15, resources: 0, sanity: -10 },
     },
   },
   {
@@ -3141,11 +3159,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'افصل الشبكة وتحكم يدوياً', en: 'Disconnect grid & go manual' },
-      effects: { oxygen: -10, order: 15, sanity: -10 },
+      effects: { oxygen: -10, order: 15, resources: 0, sanity: -10 },
     },
     right: {
       label: { ar: 'أطلق برنامج الحماية المضاد', en: 'Launch counter-firewall program' },
-      effects: { oxygen: -15, resources: -10, order: 10 },
+      effects: { oxygen: -15, order: 10, resources: -10, sanity: 0 },
     },
   },
   {
@@ -3158,11 +3176,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'حوّل الطاقة للمستشفى فوراً', en: 'Divert power to hospital now' },
-      effects: { oxygen: -20, sanity: 20 },
+      effects: { oxygen: -20, order: 0, resources: 0, sanity: 20 },
     },
     right: {
       label: { ar: 'حافظ على إنتاج الأكسجين', en: 'Keep oxygen output steady' },
-      effects: { oxygen: 15, sanity: -20 },
+      effects: { oxygen: 15, order: 0, resources: 0, sanity: -20 },
     },
   },
   {
@@ -3175,11 +3193,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'اقتحم المخزن بالقوة', en: 'Storm the depot by force' },
-      effects: { order: 20, resources: 10, sanity: -20 },
+      effects: { oxygen: 0, order: 20, resources: 10, sanity: -20 },
     },
     right: {
       label: { ar: 'فاوضهم وتقاسم المخزون', en: 'Negotiate and share stocks' },
-      effects: { order: -15, resources: -15, sanity: 15 },
+      effects: { oxygen: 0, order: -15, resources: -15, sanity: 15 },
     },
   },
   {
@@ -3192,11 +3210,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'استخدم البطاريات لتعزيز الطاقة', en: 'Use batteries to boost power' },
-      effects: { oxygen: 20, resources: 10 },
+      effects: { oxygen: 20, order: 0, resources: 10, sanity: 0 },
     },
     right: {
       label: { ar: 'وزّع الذهب لرفع معنويات الناس', en: 'Distribute gold to boost morale' },
-      effects: { resources: -10, sanity: 20 },
+      effects: { oxygen: 0, order: 0, resources: -10, sanity: 20 },
     },
   },
   {
@@ -3209,11 +3227,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'اصرف المنشطات رغم مخاطرها', en: 'Give stimulants despite risks' },
-      effects: { oxygen: 15, order: 15, sanity: -15 },
+      effects: { oxygen: 15, order: 15, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'امنحهم 4 ساعات نوم إجبارية', en: 'Grant 4 hours mandatory sleep' },
-      effects: { oxygen: -10, order: -10, sanity: 15 },
+      effects: { oxygen: -10, order: 0, resources: 0, sanity: 15 },
     },
   },
   {
@@ -3226,11 +3244,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'فجّر الصمام لإغلاقه بالردم', en: 'Blast valve to seal with rubble' },
-      effects: { oxygen: 15, resources: -15 },
+      effects: { oxygen: 15, order: 0, resources: -15, sanity: 0 },
     },
     right: {
       label: { ar: 'أرسل فريق لحام لغلقه يدوياً', en: 'Send welding team to seal manually' },
-      effects: { oxygen: 10, sanity: -15 },
+      effects: { oxygen: 10, order: 0, resources: 0, sanity: -15 },
     },
   },
   {
@@ -3243,11 +3261,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'استغل التيار الصاعد فوراً', en: 'Ride the rising current now' },
-      effects: { oxygen: 15, resources: 15, sanity: -10 },
+      effects: { oxygen: 15, order: 0, resources: 15, sanity: 0 },
     },
     right: {
       label: { ar: 'تجنبه، قد يحطم الغواصات', en: 'Avoid it, it could crush subs' },
-      effects: { oxygen: -10, order: 10 },
+      effects: { oxygen: -10, order: 10, resources: 0, sanity: 0 },
     },
   },
   {
@@ -3260,11 +3278,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'اسمح لهم بطقوس البداية الجديدة', en: 'Allow the new beginning ritual' },
-      effects: { order: -10, sanity: 20 },
+      effects: { oxygen: 0, order: -10, resources: 0, sanity: 20 },
     },
     right: {
       label: { ar: 'امنع الحرق، الدخان سيلوث الهواء', en: 'Stop burning, smoke pollutes air' },
-      effects: { oxygen: 10, order: 15, sanity: -15 },
+      effects: { oxygen: 0, order: 15, resources: 0, sanity: -15 },
     },
   },
   {
@@ -3277,11 +3295,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أطفئ كل المحركات لتضليلهم', en: 'Shut all engines to fool sonar' },
-      effects: { oxygen: -15, order: 15, sanity: -10 },
+      effects: { oxygen: -15, order: 15, resources: 0, sanity: -10 },
     },
     right: {
       label: { ar: 'أطلق بالونات تمويه معدنية', en: 'Launch metallic decoy balloons' },
-      effects: { oxygen: -5, resources: -15, order: 20 },
+      effects: { oxygen: -5, order: 20, resources: -15, sanity: 0 },
     },
   },
   {
@@ -3294,11 +3312,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'اجعله مسار الهروب السري', en: 'Make it our secret escape route' },
-      effects: { order: 20, sanity: 15 },
+      effects: { oxygen: 0, order: 20, resources: 0, sanity: 15 },
     },
     right: {
       label: { ar: 'أرسل غواصة استطلاع لفحصه أولاً', en: 'Send scout sub to check it first' },
-      effects: { oxygen: -10, resources: -10, order: 10 },
+      effects: { oxygen: -10, order: 0, resources: -10, sanity: 0 },
     },
   },
   {
@@ -3311,11 +3329,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'فكّكها وحوّلها لقطع غيار للجميع', en: 'Dismantle into parts for everyone' },
-      effects: { resources: 15, sanity: 20 },
+      effects: { oxygen: 0, order: 0, resources: 15, sanity: 20 },
     },
     right: {
       label: { ar: 'أبقها سراً كخطة طوارئ أخيرة', en: 'Keep it secret as a last resort' },
-      effects: { order: 10, sanity: -15 },
+      effects: { oxygen: 0, order: 10, resources: 0, sanity: -15 },
     },
   },
   {
@@ -3328,11 +3346,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'ثبّت الجهاز على كل الغواصات', en: 'Mount device on all subs' },
-      effects: { oxygen: -10, order: 20, sanity: 10 },
+      effects: { oxygen: -10, order: 20, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'لا تعتمد على سلوك الوحوش', en: "Don't rely on monster behavior" },
-      effects: { oxygen: 5, order: -10 },
+      effects: { oxygen: 5, order: -10, resources: 0, sanity: 0 },
     },
   },
   {
@@ -3345,11 +3363,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'انقش الأسماء على جدار الساحة', en: 'Engrave names on the plaza wall' },
-      effects: { resources: -10, sanity: 25 },
+      effects: { oxygen: 0, order: 0, resources: -10, sanity: 25 },
     },
     right: {
       label: { ar: 'سنبنيه بعد أن نصل للسطح أحراراً', en: "We'll build it once free on the surface" },
-      effects: { order: 10, sanity: -10 },
+      effects: { oxygen: 0, order: 10, resources: 0, sanity: -10 },
     },
   },
   {
@@ -3362,11 +3380,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'نعم، كل الطاقة للمحركات الآن', en: 'Yes, all power to engines now' },
-      effects: { oxygen: 15, order: 10, sanity: -15 },
+      effects: { oxygen: 15, order: 0, resources: 0, sanity: -15 },
     },
     right: {
       label: { ar: 'أبقِ الموسيقى تعمل لتهدئة الناس', en: 'Keep music playing to calm people' },
-      effects: { oxygen: -10, sanity: 20 },
+      effects: { oxygen: -10, order: 0, resources: 0, sanity: 20 },
     },
   },
   {
@@ -3379,11 +3397,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'ارفع الطاقة للحد الأقصى للانطلاق', en: 'Max out power for the launch' },
-      effects: { oxygen: 20, resources: -15, sanity: 10 },
+      effects: { oxygen: 20, order: 0, resources: -15, sanity: 10 },
     },
     right: {
       label: { ar: 'وزّع الطاقة بحذر شديد', en: 'Ration power with extreme care' },
-      effects: { oxygen: -10, order: 10, resources: 10 },
+      effects: { oxygen: -10, order: 10, resources: 10, sanity: 0 },
     },
   },
   {
@@ -3396,11 +3414,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'ألقِ عليهم كلمة شرف ووفاء', en: 'Give them a speech of honor & loyalty' },
-      effects: { order: 20, sanity: 15 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'اطلب منهم التوجه لمواقعهم بصمت', en: 'Order them to their posts silently' },
-      effects: { order: 15, sanity: -5 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
     },
   },
   {
@@ -3413,11 +3431,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'كافئه بمقعد في غواصة القيادة', en: 'Reward him with a seat on Command sub' },
-      effects: { order: -5, resources: 15, sanity: 20 },
+      effects: { oxygen: 0, order: 0, resources: 15, sanity: 20 },
     },
     right: {
       label: { ar: 'اشكره وضعه في صفوف الشعب', en: 'Thank him and place him with residents' },
-      effects: { order: 10, resources: 15, sanity: 5 },
+      effects: { oxygen: 0, order: 10, resources: 15, sanity: 0 },
     },
   },
   {
@@ -3430,11 +3448,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'تفقدهم بنفسك لرفع معنوياتهم', en: 'Visit them personally to lift spirits' },
-      effects: { order: -5, sanity: 25 },
+      effects: { oxygen: 0, order: -5, resources: 0, sanity: 25 },
     },
     right: {
       label: { ar: 'راقب الاستعدادات من غرفة التحكم', en: 'Monitor preparations from Control' },
-      effects: { oxygen: 5, order: 10 },
+      effects: { oxygen: 5, order: 10, resources: 0, sanity: 0 },
     },
   },
   {
@@ -3447,11 +3465,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'ضخ هواءً مضغوطاً لدعم القبة', en: 'Pump compressed air to brace dome' },
-      effects: { oxygen: -15, order: 15 },
+      effects: { oxygen: -15, order: 15, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'اسحب الفنيين لغواصات النجاة', en: 'Pull technicians into escape subs' },
-      effects: { oxygen: 10, sanity: 10 },
+      effects: { oxygen: 10, order: 0, resources: 0, sanity: 10 },
     },
   },
   {
@@ -3464,11 +3482,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أجرِ فحصاً أخيراً للضغط', en: 'Run one final pressure check' },
-      effects: { oxygen: -10, order: 15 },
+      effects: { oxygen: -10, order: 15, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'أبقِ المحركات في وضع الاستعداد', en: 'Keep engines on standby' },
-      effects: { oxygen: 10, sanity: 5 },
+      effects: { oxygen: 10, order: 0, resources: 0, sanity: 5 },
     },
   },
   {
@@ -3481,11 +3499,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'انضم لدائرتهم لدقيقة صمت', en: 'Join their circle for a minute of silence' },
-      effects: { order: -10, sanity: 25 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'راقب المشهد من شرفة القيادة', en: 'Watch the scene from Command balcony' },
-      effects: { order: 15, sanity: 5 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
     },
   },
   {
@@ -3498,11 +3516,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'أطلق ستاراً دخانياً مائياً للتمويه', en: 'Launch an underwater smoke screen' },
-      effects: { oxygen: -10, order: 20, resources: -10 },
+      effects: { oxygen: -10, order: 20, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'وفّر الذخيرة للمواجهة المباشرة', en: 'Save ammo for direct engagement' },
-      effects: { order: 15, resources: 10 },
+      effects: { oxygen: 0, order: 15, resources: 10, sanity: 0 },
     },
   },
   {
@@ -3515,11 +3533,11 @@ export const CARDS = [
     },
     left: {
       label: { ar: 'اخلعي بدلتك واستعدي للانطلاق', en: 'Take off your suit and prep for launch' },
-      effects: { oxygen: 10, sanity: 15 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
     },
     right: {
       label: { ar: 'ابقي ببدلتك تحسباً لأي طارئ', en: 'Keep your suit on for emergencies' },
-      effects: { oxygen: -5, order: 15 },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 },
     },
   },
   {
@@ -3575,4 +3593,25 @@ export const CARDS = [
     ['اسمك', 'Your name'],
     'right',
   ),
+  {
+    id: 'sara_abyssal_blood',
+    character: 'sara',
+    chapter: 1,
+    minDay: 21,
+    drawChance: 0.05,
+    isOneTimeStory: true,
+    text: {
+      ar: 'بقيت لديّ قارورة واحدة من دم الأعماق. إن توقّف نبض القبة، ستمنحك فرصة أخيرة. هل تحتفظ بها؟',
+      en: 'I have one vial of Abyssal Blood left. If the dome loses its pulse, it will give you one last chance. Will you keep it?',
+    },
+    left: {
+      label: { ar: 'اتركيها في العيادة', en: 'Leave it in the clinic' },
+      effects: { oxygen: 0, order: 0, resources: 0, sanity: 5 },
+    },
+    right: {
+      label: { ar: 'خذي المؤن وأعطيني القارورة', en: 'Trade supplies for the Vial' },
+      effects: { oxygen: 0, order: 0, resources: -10, sanity: 0 },
+      item: 'vial',
+    },
+  },
 ];

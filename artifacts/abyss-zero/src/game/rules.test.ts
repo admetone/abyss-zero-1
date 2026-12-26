@@ -1,3 +1,4 @@
+import { records } from './testStorage';
 import assert from 'node:assert/strict';
 import { loadCards, saveCard, exportCards } from '../services/dataService';
 import { CHARACTERS } from '../data/characters';
@@ -17,7 +18,7 @@ import {
 } from './engine';
 import { objectiveProgress, objectives } from '../data/objectives';
 const cards = loadCards();
-assert.equal(cards.length, 205);
+assert.equal(cards.length, 206);
 assert.equal(new Set(cards.map((x) => x.id)).size, cards.length);
 assert.equal(new Set(cards.map((x) => x.character)).size, 15);
 for (const c of cards) {
@@ -40,7 +41,13 @@ assert.notEqual(fixedRoll(27, 0.05), 's3_pact');
 assert.equal(fixedRoll(28, 0.05), 's3_pact');
 assert.notEqual(fixedRoll(34, 0.16), 's4_grimoire');
 const rolls = Array.from({ length: 100 }, (_, i) => fixedRoll(35, (i + 0.5) / 100));
-for (const [id, count] of Object.entries({ s3_ring: 5, s3_pact: 10, s4_grimoire: 10, riddle_2: 8 }))
+for (const [id, count] of Object.entries({
+  s3_ring: 5,
+  s3_pact: 10,
+  s4_grimoire: 10,
+  riddle_2: 8,
+  sara_abyssal_blood: 5,
+}))
   assert.equal(rolls.filter((x) => x === id).length, count);
 for (const [i, day] of [2, 26, 51, 81].entries()) {
   const id = `riddle_${i + 1}`;
@@ -164,11 +171,7 @@ for (let i = 0; i < 50; i++) {
     run = applyChoice(run, Math.random() > 0.5 ? 'left' : 'right');
   }
 }
-let stored = '';
-Object.defineProperty(globalThis, 'localStorage', {
-  value: { setItem: (_: string, v: string) => (stored = v) },
-});
 saveCard({ ...cards[0], id: 'custom_test' });
-assert(JSON.parse(stored).custom_test);
+assert(JSON.parse(records.get('abyss-card-edits-v2')!).data.custom_test);
 assert.equal(JSON.parse(exportCards()).length, cards.length + 1);
 console.log(cards.length, 'cards: ok');

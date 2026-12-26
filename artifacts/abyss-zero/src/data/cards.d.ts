@@ -2,7 +2,7 @@ import type { Localized } from './characters';
 export type StatKey = 'oxygen' | 'order' | 'resources' | 'sanity';
 export interface Choice {
   oceanFall?: boolean;
-  item?: 'ring' | 'book' | 'pact';
+  item?: 'ring' | 'book' | 'pact' | 'vial';
   ending?: import('./endings').EndingId;
   label: Localized;
   effects: Partial<Record<StatKey, number>>;

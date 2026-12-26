@@ -1280,3 +1280,37 @@ html[lang='ar'] .modal header h2 {
   border: 0;
   border-radius: 5px;
 }
+.inventory button {
+  min-width: 0;
+  gap: 4px;
+  padding: 4px 1px;
+}
+.inventory button:last-child[data-state='ready'],
+.rescue[data-item='vial'] svg {
+  color: #ff7185;
+}
+.rescue[data-item='vial'] {
+  background: radial-gradient(ellipse at 50% 15%, #ad22474d, transparent 64%);
+}
+@media (max-width: 405px) {
+  .inventory button {
+    flex-direction: column;
+    gap: 2px;
+    font-size: 11px;
+    line-height: 1.35;
+  }
+}
+.save-warning {
+  position: fixed;
+  z-index: 35;
+  inset-block-start: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #452431;
+  color: white;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  max-width: 280px;
+  pointer-events: none;
+}

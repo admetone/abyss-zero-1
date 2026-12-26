@@ -1,4 +1,4 @@
-import { Gem, Handshake, BookOpen } from 'lucide-react';
+import { Gem, Handshake, BookOpen, FlaskRound } from 'lucide-react';
 import { useState } from 'react';
 import type { Game } from '@/game/useGame';
 import { Modal } from './Modal';
@@ -18,6 +18,13 @@ export function inventory(ar: boolean) {
         ? 'يأخذ المبعوث مواطناً وتخسر 25 نقطة معنويات فوراً. يعيد الميثاق الأمن إلى 50٪ عند انهياره أو طغيانه مرة واحدة.'
         : 'The Envoy takes a citizen. Lose 25 morale immediately. Once, the Three restore order to 50% at either extreme.',
     },
+    vial: {
+      Icon: FlaskRound,
+      title: ar ? 'قارورة دم الأعماق' : 'Vial of Abyssal Blood',
+      desc: ar
+        ? 'بعد اليوم العشرين قد تعرضها سارة. إذا بلغ أي مؤشر ٠٪ أو ١٠٠٪ ولم ينقذك الخاتم أو الميثاق، تعيده القارورة تلقائياً إلى ٥٠٪. تُستهلك مرة واحدة.'
+        : 'Sara may offer it after day 20. If the Ring or Pact cannot save you, the Vial automatically restores any bar at 0% or 100% to 50%. One use only.',
+    },
     book: {
       Icon: BookOpen,
       title: ar ? 'كتاب العرافة الأسود' : 'The Black Grimoire',
@@ -28,7 +35,7 @@ export function inventory(ar: boolean) {
   };
 }
 export function Inventory({ game: g, onOpen }: { game: Game; onOpen: (b: boolean) => void }) {
-  const [selected, set] = useState<'ring' | 'pact' | 'book' | null>(null),
+  const [selected, set] = useState<'ring' | 'pact' | 'book' | 'vial' | null>(null),
     ar = g.lang === 'ar',
     items = inventory(ar),
     r = g.run!;
@@ -40,12 +47,13 @@ export function Inventory({ game: g, onOpen }: { game: Game; onOpen: (b: boolean
     ready: ar ? 'جاهز' : 'Ready',
     absent: ar ? 'مفقود' : 'Missing',
     ACTIVE: ar ? 'نشط' : 'Active',
+    used: ar ? 'مستهلكة' : 'Used',
     USED: ar ? 'مستخدم' : 'Used',
     consumed: ar ? 'مستهلك' : 'Consumed',
   };
   return (
     <div className="inventory">
-      {(['ring', 'pact', 'book'] as const).map((k) => {
+      {(['ring', 'pact', 'book', 'vial'] as const).map((k) => {
         const { Icon, title } = items[k];
         const state = k === 'book' ? (r.reading ? 'ACTIVE' : r.book ? 'ready' : 'absent') : r[k];
         return (
@@ -63,8 +71,8 @@ export function Inventory({ game: g, onOpen }: { game: Game; onOpen: (b: boolean
             <span>
               {
                 (ar
-                  ? { ring: 'الخاتم', book: 'الكتاب', pact: 'الميثاق' }
-                  : { ring: 'Ring', book: 'Grimoire', pact: 'Pact' })[k]
+                  ? { ring: 'الخاتم', book: 'الكتاب', pact: 'الميثاق', vial: 'القارورة' }
+                  : { ring: 'Ring', book: 'Grimoire', pact: 'Pact', vial: 'Vial' })[k]
               }
               <small className="block">{status[state]}</small>
             </span>
@@ -105,24 +113,28 @@ export function Intervention({ game: g }: { game: Game }) {
   const n = g.run?.notice,
     ar = g.lang === 'ar';
   if (!n) return null;
-  const { title, Icon } = inventory(ar)[n === 'ring' ? 'ring' : 'pact'];
+  const { title, Icon } = inventory(ar)[n === 'activated' ? 'pact' : n];
   const close = () => g.updateRun({ notice: undefined });
   return (
     <Modal open title={title} closeLabel={g.t('close')} onClose={close} testId="intervention">
-      <div className="rescue">
+      <div className="rescue" data-item={n}>
         <Icon size={52} />
         <p>
-          {n === 'ring'
+          {n === 'vial'
             ? ar
-              ? 'عفت عنك مخلوقات الأعماق وأعادتك للقبة. استعاد كل مؤشر 50٪ وابتلع البحر خاتمك.'
-              : 'The creatures spare you and carry you back to the dome. All levels return to 50%. The sea claims your ring.'
-            : n === 'activated'
+              ? 'تتحطّم القارورة… وتعود نبضاتك من الأعماق. عادت المؤشرات الحرجة إلى ٥٠٪. لن تتكرر هذه الفرصة.'
+              : 'The glass shatters. A second heartbeat answers from the depths. Your critical levels return to 50%. The Vial is gone forever.'
+            : n === 'ring'
               ? ar
-                ? 'أخذ المبعوث مواطناً. انخفضت المعنويات 25 نقطة. الميثاق نشط.'
-                : 'The Envoy takes a citizen. Morale falls 25 points. The pact is active.'
-              : ar
-                ? 'تدخل الثلاثة. عاد الأمن إلى 50٪ وانتهى الميثاق.'
-                : 'The Three intervene. Order returns to 50%. The pact expires.'}
+                ? 'عفت عنك مخلوقات الأعماق وأعادتك للقبة. استعاد كل مؤشر 50٪ وابتلع البحر خاتمك.'
+                : 'The creatures spare you and carry you back to the dome. All levels return to 50%. The sea claims your ring.'
+              : n === 'activated'
+                ? ar
+                  ? 'أخذ المبعوث مواطناً. انخفضت المعنويات 25 نقطة. الميثاق نشط.'
+                  : 'The Envoy takes a citizen. Morale falls 25 points. The pact is active.'
+                : ar
+                  ? 'تدخل الثلاثة. عاد الأمن إلى 50٪ وانتهى الميثاق.'
+                  : 'The Three intervene. Order returns to 50%. The pact expires.'}
         </p>
         <button className="btn btn-primary" onClick={close}>
           {g.t('continueRun')}
