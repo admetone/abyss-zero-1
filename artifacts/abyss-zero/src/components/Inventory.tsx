@@ -1,6 +1,7 @@
 import { Gem, Handshake, BookOpen, FlaskRound } from 'lucide-react';
 import { useState } from 'react';
 import type { Game } from '@/game/useGame';
+import { canActivate } from '@/game/engine';
 import { Modal } from './Modal';
 export function inventory(ar: boolean) {
   return {
@@ -8,8 +9,8 @@ export function inventory(ar: boolean) {
       Icon: Gem,
       title: ar ? 'خاتم ساحرة البحر' : 'Sea Witch’s Ring',
       desc: ar
-        ? 'قد يعرضه سيلاس أو ميرا. ينقذك مرة من الغرق أو نفاد الأكسجين ويعيد كل المؤشرات إلى 50٪.'
-        : 'Silas or Mira may offer it. Once, it saves you from a fall or zero oxygen and restores all levels to 50%.',
+        ? 'قد يعرضه سيلاس أو ميرا. ينقذك مرة من الغرق أو نفاد الأكسجين ويعيد المؤشرات المنهارة إلى 50٪.'
+        : 'Silas or Mira may offer it. Once, it saves you from a fall or zero oxygen and restores collapsed levels to 50%.',
     },
     pact: {
       Icon: Handshake,
@@ -93,9 +94,17 @@ export function Inventory({ game: g, onOpen }: { game: Game; onOpen: (b: boolean
               {ar ? 'مشاهدة إعلان (محاكاة)' : 'Watch Ad (simulated)'}
             </button>
           )}
+          {selected === 'pact' && r.pact === 'ready' && !canActivate(r) && (
+            <p role="status" className="mt-4">
+              {ar
+                ? 'المعنويات منخفضة جداً. ارفعها فوق 25٪ قبل تفعيل الميثاق.'
+                : 'Morale is too low. Raise it above 25% before activating the pact.'}
+            </p>
+          )}
           {selected === 'pact' && r.pact === 'ready' && (
             <button
               className="btn btn-danger mt-4"
+              disabled={!canActivate(r)}
               onClick={() => {
                 open(null);
                 g.invoke();
@@ -126,15 +135,15 @@ export function Intervention({ game: g }: { game: Game }) {
               : 'The glass shatters. A second heartbeat answers from the depths. Your critical levels return to 50%. The Vial is gone forever.'
             : n === 'ring'
               ? ar
-                ? 'عفت عنك مخلوقات الأعماق وأعادتك للقبة. استعاد كل مؤشر 50٪ وابتلع البحر خاتمك.'
-                : 'The creatures spare you and carry you back to the dome. All levels return to 50%. The sea claims your ring.'
+                ? 'عفت عنك مخلوقات الأعماق وأعادتك للقبة. عادت المؤشرات المنهارة إلى 50٪ وابتلع البحر خاتمك.'
+                : 'The creatures spare you and carry you back to the dome. Any collapsed level returns to 50%. The sea claims your ring.'
               : n === 'activated'
                 ? ar
                   ? 'أخذ المبعوث مواطناً. انخفضت المعنويات 25 نقطة. الميثاق نشط.'
                   : 'The Envoy takes a citizen. Morale falls 25 points. The pact is active.'
                 : ar
-                  ? 'تدخل الثلاثة. عاد الأمن إلى 50٪ وانتهى الميثاق.'
-                  : 'The Three intervene. Order returns to 50%. The pact expires.'}
+                  ? 'تدخل الثلاثة. عاد الأمن وكل مؤشر منهار إلى 50٪ وانتهى الميثاق.'
+                  : 'The Three intervene. Security and any other collapsed level return to 50%. The pact expires.'}
         </p>
         <button className="btn btn-primary" onClick={close}>
           {g.t('continueRun')}

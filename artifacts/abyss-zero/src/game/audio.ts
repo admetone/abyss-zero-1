@@ -13,20 +13,50 @@ function whoosh(audio: AudioContext) {
   const filter = audio.createBiquadFilter();
   filter.type = 'bandpass';
   filter.Q.value = 0.7;
-  filter.frequency.setValueAtTime(1600, t);
-  filter.frequency.exponentialRampToValueAtTime(320, t + 0.18);
+  filter.frequency.setValueAtTime(2600, t);
+  filter.frequency.exponentialRampToValueAtTime(360, t + 0.17);
   const gain = audio.createGain();
   gain.gain.setValueAtTime(0, t);
-  gain.gain.linearRampToValueAtTime(0.105, t + 0.035);
+  gain.gain.linearRampToValueAtTime(0.12, t + 0.018);
   gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.19);
   source.connect(filter).connect(gain).connect(audio.destination);
   source.start(t);
 }
 
-export function playSound(name: 'click' | 'swipe' | 'gameover' | 'victory') {
+/** One soft tone with its own envelope, `delay` seconds from now. */
+function tone(audio: AudioContext, from: number, to: number, delay: number, length: number, level: number) {
+  const t = audio.currentTime + delay;
+  const osc = audio.createOscillator();
+  const gain = audio.createGain();
+  osc.frequency.setValueAtTime(from, t);
+  osc.frequency.exponentialRampToValueAtTime(to, t + length);
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.exponentialRampToValueAtTime(level, t + 0.012);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + length);
+  osc.connect(gain).connect(audio.destination);
+  osc.start(t);
+  osc.stop(t + length);
+}
+
+export type Sound = 'click' | 'swipe' | 'sonar' | 'heartbeat' | 'gameover' | 'victory';
+
+export function playSound(name: Sound) {
   try {
     ctx ??= new AudioContext();
     if (ctx.state === 'suspended') void ctx.resume();
+    // Before the first tap the clock is frozen; queued beats would all burst out at once.
+    if (name === 'heartbeat') {
+      if (ctx.state !== 'running') return;
+      tone(ctx, 110, 55, 0, 0.14, 0.11);
+      tone(ctx, 95, 50, 0.2, 0.16, 0.07);
+      return;
+    }
+    if (name === 'sonar') {
+      // A ping and its fainter echo off the trench wall.
+      tone(ctx, 1180, 1120, 0.15, 1.1, 0.075);
+      tone(ctx, 1180, 1120, 0.6, 0.9, 0.025);
+      return;
+    }
     if (name === 'swipe') return whoosh(ctx);
     const [from, to, duration, type] = {
       click: [660, 440, 0.07, 'triangle'],

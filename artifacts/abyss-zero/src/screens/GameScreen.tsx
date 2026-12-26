@@ -32,6 +32,17 @@ export function GameScreen({ game, run, paused }: GameScreenProps) {
   paused = paused || inventoryOpen || !!run.notice;
   const touched = side ? previewChoice(card.id, side) : [];
 
+  // A heartbeat runs while any bar is close to either fatal end.
+  const beating = !paused && game.sound && STAT_KEYS.some((k) => run.stats[k] <= 15 || run.stats[k] >= 85);
+  const { sfx } = game;
+  const beat = useRef(sfx);
+  beat.current = sfx;
+  useEffect(() => {
+    if (!beating) return;
+    const timer = setInterval(() => document.hidden || beat.current('heartbeat'), 1300);
+    return () => clearInterval(timer);
+  }, [beating]);
+
   // Holding an arrow key previews; letting go decides; Escape backs out.
   useEffect(() => {
     if (paused) return;

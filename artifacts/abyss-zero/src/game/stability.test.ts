@@ -12,6 +12,7 @@ import {
   getCard,
   isDaily,
   activate,
+  previewChoice,
   type Run,
 } from './engine';
 import { persist, load, restart, fresh } from './save';
@@ -56,26 +57,75 @@ for (const k of STAT_KEYS)
     assert(second.ending);
     assert.equal(second.stats[k], n <= 0 ? 0 : 100);
   }
-const fall = resolve(protectedRun, true);
-assert.equal(fall.ending, 'ocean');
-assert.equal(fall.vial, 'ready');
-const ring = resolve({ ...protectedRun, ring: 'ready', stats: { ...start.stats, oxygen: 0, order: 100 } });
-assert.equal(ring.vial, 'ready');
-assert.equal(ring.notice, 'ring');
-const pact = resolve({ ...protectedRun, pact: 'ACTIVE', stats: { ...start.stats, order: 0 } });
-assert.equal(pact.vial, 'ready');
-assert.equal(pact.notice, 'pact');
-const multi = resolve({
-  ...protectedRun,
-  pact: 'ACTIVE',
-  stats: { order: 100, oxygen: 0, sanity: 80, resources: 0 },
-});
-assert.equal(multi.vial, 'used');
-assert.equal(multi.pact, 'USED');
-assert.deepEqual(multi.stats, { ...start.stats, sanity: 80 });
-const activation = activate({ ...protectedRun, pact: 'ready', stats: { ...start.stats, sanity: 5 } });
-assert.equal(activation.vial, 'used');
-assert.equal(activation.stats.sanity, 50);
+// Every item against every collapse: one item at most, and a rescue never leaves an ending behind.
+const states = {
+  ring: ['absent', 'ready', 'consumed'],
+  pact: ['absent', 'ready', 'ACTIVE', 'USED'],
+  vial: ['absent', 'ready', 'used'],
+} as const;
+const levels = [0, 50, 100];
+for (const ringState of states.ring)
+  for (const pactState of states.pact)
+    for (const vialState of states.vial)
+      for (const fall of [false, true])
+        for (let n = 0; n < 81; n++) {
+          const stats = Object.fromEntries(
+            STAT_KEYS.map((k, i) => [k, levels[Math.floor(n / 3 ** i) % 3]]),
+          ) as Run['stats'];
+          const before: Run = { ...start, stats, ring: ringState, pact: pactState, vial: vialState };
+          const after = resolve(before, fall);
+          const collapsed = STAT_KEYS.filter((k) => stats[k] !== 50);
+          const expected =
+            !fall && !collapsed.length
+              ? undefined
+              : ringState === 'ready' && (fall || stats.oxygen === 0)
+                ? 'ring'
+                : !fall && pactState === 'ACTIVE' && collapsed.includes('order')
+                  ? 'pact'
+                  : !fall && vialState === 'ready'
+                    ? 'vial'
+                    : null;
+          const spent = [
+            after.ring !== ringState && 'ring',
+            after.pact !== pactState && 'pact',
+            after.vial !== vialState && 'vial',
+          ].filter(Boolean);
+          if (expected) {
+            assert.equal(after.ending, null);
+            assert.equal(after.notice, expected);
+            assert.deepEqual(spent, [expected]);
+            assert.deepEqual(after.stats, start.stats);
+          } else {
+            assert.deepEqual(spent, []);
+            assert.equal(after.ending !== null, expected === null);
+          }
+        }
+// Activation never ends a run.
+for (const sanity of [1, 25]) {
+  const weak: Run = { ...start, pact: 'ready', stats: { ...start.stats, sanity } };
+  assert.equal(activate(weak), weak);
+  const saved = activate({ ...weak, vial: 'ready' });
+  assert.equal(saved.ending, null);
+  assert.equal(saved.vial, 'used');
+  assert.equal(saved.pact, 'ACTIVE');
+}
+assert.equal(activate({ ...start, pact: 'ready', stats: { ...start.stats, sanity: 26 } }).stats.sanity, 1);
+// Grimoire arrows point the way each bar really moves, and reading changes nothing.
+for (const card of CARDS)
+  for (const side of ['left', 'right'] as const) {
+    const run: Run = { ...start, cardId: card.id, book: true };
+    const plain = applyChoice(run, side);
+    const read = applyChoice({ ...run, reading: true }, side);
+    assert.deepEqual(read.stats, plain.stats);
+    const moved = STAT_KEYS.filter((k) => plain.stats[k] !== 50);
+    const shown = previewChoice(card.id, side);
+    assert.deepEqual(
+      shown.map((p) => p.key),
+      moved,
+      card.id,
+    );
+    for (const p of shown) assert.equal(Math.sign(p.delta), Math.sign(plain.stats[p.key] - 50), card.id);
+  }
 for (const card of CARDS)
   for (const side of ['left', 'right'] as const)
     for (const n of [1, 99]) {

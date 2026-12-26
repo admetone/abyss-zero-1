@@ -162,31 +162,37 @@ export function clampStats(stats: Partial<Stats>): Stats {
   }
   return result;
 }
-export function resolve(input: Run, fall = false) {
+/**
+ * The single death check. A life-saving item is tried before any ending is set: Ring (ocean fall or
+ * empty oxygen), then an active Pact (security), then the Vial (any bar). Only that one item is used,
+ * it brings every collapsed bar back to 50, and the run carries on.
+ */
+export function resolve(input: Run, fall = false): Run {
   const run = { ...input, stats: clampStats(input.stats) };
-  if ((fall || !run.stats.oxygen) && run.ring === 'ready')
-    return { ...run, stats: balanced(), ring: 'consumed', notice: 'ring' } as Run;
-  if (fall) run.ending = 'ocean';
-  if ([0, 100].includes(run.stats.order) && run.pact === 'ACTIVE') {
-    run.stats.order = 50;
-    run.pact = 'USED';
-    run.notice = 'pact';
-  }
-  // One dose covers all lethal bars on this swipe, not unrelated story deaths.
-  const lethal = STAT_KEYS.filter((key) => [0, 100].includes(run.stats[key]));
-  if (!run.ending && run.vial === 'ready' && lethal.length) {
-    for (const key of lethal) run.stats[key] = 50;
-    run.vial = 'used';
-    run.notice = 'vial';
+  const collapsed = STAT_KEYS.filter((k) => run.stats[k] === 0 || run.stats[k] === 100);
+  if (!fall && !collapsed.length) return run;
+  // Only the Ring can pull anyone out of the ocean, so nothing else is wasted on a fall.
+  let item: 'ring' | 'pact' | 'vial' | undefined;
+  if (run.ring === 'ready' && (fall || run.stats.oxygen === 0)) item = 'ring';
+  else if (!fall && run.pact === 'ACTIVE' && collapsed.includes('order')) item = 'pact';
+  else if (!fall && run.vial === 'ready') item = 'vial';
+
+  if (!item) {
+    run.ending = fall ? 'ocean' : `${collapsed[0]}_${run.stats[collapsed[0]] ? 'high' : 'low'}`;
     return run;
   }
-  for (const key of lethal) {
-    run.ending ??= `${key}_${run.stats[key] ? 'high' : 'low'}`;
-  }
+  for (const key of collapsed) run.stats[key] = 50;
+  if (item === 'ring') run.ring = 'consumed';
+  else if (item === 'pact') run.pact = 'USED';
+  else run.vial = 'used';
+  run.notice = item;
   return run;
 }
+/** Activation costs morale, so it is refused when that cost would end the run. */
+export const canActivate = (run: Run) =>
+  run.pact === 'ready' && !run.ending && (run.stats.sanity > 25 || run.vial === 'ready');
 export function activate(run: Run): Run {
-  if (run.pact !== 'ready' || run.ending) return run;
+  if (!canActivate(run)) return run;
   return resolve({
     ...run,
     pact: 'ACTIVE',

@@ -106,7 +106,7 @@ for (const k of STAT_KEYS)
 const ring = applyChoice({ ...start, cardId: 's3_airlock', ring: 'ready' }, 'right');
 assert.equal(ring.ring, 'consumed');
 assert(!ring.ending);
-assert.deepEqual(ring.stats, start.stats);
+assert.deepEqual(ring.stats, applyChoice({ ...start, cardId: 's3_airlock' }, 'right').stats);
 assert.equal(applyChoice({ ...start, cardId: 's3_airlock' }, 'right').ending, 'ocean');
 assert.equal(resolve({ ...start, stats: { ...start.stats, oxygen: 0 }, ring: 'ready' }).ring, 'consumed');
 assert.equal(createRun([], [], true).ring, 'consumed');
@@ -130,7 +130,7 @@ assert.notEqual(pickCard({ ...start, day: 25 }, ['s3_structure']), 's3_structure
 assert.equal(applyChoice({ ...start, cardId: 's3_airlock' }, 'right').ending, 'ocean');
 const saved = applyChoice({ ...start, cardId: 's3_airlock', ring: 'ready' }, 'right');
 assert.equal(saved.ring, 'consumed');
-assert.deepEqual(saved.stats, start.stats);
+assert.deepEqual(saved.stats, applyChoice({ ...start, cardId: 's3_airlock' }, 'right').stats);
 assert.equal(applyChoice({ ...start, cardId: 's3_pact' }, 'right').pact, 'ready');
 assert.equal(applyChoice({ ...start, cardId: 's3_pact' }, 'left').pact, 'absent');
 const unlocked = keptFlags(applyChoice({ ...start, cardId: 's3_structure' }, 'left').flags);

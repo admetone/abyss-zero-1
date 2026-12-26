@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { STORIES, storyIds } from '@/data/endings';
 import {
   keptFlags,
+  getChapter,
   getCard,
   activate,
   draw,
@@ -12,7 +13,7 @@ import {
   type Side,
 } from './engine';
 import { translations, type Lang, type TKey } from '@/data/translations';
-import { playSound } from './audio';
+import { playSound, type Sound } from './audio';
 import { fresh, load, persist, restart, type Save } from './save';
 export type { Save } from './save';
 
@@ -29,7 +30,7 @@ export function useGame() {
     document.title = translations[save.lang].title;
   }, [save.lang]);
 
-  const sfx = (name: 'click' | 'swipe' | 'gameover' | 'victory') => {
+  const sfx = (name: Sound) => {
     if (save.sound) playSound(name);
   };
 
@@ -39,6 +40,7 @@ export function useGame() {
     const death = !!run.ending && !(run.ending in STORIES);
     if (run.ending) sfx(death ? 'gameover' : 'victory');
     else if (!swiped) sfx('click');
+    if (!run.ending && save.run && getChapter(run.day).id !== getChapter(save.run.day).id) sfx('sonar');
     setSave((s) => ({
       ...s,
       run,
