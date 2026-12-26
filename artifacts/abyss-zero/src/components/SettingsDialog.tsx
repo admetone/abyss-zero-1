@@ -120,7 +120,15 @@ export function SettingsDialog({ game, open, onClose, onMenu, onReset }: Setting
           {t('mainMenu')}
         </button>
       )}
-      {open && <Admin game={game} />}
+      {open && (
+        <Admin
+          game={game}
+          onReset={() => {
+            setAsking(false);
+            onReset();
+          }}
+        />
+      )}
     </Modal>
   );
 }

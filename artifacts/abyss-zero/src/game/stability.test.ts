@@ -10,12 +10,13 @@ import {
   draw,
   pickCard,
   getCard,
-  isDaily,
+  unlocked,
   activate,
   previewChoice,
   type Run,
 } from './engine';
-import { persist, load, restart, fresh } from './save';
+import { reserveCards } from '../data/reserve';
+import { persist, load, restart, fresh, migrate } from './save';
 
 const numbered = CARDS.filter(
   (c) => c.id !== 'c1_01_log' && !c.id.startsWith('riddle_') && c.id !== 'sara_abyssal_blood',
@@ -40,7 +41,7 @@ for (const day of [20, 21]) {
   let offers = 0;
   for (let i = 0; i < 100; i++)
     if (pickCard({ ...start, day }, [], () => (i + 0.5) / 100) === vialId) offers++;
-  assert.equal(offers, day === 20 ? 0 : 5);
+  assert.equal(offers, day === 20 ? 0 : 10);
 }
 assert.equal(applyChoice({ ...start, cardId: vialId }, 'right').vial, 'ready');
 assert.equal(applyChoice({ ...start, cardId: vialId }, 'left').vial, 'absent');
@@ -135,15 +136,26 @@ for (const card of CARDS)
       );
       assert(Object.values(choice.stats).every((v) => v >= 0 && v <= 100));
     }
-// Simulate survival after every card has been exhausted, across multiple recycling cycles.
-let long: Run = { ...start, day: 220, cardId: 's3_reactor', playedInCurrentRun: CARDS.map((c) => c.id) };
-for (let i = 0; i < 1000; i++) {
-  const next = draw(long, []);
-  assert(!next.ending && isDaily(getCard(next.cardId)));
-  assert(!next.playedInCurrentRun.includes(next.cardId));
-  assert.notEqual(next.cardId, long.cardId);
-  long = { ...next, day: long.day + 1, playedInCurrentRun: [...next.playedInCurrentRun, next.cardId] };
+// Simulate survivors, including later runs with all one-time cards retired and no lucky draws.
+assert.equal(new Set(reserveCards.map((c) => c.text.en)).size, reserveCards.length);
+assert.equal(new Set(reserveCards.map((c) => c.text.ar)).size, reserveCards.length);
+for (let i = 0; i < 30; i++) {
+  const retired = i % 2 ? CARDS.filter((c) => c.isOneTimeStory).map((c) => c.id) : [];
+  const playedInCurrentRun: string[] = [];
+  for (let day = 1; day <= 200; day++) {
+    const id = pickCard({ ...start, day, playedInCurrentRun }, retired, i === 1 ? () => 0.99 : Math.random);
+    assert(id && !playedInCurrentRun.includes(id) && !retired.includes(id), `${id} day ${day}`);
+    assert(unlocked(getCard(id), day));
+    playedInCurrentRun.push(id);
+  }
 }
+assert.equal(
+  draw({ ...start, day: 240, playedInCurrentRun: [...CARDS, ...reserveCards].map((c) => c.id) }, []).ending,
+  'silence',
+);
+assert.deepEqual(fresh().met, ['echo']);
+const migrated = migrate({ ...fresh(), run: { ...start, day: 29, cardId: 's3_ring' } });
+assert.notEqual(migrated.run?.cardId, 's3_ring');
 const key = 'abyss-zero-save-v2';
 const old = JSON.stringify({
   ...fresh(),
@@ -204,4 +216,4 @@ Object.defineProperty(globalThis, 'localStorage', {
   },
 });
 assert(!persist(load()));
-console.log('Balance, 824 choices, rescues, migration and 1000 recycled draws passed');
+console.log('Balance, 824 choices, rescues, migration and 6000 no-repeat draws passed');

@@ -7,7 +7,7 @@ import type { Game } from '@/game/useGame';
 import { inventory } from './Inventory';
 import { Modal } from './Modal';
 
-export function Admin({ game: g }: { game: Game }) {
+export function Admin({ game: g, onReset }: { game: Game; onReset: () => void }) {
   const [view, set] = useState<'hidden' | 'pin' | 'cards' | 'test'>('hidden');
   const [bad, error] = useState(false),
     timer = useRef<number>(0),
@@ -90,14 +90,15 @@ export function Admin({ game: g }: { game: Game }) {
                 {ar ? 'اختبار' : 'Test'}
               </button>
             </div>
-            {view === 'cards' ? <Editor game={g} /> : <Tests game={g} />}
+            {view === 'cards' ? <Editor game={g} /> : <Tests game={g} onReset={onReset} />}
           </>
         )}
       </Modal>
     </>
   );
 }
-function Tests({ game: g }: { game: Game }) {
+function Tests({ game: g, onReset }: { game: Game; onReset: () => void }) {
+  const [confirming, confirm] = useState(false);
   const ar = g.lang === 'ar',
     r = g.run && !g.run.ending ? g.run : null;
   const [day, set] = useState(String(r?.day ?? 1)),
@@ -169,6 +170,27 @@ function Tests({ game: g }: { game: Game }) {
           </button>
         );
       })}
+      {confirming ? (
+        <div role="alert">
+          <p>
+            {ar
+              ? 'سيُحذف التقدم والدورة الحالية وكل الاكتشافات نهائياً من هذا المتصفح. ستبقى تعديلات البطاقات والإعدادات.'
+              : 'Permanently erase this run, records and all discoveries in this browser? Card edits and preferences will stay.'}
+          </p>
+          <div className="pair">
+            <button type="button" className="btn btn-ghost" onClick={() => confirm(false)}>
+              {g.t('cancel')}
+            </button>
+            <button type="button" className="btn btn-danger" onClick={onReset}>
+              {g.t('confirm')}
+            </button>
+          </div>
+        </div>
+      ) : (
+        <button type="button" className="btn btn-danger" onClick={() => confirm(true)}>
+          {ar ? 'مسح كل التقدم (اختبار من البداية)' : 'Reset All Progress (Test Fresh)'}
+        </button>
+      )}
     </form>
   );
 }

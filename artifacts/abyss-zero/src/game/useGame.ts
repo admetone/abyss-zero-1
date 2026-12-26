@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { STORIES, storyIds } from '@/data/endings';
 import {
+  unlocked,
   keptFlags,
   getChapter,
   getCard,
@@ -61,7 +62,14 @@ export function useGame() {
     saveWarning,
     storyCount: storyIds.filter((id) => save.endings.includes(id)).length,
     updateRun(patch: Partial<Run>) {
-      setSave((s) => (s.run ? { ...s, run: { ...s.run, ...patch } } : s));
+      setSave((s) => {
+        if (!s.run) return s;
+        const run = { ...s.run, ...patch };
+        return {
+          ...s,
+          run: !run.ending && !unlocked(getCard(run.cardId), run.day) ? draw(run, s.completed) : run,
+        };
+      });
     },
     testRun(patch: Partial<Run>) {
       const prior = save.run && !save.run.ending ? save.run : restart(save).run;

@@ -1,0 +1,1 @@
+- [Deck pacing](deck-pacing.md) — preserve the original cards and no-repeat runs when balancing rare events.

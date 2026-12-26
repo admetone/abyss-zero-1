@@ -1,7 +1,7 @@
 import { ENDINGS, STORIES, type EndingId } from '@/data/endings';
 import type { Lang } from '@/data/translations';
 import { versionedStore } from '@/services/storage';
-import { clampStats, createRun, draw, emptyItems, getCard, keptFlags, type Run } from './engine';
+import { unlocked, clampStats, createRun, draw, emptyItems, getCard, keptFlags, type Run } from './engine';
 
 export interface Save {
   lang: Lang;
@@ -33,7 +33,7 @@ export const fresh = (): Save => ({
   lostRing: false,
   legacyFlags: [],
   completed: [],
-  met: [],
+  met: ['echo'],
   deaths: 0,
   swipes: 0,
 });
@@ -75,7 +75,7 @@ export function migrate(data: Partial<Save>): Save {
   save.isNewBest = data.isNewBest === true;
   for (const key of ['runNumber', 'deaths', 'swipes', 'best'] as const) save[key] = count(data[key]);
   save.completed = list(data.completed);
-  save.met = list(data.met);
+  save.met = list(['echo', ...list(data.met)]);
   save.endings = list(data.endings).filter(isEnding);
   const old = data.run as (Run & { seen?: string[] }) | null;
   const earned = save.completed.flatMap((id) => getCard(id)?.setsFlag ?? []);
@@ -107,7 +107,10 @@ export function migrate(data: Partial<Save>): Save {
   }
   if (ending && !save.endings.includes(ending)) save.endings.push(ending);
   save.run =
-    !ending && (!getCard(run.cardId) || played.includes(run.cardId) || save.completed.includes(run.cardId))
+    !ending &&
+    (!unlocked(getCard(run.cardId), run.day) ||
+      played.includes(run.cardId) ||
+      save.completed.includes(run.cardId))
       ? draw(run, save.completed)
       : run;
   return save;

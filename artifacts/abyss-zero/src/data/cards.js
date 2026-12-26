@@ -4,7 +4,7 @@
  * id            unique string
  * character     key in characters.js
  * chapter       1-4; the card appears once that chapter has started
- * drawChance    absolute chance per eligible random draw; chapterOnly limits it to this chapter
+ * drawChance    shared event pool chance; chapterOnly limits it to this chapter
  * minDay        optional; earliest day
  * requiredFlag  optional; card appears only if the flag is set
  * setsFlag      optional; set when either choice is taken (or put it on one choice)
@@ -17,9 +17,9 @@
  */
 export const CHAPTERS = [
   { id: 1, minDay: 1, title: { ar: 'البقاء في الظلام', en: 'Survival in the Dark' } },
-  { id: 2, minDay: 26, title: { ar: 'همسات خلف الزجاج', en: 'Whispers Beyond the Glass' } },
-  { id: 3, minDay: 51, title: { ar: 'كذبة السطح', en: 'The Surface Lie' } },
-  { id: 4, minDay: 81, title: { ar: 'حساب الأعماق', en: 'Abyssal Reckoning' } },
+  { id: 2, minDay: 41, title: { ar: 'همسات خلف الزجاج', en: 'Whispers Beyond the Glass' } },
+  { id: 3, minDay: 86, title: { ar: 'كذبة السطح', en: 'The Surface Lie' } },
+  { id: 4, minDay: 131, title: { ar: 'حساب الأعماق', en: 'Abyssal Reckoning' } },
 ];
 
 function riddle(chapter, character, ar, en, left, right, correct) {
@@ -33,8 +33,7 @@ function riddle(chapter, character, ar, en, left, right, correct) {
     character,
     isOneTimeStory: false,
     minDay: 18,
-    drawChance: 0.05,
-    chapterOnly: true,
+    drawChance: 0.1,
     text: { ar, en },
     left: answer(left, 'left'),
     right: answer(right, 'right'),
@@ -175,7 +174,7 @@ export const CARDS = [
     chapter: 1,
     isOneTimeStory: true,
     minDay: 25,
-    drawChance: 0.05,
+    drawChance: 0.1,
     text: {
       ar: "لدي بضاعة مهربة من سفينة غارقة.. 'خاتم ساحرة البحر'، يقال إنه ينقذ حامله من الغرق في الأعماق.",
       en: "I smuggled something from a sunken wreck.. the 'Sea Witch's Ring'. Legends say it saves its bearer from drowning.",
@@ -497,12 +496,11 @@ export const CARDS = [
     character: 'vance',
     chapter: 1,
     isOneTimeStory: true,
-    minDay: 24,
+    minDay: 40,
     setsFlag: 'chapter_2_unlocked',
-    forcedDay: 25,
     text: {
-      ar: 'صمدنا 25 يوماً في الظلام! غواصتي رصدت هيكلاً معدنياً غريباً مدفوناً قرب القبة. هل ننتقل للفصل الثاني ونستكشفه؟',
-      en: 'We survived 25 days in the dark! My sub spotted a strange metallic structure buried near the dome. Advance to Chapter 2 and explore it?',
+      ar: 'صمدنا طويلاً في الظلام! غواصتي رصدت هيكلاً معدنياً غريباً مدفوناً قرب القبة. هل ننتقل للفصل الثاني ونستكشفه؟',
+      en: 'We survived in the dark! My sub spotted a strange metallic structure buried near the dome. Advance to Chapter 2 and explore it?',
     },
     left: {
       label: { ar: 'نعم، افتح بوابات الاستكشاف', en: 'Yes, open exploration' },
@@ -962,12 +960,11 @@ export const CARDS = [
     character: 'echo',
     chapter: 2,
     isOneTimeStory: true,
-    minDay: 49,
-    forcedDay: 50,
+    minDay: 85,
     setsFlag: 'chapter_3_unlocked',
     text: {
-      ar: "أكملت 50 يوماً في الأعماق. التقطت هوائيات السطح إشارة راديو ضعيفة قادمة من الأعلى.. هل حان وقت كشف 'كذبة السطح'؟",
-      en: "You completed 50 days in the deep. Surface antennas caught a faint radio signal from above.. Ready to uncover 'The Surface Lie'?",
+      ar: "التقطت هوائيات السطح إشارة راديو ضعيفة قادمة من الأعلى.. هل حان وقت كشف 'كذبة السطح'؟",
+      en: "Surface antennas caught a faint radio signal from above.. Ready to uncover 'The Surface Lie'?",
     },
     left: {
       label: { ar: 'نعم، افتح ملفات السطح', en: 'Yes, open surface files' },
@@ -1423,12 +1420,11 @@ export const CARDS = [
     character: 'echo',
     chapter: 3,
     isOneTimeStory: true,
-    minDay: 79,
-    forcedDay: 80,
+    minDay: 130,
     setsFlag: 'chapter_4_unlocked',
     text: {
-      ar: "وصلتَ لليوم 80. تم تجاوز جدران الحماية بنجاح. كل الخيارات المصيرية مفتوحة الآن.. مرحباً بك في 'حساب الأعماق'.",
-      en: "Day 80 reached. Firewalls successfully breached. All fateful choices are now unlocked.. Welcome to 'Abyssal Reckoning'.",
+      ar: "تم تجاوز جدران الحماية بنجاح. الخيارات المصيرية أمامك.. مرحباً بك في 'حساب الأعماق'.",
+      en: "Firewalls successfully breached. The final choices lie ahead.. Welcome to 'Abyssal Reckoning'.",
     },
     left: {
       label: { ar: 'واجه مصيرك بشجاعة', en: 'Face your destiny bravely' },
@@ -1444,7 +1440,7 @@ export const CARDS = [
     character: 'echo',
     chapter: 4,
     isOneTimeStory: true,
-    minDay: 81,
+    minDay: 131,
     requiredFlag: 'chapter_4_unlocked',
     text: {
       ar: "السطح أرسل إنذاراً أخيراً: خلال 72 ساعة سيتم تدمير 'أتلانتس 9' لمحو أدلة التجربة. القرار بيدك الآن.",
@@ -1466,7 +1462,7 @@ export const CARDS = [
     character: 'vance',
     chapter: 4,
     isOneTimeStory: true,
-    minDay: 84,
+    minDay: 135,
     requiredFlag: 'path_ascension',
     text: {
       ar: 'أسطول غواصات النجاة جاهز للإطلاق نحو السطح، لكن حراس السطح ينتظروننا بالصواريخ في الأعلى!',
@@ -1487,7 +1483,7 @@ export const CARDS = [
     character: 'noah',
     chapter: 4,
     isOneTimeStory: true,
-    minDay: 84,
+    minDay: 145,
     requiredFlag: 'abyss_alliance',
     text: {
       ar: 'الكائنات العملاقة فتحت بوابة ضوئية في قاع الخندق! إن فتحنا صمامات القبة، سنندمج معهم ونعيش في الأعماق للأبد.',
@@ -1508,7 +1504,7 @@ export const CARDS = [
     character: 'zero',
     chapter: 4,
     isOneTimeStory: true,
-    minDay: 85,
+    minDay: 155,
     requiredFlag: 'allied_with_clone',
     text: {
       ar: "وصلنا لغرفة خوادم إيكو الرئيسية! يمكنك تحميل وعيك داخل النظام لتصبح أنت 'إيكو الجديد' وتحرر السكان، أو تدمير الخوادم.",
@@ -1529,7 +1525,7 @@ export const CARDS = [
     character: 'envoy',
     chapter: 4,
     isOneTimeStory: true,
-    minDay: 86,
+    minDay: 180,
     text: {
       ar: "نحن الثلاثة نعرض عليك صفقة أخيرة: سلمنا 'كتاب العرافة الأسود' و'خاتم ساحرة البحر' وسننقل القبة بأكملها لبعد زمني آخر!",
       en: "We Three offer a final deal: hand over the 'Black Grimoire' and 'Sea Witch's Ring' and we'll shift the entire dome to another timeline!",
@@ -1583,7 +1579,7 @@ export const CARDS = [
     character: 'elena',
     chapter: 4,
     isOneTimeStory: true,
-    minDay: 87,
+    minDay: 165,
     requiredFlag: 'sky_transmitters',
     text: {
       ar: "شغّلنا أجهزة الإرسال الفضائية التي وجدناها في 'أتلانتس 0'! التقطت إشارتنا سفينة استكشاف مدارية قادمة لإنقاذنا!",
@@ -1672,10 +1668,10 @@ export const CARDS = [
     character: 'kael',
     chapter: 4,
     isOneTimeStory: true,
-    minDay: 90,
+    minDay: 175,
     text: {
-      ar: 'لقد صمدت 90 يوماً وحطمت كل الأرقام القياسية! المفاعل وصل لذروة القوة، ويمكننا الآن استخدام نبضة القبة لتدمير قاعدة السطح والسيطرة على العالم!',
-      en: "You survived 90 days and broke all records! The reactor is at peak power; we can use the dome's pulse to destroy the surface base and rule!",
+      ar: 'لقد صمدت طويلاً وحطمت كل الأرقام القياسية! المفاعل وصل لذروة القوة، ويمكننا الآن استخدام نبضة القبة لتدمير قاعدة السطح والسيطرة على العالم!',
+      en: "You outlasted every previous record! The reactor is at peak power; we can use the dome's pulse to destroy the surface base and rule!",
     },
     left: {
       label: { ar: 'أطلق النبضة واسيطر', en: 'Fire pulse & conquer' },
@@ -3598,7 +3594,7 @@ export const CARDS = [
     character: 'sara',
     chapter: 1,
     minDay: 21,
-    drawChance: 0.05,
+    drawChance: 0.1,
     isOneTimeStory: true,
     text: {
       ar: 'بقيت لديّ قارورة واحدة من دم الأعماق. إن توقّف نبض القبة، ستمنحك فرصة أخيرة. هل تحتفظ بها؟',

@@ -1,3 +1,4 @@
+import { reserveCards, reserveById } from '@/data/reserve';
 import { loadCards, lookupCard, CHAPTERS } from '@/services/dataService';
 import type { Card, StatKey } from '@/data/cards';
 import type { EndingId } from '@/data/endings';
@@ -21,7 +22,7 @@ export interface Run extends ReturnType<typeof emptyItems> {
   ending: EndingId | null;
   notice?: 'ring' | 'pact' | 'activated' | 'vial';
 }
-export const getCard = (id: string): Card => lookupCard(id)!;
+export const getCard = (id: string): Card => lookupCard(id) ?? reserveById.get(id)!;
 export const getChapter = (day: number) =>
   [...CHAPTERS].reverse().find((c) => day >= c.minDay) ?? CHAPTERS[0];
 /** A spent pact can be offered again; a lost ring cannot. */
@@ -29,81 +30,92 @@ function canGain(run: Run, item: NonNullable<Card['left']['item']>) {
   if (item === 'book') return !run.book;
   return run[item] === 'absent' || run[item] === 'USED';
 }
-// Never recycle story branches, scripted draws, rare offers, or emergencies.
-export function isDaily(c: Card | undefined) {
-  return (
-    !!c &&
-    !c.isOneTimeStory &&
-    !c.opening &&
-    !c.forcedDay &&
-    !c.requiredFlag &&
-    c.drawChance === undefined &&
-    [c.left, c.right].every((choice) => {
-      const count = STAT_KEYS.filter((k) => choice.effects[k]).length;
-      return (
-        count >= 1 && count <= 2 && !choice.item && !choice.ending && !choice.nextCardId && !choice.oceanFall
-      );
-    })
-  );
-}
-/** Mysterious characters stay hidden early, then share a small slice of each draw per tier. */
 export const MYSTERY_TIERS = [
-  { characters: ['noah', 'aris'], minDay: 10, chance: 0.15 },
-  { characters: ['elena', 'silas'], minDay: 15, chance: 0.12 },
-  { characters: ['zero', 'envoy'], minDay: 20, chance: 0.05 },
+  { characters: ['noah', 'aris', 'silas', 'elena'], unlockDay: 75, chance: 0.07 },
+  { characters: ['envoy', 'zero'], unlockDay: 95, chance: 0.06 },
 ];
+const staff = [
+  { characters: ['echo', 'lyra', 'marcus', 'sara', 'kael', 'mora'], unlockDay: 1 },
+  { characters: ['vance', 'thorne', 'mira'], unlockDay: 30 },
+  ...MYSTERY_TIERS,
+];
+const unlockDays = new Map(staff.flatMap((t) => t.characters.map((id) => [id, t.unlockDay] as const)));
+export function unlocked(c: Card | undefined, day: number) {
+  if (!c || day < (unlockDays.get(c.character) ?? Infinity) || day < (c.minDay ?? 1)) return false;
+  const chapter = getChapter(day).id;
+  return (!c.opening || day === 1) && (c.chapterOnly ? c.chapter === chapter : c.chapter <= chapter);
+}
 const tierOf = (c: Card) => MYSTERY_TIERS.find((t) => t.characters.includes(c.character));
+const special = (c: Card) =>
+  !!(
+    c.isOneTimeStory ||
+    c.drawChance !== undefined ||
+    c.id.startsWith('riddle_') ||
+    c.left.item ||
+    c.right.item ||
+    c.left.ending ||
+    c.right.ending
+  );
 export function pickCard(run: Run, completed: string[], random = Math.random) {
   const { day, flags, stats } = run,
     chapter = getChapter(day).id;
   const excluded = new Set([...run.playedInCurrentRun, ...completed]);
   const cards = loadCards();
   const followUps = new Set(cards.flatMap((c) => [c.left.nextCardId, c.right.nextCardId]));
-  const available = cards.filter(
+  const eligible = cards.filter(
     (c) =>
-      ![c.left, c.right].some((s) => s.item && !canGain(run, s.item)) &&
-      (!c.opening || day === 1) &&
+      !excluded.has(c.id) &&
+      unlocked(c, day) &&
       !followUps.has(c.id) &&
-      day >= Math.max(c.minDay ?? 1, tierOf(c)?.minDay ?? 1) &&
       (!c.requiredFlag || flags.includes(c.requiredFlag)) &&
-      (c.chapterOnly ? c.chapter === chapter : c.chapter <= chapter),
+      ![c.left, c.right].some((s) => s.item && !canGain(run, s.item)),
   );
-  const eligible = available.filter((c) => !excluded.has(c.id));
-  const opening = eligible.find((c) => c.opening || c.forcedDay === day);
+  const opening = eligible.find((c) => c.opening && !tierOf(c));
   if (opening) return opening.id;
-  // Everyday cards come from the ordinary deck: no special odds, no mysterious characters.
-  const isOrdinary = (c: Card) => c.drawChance === undefined && !tierOf(c);
-  const ordinary = eligible.filter(isOrdinary);
-  const normal = ordinary.filter((c) => c.chapter === chapter);
-  let pool = normal.length ? normal : ordinary;
-  if (!pool.length) {
-    pool = available.filter(
-      (c) => isOrdinary(c) && isDaily(c) && !completed.includes(c.id) && c.id !== run.cardId,
-    );
-  }
-  const weigh = (cards: Card[]) => cards.flatMap((c) => (c.requiredFlag ? [c, c, c] : [c]));
-  const sample = (cards: Card[]) => {
-    const weighted = weigh(cards);
+  const sample = (pool: Card[]) => {
+    const weighted = pool.flatMap((c) => (c.requiredFlag ? [c, c, c] : [c]));
     return weighted[Math.floor(random() * weighted.length)]?.id ?? '';
   };
-  // Disjoint probability intervals keep each chance independent of deck size.
-  // Special cards ignore chapter preference so late Chapter 1 cards remain reachable.
-  const slices = [
-    ...eligible.filter((c) => c.drawChance !== undefined).map((c) => ({ chance: c.drawChance!, cards: [c] })),
-    ...MYSTERY_TIERS.map((t) => ({
-      chance: t.chance,
-      cards: eligible.filter((c) => c.drawChance === undefined && tierOf(c) === t),
-    })),
-  ].filter((slice) => slice.cards.length);
-  if (slices.length) {
-    const roll = random();
-    let threshold = 0;
-    for (const slice of slices) {
-      threshold += Math.round(slice.chance * 10000);
-      if (roll < threshold / 10000) return slice.cards.length === 1 ? slice.cards[0].id : sample(slice.cards);
+  // One roll, in percentage points. A rare event hosted by a mystery character
+  // spends both budgets, never a second chance outside that character's tier.
+  const groups = [...MYSTERY_TIERS, undefined].map((t) => {
+    const members = eligible.filter((c) => tierOf(c) === t);
+    const events = members.filter(special),
+      regular = members.filter((c) => !special(c));
+    const size = t ? (members.length ? Math.round(t.chance * 100) : 0) : 100;
+    return { events, regular, size, quota: t && !regular.length ? size : 0 };
+  });
+  // Allocate the remaining event slots fairly, including when a tier only has events.
+  let remaining = 10 - groups.reduce((n, g) => n + g.quota, 0);
+  while (remaining > 0) {
+    const next = groups
+      .filter((g) => g.events.length && g.quota < g.size)
+      .sort((a, b) => a.quota - b.quota)[0];
+    if (!next) break;
+    next.quota++;
+    remaining--;
+  }
+  const roll = random();
+  let threshold = 0;
+  let selected = groups[2];
+  for (const group of groups) {
+    threshold += group.quota;
+    if (roll < threshold / 100) {
+      const milestone = group.events.find((c) => c.setsFlag?.startsWith('chapter_'));
+      if (milestone) return milestone.id;
+      const finals = group.events.filter((c) => c.left.ending || c.right.ending);
+      return sample(finals.length ? finals : group.events);
+    }
+    threshold += group.size - group.quota;
+    if (roll < threshold / 100) {
+      selected = group;
+      break;
     }
   }
-  if (!pool.length) pool = eligible;
+  const ordinary = selected.regular;
+  const normal = ordinary.filter((c) => c.chapter === chapter);
+  let pool = normal.length ? normal : ordinary;
+  if (!pool.length) pool = reserveCards.filter((c) => !excluded.has(c.id) && unlocked(c, day));
   const critical = STAT_KEYS.filter((k) => stats[k] <= 20 || stats[k] >= 80);
   if (critical.length && random() < 0.4) {
     const rescue = pool.filter((c) =>
@@ -117,11 +129,7 @@ export function pickCard(run: Run, completed: string[], random = Math.random) {
 }
 export function draw(run: Run, completed: string[]): Run {
   const cardId = pickCard(run, completed);
-  // A reused card starts a fresh daily cycle. Keep story, crisis and rare history intact.
-  const playedInCurrentRun = run.playedInCurrentRun.includes(cardId)
-    ? run.playedInCurrentRun.filter((id) => id === run.cardId || !isDaily(getCard(id)))
-    : run.playedInCurrentRun;
-  return { ...run, playedInCurrentRun, cardId, ending: cardId ? null : 'silence' };
+  return { ...run, cardId, ending: cardId ? null : 'silence' };
 }
 export function createRun(
   legacyFlags: string[],
@@ -221,8 +229,11 @@ export function applyChoice(run: Run, side: Side, completed: string[] = []): Run
   result.ending ??= choice.ending ?? null;
   if (result.ending) return result;
   const followUp = choice.nextCardId ? getCard(choice.nextCardId) : undefined;
-  // A follow-up skips the usual draw rules, but a card already played or retired stays gone.
-  return followUp && ![...result.playedInCurrentRun, ...completed].includes(followUp.id)
+
+  return followUp &&
+    unlocked(followUp, result.day) &&
+    !tierOf(followUp) &&
+    ![...result.playedInCurrentRun, ...completed].includes(followUp.id)
     ? { ...result, cardId: followUp.id }
     : draw(result, completed);
 }

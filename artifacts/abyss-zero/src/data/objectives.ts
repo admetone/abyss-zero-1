@@ -17,8 +17,8 @@ export const objectives = [
     'heard_zero_ch1',
     'اعثر على التردد الغامض 99',
     'Find Frequency 99',
-    'أنصت إلى التشويش في الأيام الأخيرة من الفصل الأول.',
-    'Listen for static late in Chapter 1.',
+    'أنصت إلى التشويش من اليوم 95 فصاعداً.',
+    'Listen for static from Day 95 onward.',
   ],
   [
     'gate_opened',
@@ -31,8 +31,8 @@ export const objectives = [
     'chapter_3_unlocked',
     'اكشف حقيقة كذبة السطح',
     'Uncover the Surface Lie',
-    'اصمد حتى اليوم الخمسين وراقب هوائيات السطح.',
-    'Survive to day 50 and watch the surface antennas.',
+    'اصمد حتى اليوم 85 وراقب هوائيات السطح.',
+    'Survive to day 85 and watch the surface antennas.',
   ],
   [
     'abyss_alliance',
