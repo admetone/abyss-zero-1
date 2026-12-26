@@ -2219,4 +2219,208 @@ export const CARDS = [
       effects: { oxygen: 5, order: 10 },
     },
   },
+  {
+    id: 's8_126_watchers',
+    character: 'elena',
+    chapter: 3,
+    text: {
+      ar: "وجدنا قائمة بأسماء 'المراقبين' على سطح الأرض الذين يشاهدون بث الكاميرات من داخل بيوتنا كبرنامج ترفيهي!",
+      en: "We found a list of 'Watchers' on the surface who view camera feeds from inside our homes as a reality show!",
+    },
+    left: {
+      label: { ar: 'حطم كل كاميرات المراقبة', en: 'Smash all security cameras' },
+      effects: { order: -20, sanity: 20 },
+    },
+    right: {
+      label: { ar: 'تظاهر بأننا لا نعلم شيئاً', en: 'Pretend we know nothing' },
+      effects: { order: 15, sanity: -20 },
+    },
+  },
+  {
+    id: 's8_127_jamming',
+    character: 'lyra',
+    chapter: 3,
+    text: {
+      ar: 'يمكننا عكس قطبية مولدات القبة لتشويش أقمار التجسس فوق المحيط، لكن ذلك سيحرق نصف بطاريات الإضاءة.',
+      en: 'We can reverse generator polarity to jam spy satellites above, though it will burn half our lighting batteries.',
+    },
+    left: {
+      label: { ar: 'شغّل التشويش فوراً', en: 'Activate jamming now' },
+      effects: { oxygen: -15, order: 15, sanity: -10 },
+    },
+    right: {
+      label: { ar: 'حافظ على إضاءة القبة', en: 'Keep dome lights running' },
+      effects: { oxygen: 10, order: -15, sanity: 10 },
+    },
+  },
+  {
+    id: 's8_128_assassination',
+    character: 'marcus',
+    chapter: 3,
+    text: {
+      ar: 'أحد ضباطي يعرض خطة لاغتيال قائد المتمردين سراً لإنهاء الفوضى قبل يوم الصعود.',
+      en: 'One of my officers proposes secretly assassinating the rebel leader to end chaos before Ascension Day.',
+    },
+    left: {
+      label: { ar: 'وافق على الاغتيال السري', en: 'Approve secret assassination' },
+      effects: { order: 20, sanity: -20 },
+    },
+    right: {
+      label: { ar: 'ارفض، لا نريد دماءً بيننا', en: 'Refuse, no blood among us' },
+      effects: { order: -15, sanity: 15 },
+    },
+  },
+  {
+    id: 's8_129_thermalsuits',
+    character: 'silas',
+    chapter: 3,
+    text: {
+      ar: 'جمعتُ كمية كبيرة من البدل الحرارية القديمة. بيعها للسكان سيريحهم، لكن الجيش يحتاجها لفرق الاقتحام.',
+      en: 'I gathered a large batch of old thermal suits. Selling them comforts residents, but the army needs them for assault teams.',
+    },
+    left: {
+      label: { ar: 'سلمها للجيش مجاناً', en: 'Hand them to the army' },
+      effects: { order: 15, resources: 5, sanity: -15 },
+    },
+    right: {
+      label: { ar: 'وزعها على العائلات', en: 'Distribute to families' },
+      effects: { order: -10, resources: -10, sanity: 20 },
+    },
+  },
+  {
+    id: 's8_130_supplycut',
+    character: 'echo',
+    chapter: 3,
+    text: {
+      ar: 'تحذير: تم تقليص شحنات الغذاء القادمة من السطح بنسبة 50% كعقوبة على انخفاض طاعة السكان.',
+      en: 'Warning: Supply drops from the surface were cut by 50% as punishment for declining resident obedience.',
+    },
+    left: {
+      label: { ar: 'افرض نظام التقشف الصارم', en: 'Enforce strict rationing' },
+      effects: { resources: 10, sanity: -20 },
+    },
+    right: {
+      label: { ar: 'اقتحم مخازن الطوارئ المغلقة', en: 'Break into sealed vaults' },
+      effects: { order: -10, resources: 20, sanity: 10 },
+    },
+  },
+  {
+    id: 's8_131_chips',
+    character: 'sara',
+    chapter: 3,
+    text: {
+      ar: 'اكتشفنا أن شرائح التتبع المزروعة في أعناقنا منذ الولادة ترسل إشارات حيوية للسطح! يمكنني إزالتها جراحياً.',
+      en: 'Tracking chips implanted in our necks at birth send vitals to the surface! I can surgically remove them.',
+    },
+    left: {
+      label: { ar: 'ابدأ عمليات الإزالة فوراً', en: 'Start removals immediately' },
+      effects: { resources: -15, order: -15, sanity: 20 },
+    },
+    right: {
+      label: { ar: 'اتركها حالياً، الوقت ضيق', en: 'Leave them for now' },
+      effects: { order: 10, sanity: -15 },
+    },
+  },
+  {
+    id: 's8_132_cargosub',
+    character: 'vance',
+    chapter: 3,
+    text: {
+      ar: "غواصة شحن غير مأهولة هبطت قرب القبة حاملةً رسالة من النخبة: 'استسلموا وسنمنحكم جزيرة معزولة'.",
+      en: "An unmanned cargo sub landed near the dome carrying an elite message: 'Surrender and we grant you an isolated island'.",
+    },
+    left: {
+      label: { ar: 'فجّر الغواصة بما فيها', en: 'Blow up the sub and cargo' },
+      effects: { order: 15, resources: -10, sanity: 15 },
+    },
+    right: {
+      label: { ar: 'صادر حمولتها من الطعام', en: 'Seize its food cargo' },
+      effects: { order: -10, resources: 20, sanity: -15 },
+    },
+  },
+  {
+    id: 's8_133_paradise',
+    character: 'noah',
+    chapter: 3,
+    text: {
+      ar: 'أتباعي يقولون إن السطح مليء بالحروب والأمراض، وإن النخبة تكذب بشأن الجنة في الأعلى!',
+      en: 'My followers say the surface is full of wars and plagues, and the elite are lying about paradise above!',
+    },
+    left: {
+      label: { ar: 'اسكته، لا تزرع الشك الآن', en: 'Silence him, no doubts now' },
+      effects: { order: 15, sanity: -15 },
+    },
+    right: {
+      label: { ar: 'انشر تحذيره ليكون الناس مستعدين', en: 'Share warning to prepare people' },
+      effects: { order: -10, sanity: 10 },
+    },
+  },
+  {
+    id: 's8_134_drains',
+    character: 'kael',
+    chapter: 3,
+    text: {
+      ar: 'أنابيب الصرف الرئيسية مسدودة بسبب إلقاء السكان لأجهزة المراقبة المحطمة فيها!',
+      en: 'Main drainage pipes are clogged because residents dumped smashed surveillance devices inside them!',
+    },
+    left: {
+      label: { ar: 'أوقف المصانع لتنظيفها', en: 'Halt factories to clear them' },
+      effects: { oxygen: 10, resources: -15 },
+    },
+    right: {
+      label: { ar: 'استخدم ضغط البخار لتفتيتها', en: 'Use steam pressure to blast them' },
+      effects: { oxygen: -15, resources: 10 },
+    },
+  },
+  {
+    id: 's8_135_mines',
+    character: 'thorne',
+    chapter: 3,
+    text: {
+      ar: 'رصدنا ألغاماً بحرية زُرعت حول القبة لمنع أي غواصة من الصعود فوق عمق 1000 متر.',
+      en: 'We detected sea mines planted around the dome to stop any sub from rising above 1,000 meters.',
+    },
+    left: {
+      label: { ar: 'أرسل غواصين لتفكيكها', en: 'Send divers to disarm them' },
+      effects: { oxygen: -10, order: 15, sanity: -10 },
+    },
+    right: {
+      label: { ar: 'استخدم طوربيدات لتفجيرها عن بُعد', en: 'Use torpedoes to detonate remotely' },
+      effects: { oxygen: -15, resources: -15, order: 10 },
+    },
+  },
+  {
+    id: 's8_136_recorder',
+    character: 'mira',
+    chapter: 3,
+    text: {
+      ar: 'وجدتُ جهاز تسجيل صوتياً ألقاه أحد غواصي السطح.. يحمل خريطة لنقاط الضعف في قاعدتهم العائمة!',
+      en: 'I found an audio recorder dropped by a surface diver.. It holds a map of weak points in their floating base!',
+    },
+    left: {
+      label: { ar: 'سلمها للجنرال ثورون فوراً', en: 'Hand it to General Thorne' },
+      effects: { order: 20, sanity: 10 },
+    },
+    right: {
+      label: { ar: 'احتفظ بها في خزانتك السرية', en: 'Keep it in your secret safe' },
+      effects: { order: -5, sanity: 15 },
+    },
+  },
+  {
+    id: 's8_137_school',
+    character: 'mora',
+    chapter: 3,
+    text: {
+      ar: 'الأمهات يطلبن إقامة مدرسة سرية لتعليم الأطفال مهارات البقاء على سطح الأرض قبل أن نصعد.',
+      en: 'Mothers ask to set up a secret school teaching kids surface survival skills before we ascend.',
+    },
+    left: {
+      label: { ar: 'وافق وخصص لهم معلمين', en: 'Approve and assign teachers' },
+      effects: { oxygen: -5, resources: -10, sanity: 20 },
+    },
+    right: {
+      label: { ar: 'ارفض، الكل يجب أن يعمل الآن', en: 'Refuse, everyone must work now' },
+      effects: { resources: 15, sanity: -20 },
+    },
+  },
 ];
