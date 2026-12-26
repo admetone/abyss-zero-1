@@ -2423,4 +2423,225 @@ export const CARDS = [
       effects: { resources: 15, sanity: -20 },
     },
   },
+  {
+    id: 's8_138_water',
+    character: 'aris',
+    chapter: 3,
+    text: {
+      ar: 'حللتُ عينات من المياه المرسلة في كبسولات السطح؛ إنها تحتوي على مواد تضعف العضلات تدريجياً لمنعنا من المقاومة.',
+      en: 'I analyzed water samples from surface drops; they contain compounds that slowly weaken muscles to prevent resistance.',
+    },
+    left: {
+      label: { ar: 'أوقف شرب مياه الكبسولات فوراً', en: 'Stop drinking drop water now' },
+      effects: { resources: -20, sanity: 15 },
+    },
+    right: {
+      label: { ar: 'أضف مضاداً كيميائياً سراً', en: 'Add a secret chemical antidote' },
+      effects: { oxygen: -10, resources: -10, sanity: 10 },
+    },
+  },
+  {
+    id: 's8_139_atlantis4',
+    character: 'echo',
+    chapter: 3,
+    text: {
+      ar: "رصدتُ إشارة استغاثة مشفرة قادمة من قبة مجاورة تسمى 'أتلانتس 4'! هل نرد على ندائهم؟",
+      en: "I detected an encrypted distress signal from a neighboring dome called 'Atlantis 4'! Answer their call?",
+    },
+    left: {
+      label: { ar: 'ردّ عليهم وانسق معهم', en: 'Reply and coordinate with them' },
+      effects: { order: -15, sanity: 20 },
+    },
+    right: {
+      label: { ar: 'تجاهلها، قد يكون فخاً من السطح', en: 'Ignore, could be a surface trap' },
+      effects: { order: 15, sanity: -15 },
+    },
+  },
+  {
+    id: 's8_140_blackout',
+    character: 'lyra',
+    chapter: 3,
+    text: {
+      ar: 'بطاريات الغواصات تحتاج لشحن سريع قبل ساعة الصفر، مما سيسبب انقطاعاً للتيار في المساكن طوال الليل.',
+      en: 'Sub batteries need fast charging before zero hour, causing a residential blackout all night.',
+    },
+    left: {
+      label: { ar: 'اشحن الغواصات طوال الليل', en: 'Charge subs all night' },
+      effects: { oxygen: -10, order: 15, sanity: -15 },
+    },
+    right: {
+      label: { ar: 'أجّل الشحن حفاظاً على هدوء الناس', en: 'Delay charging to keep calm' },
+      effects: { order: -10, sanity: 10 },
+    },
+  },
+  {
+    id: 's8_141_cache',
+    character: 'marcus',
+    chapter: 3,
+    text: {
+      ar: 'عثرنا على مخبأ أسلحة حديثة خلف جدار مكتبك القديم! يبدو أن المُشرف السابق كان يخطط لثورة قبل موته.',
+      en: 'We found a modern weapons cache behind your old office wall! The previous Overseer was planning a revolt before dying.',
+    },
+    left: {
+      label: { ar: 'وزّع الأسلحة على الحرس الموالين', en: 'Give weapons to loyal guards' },
+      effects: { order: 20, sanity: -10 },
+    },
+    right: {
+      label: { ar: 'احتفظ بها لفرقة الاقتحام الخاصة', en: 'Keep for special assault squad' },
+      effects: { order: 10, resources: 10, sanity: 5 },
+    },
+  },
+  {
+    id: 's8_142_agent',
+    character: 'silas',
+    chapter: 3,
+    text: {
+      ar: 'أحد عملاء النخبة قبضنا عليه يحاول تسميم خزان الأكسجين الرئيسي. يعرض علينا رموز فك التشفير مقابل حياته.',
+      en: 'We caught an elite agent trying to poison the main oxygen tank. He offers decryption codes in exchange for his life.',
+    },
+    left: {
+      label: { ar: 'اقبل الصفقة وخذ الرموز', en: 'Accept deal and take codes' },
+      effects: { order: -15, sanity: 15 },
+    },
+    right: {
+      label: { ar: 'أعدمه فوراً أمام الحرس', en: 'Execute him before the guards' },
+      effects: { order: 20, sanity: -15 },
+    },
+  },
+  {
+    id: 's8_143_kidnapped',
+    character: 'elena',
+    chapter: 3,
+    text: {
+      ar: 'وجدنا وثائق تثبت أن أسلافنا لم ينزلوا للقبة هرباً من الشمس، بل تم اختطافهم وتنويمهم مغناطيسياً!',
+      en: "Documents prove our ancestors didn't flee the sun; they were kidnapped and hypnotized into entering the dome!",
+    },
+    left: {
+      label: { ar: 'انشر الوثائق لإشعال الحماس', en: 'Publish docs to ignite fury' },
+      effects: { order: -15, sanity: 20 },
+    },
+    right: {
+      label: { ar: 'اخفها حتى لا يصاب الناس بالجنون', en: 'Hide them to prevent madness' },
+      effects: { order: 15, sanity: -15 },
+    },
+  },
+  {
+    id: 's8_144_westgate',
+    character: 'vance',
+    chapter: 3,
+    text: {
+      ar: 'تيار مائي عميق يعيق خروج الغواصات من البوابة الغربية. نحتاج لتفجير الصخور التي تسد الممر.',
+      en: 'A deep current blocks subs exiting the West Gate. We must blast the rocks obstructing the passage.',
+    },
+    left: {
+      label: { ar: 'فجّر الصخور بالديناميت', en: 'Blast rocks with dynamite' },
+      effects: { oxygen: -10, resources: -15, order: 10 },
+    },
+    right: {
+      label: { ar: 'ابحث عن ممر بديل أطول', en: 'Search for a longer bypass' },
+      effects: { oxygen: -15, sanity: -10 },
+    },
+  },
+  {
+    id: 's8_145_medsub',
+    character: 'sara',
+    chapter: 3,
+    text: {
+      ar: 'كبار السن والمرضى يخشون ألا يتحملوا ضغط الصعود السريع في الغواصات. يطلبون تجهيز غواصة طبية خاصة.',
+      en: "Elders and sick fear they won't survive rapid sub ascent pressure. They ask for a dedicated medical sub.",
+    },
+    left: {
+      label: { ar: 'جهّز غواصة طبية لهم', en: 'Equip a medical sub for them' },
+      effects: { resources: -20, sanity: 20 },
+    },
+    right: {
+      label: { ar: 'لا نملك وقتاً أو موارد كافية', en: 'Not enough time or resources' },
+      effects: { order: 10, sanity: -20 },
+    },
+  },
+  {
+    id: 's8_146_moon',
+    character: 'noah',
+    chapter: 3,
+    text: {
+      ar: "أتباعي سمعوا دقات منتظمة على الزجاج تقول: 'البوابة ستُفتح عند اكتمال القمر في الأعلى'.",
+      en: "My followers heard rhythmic knocks on the glass saying: 'The gate opens when the moon is full above'.",
+    },
+    left: {
+      label: { ar: 'استعد للتحرك في ذلك الموعد', en: 'Prepare to move at that time' },
+      effects: { order: -10, sanity: 15 },
+    },
+    right: {
+      label: { ar: 'لا تبنِ خططك على الخرافات', en: "Don't base plans on myths" },
+      effects: { order: 15, sanity: -10 },
+    },
+  },
+  {
+    id: 's8_147_filters',
+    character: 'kael',
+    chapter: 3,
+    text: {
+      ar: 'نظام تنقية الهواء يعمل بالحد الأقصى، والفلاتر الاحتياطية أوشكت على النفاد تماماً.',
+      en: 'Air purification is running at max capacity, and spare filters are nearly completely depleted.',
+    },
+    left: {
+      label: { ar: 'اصنع فلاتر من أقمشة المساكن', en: 'Craft filters from housing fabrics' },
+      effects: { oxygen: 15, sanity: -15 },
+    },
+    right: {
+      label: { ar: 'قلّص ضخ الأكسجين ليلاً', en: 'Reduce oxygen flow at night' },
+      effects: { oxygen: -15, resources: 10, sanity: -10 },
+    },
+  },
+  {
+    id: 's8_148_spysub',
+    character: 'thorne',
+    chapter: 3,
+    text: {
+      ar: 'رصدنا غواصة تجسس صغيرة تابعة للسطح تحاول الالتصاق بسطح القبة لزرع أجهزة تنصت.',
+      en: 'We spotted a tiny surface spy sub trying to latch onto the dome roof to plant listening bugs.',
+    },
+    left: {
+      label: { ar: 'أرسل غواصين لأسرها سليمة', en: 'Send divers to capture it intact' },
+      effects: { oxygen: -10, order: 15, sanity: 10 },
+    },
+    right: {
+      label: { ar: 'اسحقها بذراع الرافعة الخارجية', en: 'Crush it with outer crane arm' },
+      effects: { oxygen: -5, order: 10, sanity: -5 },
+    },
+  },
+  {
+    id: 's8_149_shockwave',
+    character: 'mira',
+    chapter: 3,
+    text: {
+      ar: 'أثناء تفكيك الألغام، انفجر لغم بعيد وتسبب في موجة صدمة حطمت كشافات القطاع الشمالي!',
+      en: 'While disarming mines, a distant mine detonated, sending a shockwave that shattered North Sector floodlights!',
+    },
+    left: {
+      label: { ar: 'أصلح الكشافات فوراً', en: 'Repair floodlights immediately' },
+      effects: { oxygen: -15, resources: -15 },
+    },
+    right: {
+      label: { ar: 'اعتمد على السونار في الظلام', en: 'Rely on sonar in the dark' },
+      effects: { order: -10, sanity: -15 },
+    },
+  },
+  {
+    id: 's8_150_farewells',
+    character: 'mora',
+    chapter: 3,
+    text: {
+      ar: 'السكان بدأوا بتوزيع ممتلكاتهم وتوديع بعضهم استعداداً ليوم الخروج الكبير. الأجواء مشحونة بالعواطف.',
+      en: 'Residents started sharing belongings and saying goodbyes ahead of the big departure. Emotions run high.',
+    },
+    left: {
+      label: { ar: 'ألقِ خطاباً يبث الأمل والقوة', en: 'Give a speech of hope & strength' },
+      effects: { order: 10, sanity: 20 },
+    },
+    right: {
+      label: { ar: 'اطلب من الحرس ضبط النظام', en: 'Order guards to maintain order' },
+      effects: { order: 15, sanity: -15 },
+    },
+  },
 ];

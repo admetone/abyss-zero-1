@@ -15,7 +15,7 @@ import {
   type Run,
 } from './engine';
 const cards = loadCards();
-assert.equal(cards.length, 137);
+assert.equal(cards.length, 150);
 assert.equal(new Set(cards.map((x) => x.id)).size, cards.length);
 assert.equal(new Set(cards.map((x) => x.character)).size, 15);
 for (const c of cards) {
