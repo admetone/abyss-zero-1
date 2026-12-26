@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { STORIES, storyIds } from '@/data/endings';
+import { ENDINGS, STORIES, storyIds } from '@/data/endings';
 import { keptFlags, getCard, activate, draw, resolve, emptyItems } from './engine';
 import { translations, type Lang, type TKey } from '@/data/translations';
 import type { EndingId } from '@/data/endings';
@@ -45,6 +45,9 @@ function load(): Save {
     const save: Save = { ...fresh(), ...JSON.parse(localStorage.getItem(KEY) ?? '{}') };
     const earned = save.completed.flatMap((id) => getCard(id)?.setsFlag ?? []);
     save.legacyFlags = [...new Set([...save.legacyFlags, ...earned])];
+    // Endings from earlier versions no longer exist.
+    save.endings = save.endings.filter((id) => id in ENDINGS);
+    if (save.run?.ending && !(save.run.ending in ENDINGS)) save.run = null;
     if (save.run) {
       const { seen, ...old } = save.run as Run & { seen?: string[] };
       const played = old.playedInCurrentRun ?? seen ?? [];
@@ -89,7 +92,7 @@ export function useGame() {
     document.title = translations[save.lang].title;
   }, [save.lang]);
 
-  const sfx = (name: 'click' | 'swipe' | 'gameover') => {
+  const sfx = (name: 'click' | 'swipe' | 'gameover' | 'victory') => {
     if (save.sound) playSound(name);
   };
 
@@ -97,7 +100,7 @@ export function useGame() {
     const card = swiped && save.run ? getCard(save.run.cardId) : null;
     const days = daysSurvived(run);
     const death = !!run.ending && !(run.ending in STORIES);
-    sfx(death ? 'gameover' : swiped ? 'swipe' : 'click');
+    sfx(death ? 'gameover' : run.ending ? 'victory' : swiped ? 'swipe' : 'click');
     setSave((s) => ({
       ...s,
       run,

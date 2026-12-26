@@ -1,6 +1,6 @@
 let ctx: AudioContext | null = null;
 
-export function playSound(name: 'click' | 'swipe' | 'gameover') {
+export function playSound(name: 'click' | 'swipe' | 'gameover' | 'victory') {
   try {
     ctx ??= new AudioContext();
     if (ctx.state === 'suspended') void ctx.resume();
@@ -8,6 +8,7 @@ export function playSound(name: 'click' | 'swipe' | 'gameover') {
       click: [660, 440, 0.07, 'triangle'],
       swipe: [220, 520, 0.18, 'sine'],
       gameover: [180, 40, 1.4, 'sawtooth'],
+      victory: [330, 990, 1.3, 'triangle'],
     }[name] as [number, number, number, OscillatorType];
     const now = ctx.currentTime;
     const osc = ctx.createOscillator();

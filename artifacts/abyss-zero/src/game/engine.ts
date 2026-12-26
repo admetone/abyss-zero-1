@@ -41,8 +41,6 @@ export function pickCard(run: Run, completed: string[], random = Math.random) {
       (!c.requiredFlag || flags.includes(c.requiredFlag)) &&
       c.chapter <= chapter,
   );
-  const finale = eligible.find((c) => c.final);
-  if (finale) return finale.id;
   const opening = eligible.find((c) => c.opening || c.forcedDay === day);
   if (opening) return opening.id;
   const normal = eligible.filter((c) => c.chapter === chapter);
@@ -61,7 +59,7 @@ export function pickCard(run: Run, completed: string[], random = Math.random) {
 }
 export function draw(run: Run, completed: string[]): Run {
   const cardId = pickCard(run, completed);
-  return { ...run, cardId, ending: cardId ? null : 'reef' };
+  return { ...run, cardId, ending: cardId ? null : 'silence' };
 }
 export function createRun(legacyFlags: string[], completed: string[] = [], lostRing = false): Run {
   return draw(

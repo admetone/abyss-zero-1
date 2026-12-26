@@ -1539,5 +1539,272 @@ export const CARDS = [
       effects: { oxygen: 5, order: 5, resources: 5, sanity: 5 },
     },
   },
+  {
+    id: 's6_ultimatum',
+    character: 'echo',
+    chapter: 4,
+    isOneTimeStory: true,
+    minDay: 81,
+    requiredFlag: 'chapter_4_unlocked',
+    text: {
+      ar: "السطح أرسل إنذاراً أخيراً: خلال 72 ساعة سيتم تدمير 'أتلانتس 9' لمحو أدلة التجربة. القرار بيدك الآن.",
+      en: "The surface sent a final ultimatum: in 72 hours 'Atlantis 9' will be destroyed to erase evidence of the experiment. The choice is yours.",
+    },
+    left: {
+      label: { ar: 'سنقاتل ونصعد للسطح', en: 'We will fight and ascend' },
+      effects: { order: -10, sanity: 15 },
+      setsFlag: 'path_ascension',
+    },
+    right: {
+      label: { ar: 'سنبحث عن مخرج آخر في القاع', en: 'Seek another way in the deep' },
+      effects: { oxygen: -10, sanity: 10 },
+      setsFlag: 'path_deep',
+    },
+  },
+  {
+    id: 's6_fleet',
+    character: 'vance',
+    chapter: 4,
+    isOneTimeStory: true,
+    minDay: 84,
+    requiredFlag: 'path_ascension',
+    text: {
+      ar: 'أسطول غواصات النجاة جاهز للإطلاق نحو السطح، لكن حراس السطح ينتظروننا بالصواريخ في الأعلى!',
+      en: 'The rescue sub fleet is ready to launch toward the surface, but surface guards await us with missiles above!',
+    },
+    left: {
+      label: { ar: 'أطلق الأسطول وواجههم', en: 'Launch fleet & confront them' },
+      effects: {},
+      ending: 'ascension',
+    },
+    right: {
+      label: { ar: 'تراجع وانتظر خطة أذكى', en: 'Fall back for a smarter plan' },
+      effects: { oxygen: -10, order: 10 },
+    },
+  },
+  {
+    id: 's6_portal',
+    character: 'noah',
+    chapter: 4,
+    isOneTimeStory: true,
+    minDay: 84,
+    requiredFlag: 'abyss_alliance',
+    text: {
+      ar: 'الكائنات العملاقة فتحت بوابة ضوئية في قاع الخندق! إن فتحنا صمامات القبة، سنندمج معهم ونعيش في الأعماق للأبد.',
+      en: 'The giant entities opened a glowing portal in the trench! If we open the dome valves, we merge with them and live in the deep forever.',
+    },
+    left: {
+      label: { ar: 'ارفض، سنبقى بشراً', en: 'Refuse, we remain human' },
+      effects: { order: 15, sanity: -10 },
+    },
+    right: {
+      label: { ar: 'افتح البوابات واندمج معهم', en: 'Open gates & merge' },
+      effects: {},
+      ending: 'abyss_children',
+    },
+  },
+  {
+    id: 's6_mainframe',
+    character: 'zero',
+    chapter: 4,
+    isOneTimeStory: true,
+    minDay: 85,
+    requiredFlag: 'allied_with_clone',
+    text: {
+      ar: "وصلنا لغرفة خوادم إيكو الرئيسية! يمكنك تحميل وعيك داخل النظام لتصبح أنت 'إيكو الجديد' وتحرر السكان، أو تدمير الخوادم.",
+      en: "We reached ECHO's mainframe! Upload your consciousness to become the 'New ECHO' and free the people, or destroy the servers.",
+    },
+    left: {
+      label: { ar: 'دمر الخوادم واهرب معهم', en: 'Destroy servers & escape' },
+      effects: { order: -15, sanity: 15 },
+    },
+    right: { label: { ar: 'ارفع وعيك للنظام', en: 'Upload mind to system' }, effects: {}, ending: 'warden' },
+  },
+  {
+    id: 's6_timeline',
+    character: 'envoy',
+    chapter: 4,
+    isOneTimeStory: true,
+    minDay: 86,
+    text: {
+      ar: "نحن الثلاثة نعرض عليك صفقة أخيرة: سلمنا 'كتاب العرافة الأسود' و'خاتم ساحرة البحر' وسننقل القبة بأكملها لبعد زمني آخر!",
+      en: "We Three offer a final deal: hand over the 'Black Grimoire' and 'Sea Witch's Ring' and we'll shift the entire dome to another timeline!",
+    },
+    left: {
+      label: { ar: 'ارفض صفقة الظلال', en: 'Refuse the shadow deal' },
+      effects: { order: 10, sanity: 10 },
+    },
+    right: {
+      label: { ar: 'اقبل النقل الزمني', en: 'Accept timeline shift' },
+      effects: {},
+      ending: 'timeless',
+    },
+  },
+  {
+    id: 's6_meltdown',
+    character: 'lyra',
+    chapter: 4,
+    text: {
+      ar: 'المفاعل النووي يعمل بطاقة 140% لتغذية أنظمة الهروب! قد ينصهر القلب النووي في أي لحظة.',
+      en: 'The nuclear reactor is running at 140% to power escape systems! The core could melt down any second.',
+    },
+    left: {
+      label: { ar: 'خفف الحمل عن المفاعل', en: 'Reduce reactor load' },
+      effects: { oxygen: -15, resources: -10 },
+    },
+    right: {
+      label: { ar: 'خاطر بكل شيء للوصول للهدف', en: 'Risk everything for the goal' },
+      effects: { oxygen: -20, order: 15, sanity: 15 },
+    },
+  },
+  {
+    id: 's6_loyalists',
+    character: 'marcus',
+    chapter: 4,
+    text: {
+      ar: 'الحرس الموالون للسطح يحاولون تفجير غرفة التحكم لمنعك من إتمام خطتك!',
+      en: 'Guards loyal to the surface are trying to blow up the control room to stop your plan!',
+    },
+    left: {
+      label: { ar: 'قاتلهم حتى آخر طلقة', en: 'Fight to the last bullet' },
+      effects: { order: 20, resources: -15, sanity: -10 },
+    },
+    right: {
+      label: { ar: 'أغلق الأبواب الفولاذية وافصلهم', en: 'Seal steel doors & trap them' },
+      effects: { oxygen: -10, order: -15 },
+    },
+  },
+  {
+    id: 's6_transmitters',
+    character: 'elena',
+    chapter: 4,
+    isOneTimeStory: true,
+    minDay: 87,
+    requiredFlag: 'sky_transmitters',
+    text: {
+      ar: "شغّلنا أجهزة الإرسال الفضائية التي وجدناها في 'أتلانتس 0'! التقطت إشارتنا سفينة استكشاف مدارية قادمة لإنقاذنا!",
+      en: "We activated the space transmitters from 'Atlantis 0'! An orbital exploration ship caught our signal and is coming to rescue us!",
+    },
+    left: { label: { ar: 'أرسل إحداثيات القبة', en: 'Send dome coordinates' }, effects: {}, ending: 'stars' },
+    right: {
+      label: { ar: 'أطفئ الجهاز، قد يكون فخاً', en: 'Shut it off, could be a trap' },
+      effects: { order: 10, sanity: -10 },
+    },
+  },
+  {
+    id: 's6_shock',
+    character: 'sara',
+    chapter: 4,
+    text: {
+      ar: 'السكان في حالة صدمة نفسية جماعية من اقتراب اللحظة الحاسمة. نصفهم يرفض مغادرة القبة خوفاً من المجهول!',
+      en: 'Residents are in mass psychological shock as the climax nears. Half refuse to leave the dome out of fear of the unknown!',
+    },
+    left: {
+      label: { ar: 'أجبرهم على الصعود للغواصات', en: 'Force them onto the subs' },
+      effects: { order: 15, sanity: -20 },
+    },
+    right: {
+      label: { ar: 'طمئنهم وامنحهم حرية الاختيار', en: 'Reassure & give free choice' },
+      effects: { order: -15, sanity: 20 },
+    },
+  },
+  {
+    id: 's6_torpedoes',
+    character: 'thorne',
+    chapter: 4,
+    text: {
+      ar: 'أسطول حراس السطح بدأ بإطلاق طوربيدات عميقة لاختراق سقف القبة الزجاجي!',
+      en: "The surface guard fleet started firing deep torpedoes to breach the dome's glass roof!",
+    },
+    left: {
+      label: { ar: 'فجّر شحنات صوتية لصدها', en: 'Detonate sonic charges to deflect' },
+      effects: { oxygen: -15, order: 15, resources: -15 },
+    },
+    right: {
+      label: { ar: 'وجّه الدروع الكهرومغناطيسية للأعلى', en: 'Divert EM shields upward' },
+      effects: { oxygen: -20, order: 10 },
+    },
+  },
+  {
+    id: 's6_case',
+    character: 'silas',
+    chapter: 4,
+    text: {
+      ar: 'جمعتُ كل ثروات القبة وأسرار التجربة في حقيبة واحدة. هل نأخذها معنا لنفضح النخبة أمام العالم أم نتركها؟',
+      en: 'I gathered all dome wealth and experiment secrets in one case. Take it to expose the elite to the world or leave it?',
+    },
+    left: {
+      label: { ar: 'خذها لنفضحهم أمام العالم', en: 'Take it to expose them' },
+      effects: { order: -10, resources: -10, sanity: 20 },
+    },
+    right: {
+      label: { ar: 'اتركها، حياتنا أهم من الانتقام', en: 'Leave it, lives matter more' },
+      effects: { resources: 15, sanity: -5 },
+    },
+  },
+  {
+    id: 's6_shield',
+    character: 'mira',
+    chapter: 4,
+    text: {
+      ar: 'كائنات الأعماق تحيط بالقبة كدرع حي وتمنع طوربيدات السطح من الوصول إلينا! إنها تحمينا!',
+      en: 'Deep-sea creatures are surrounding the dome like a living shield, blocking surface torpedoes! They are protecting us!',
+    },
+    left: {
+      label: { ar: 'افتح الأضواء تحيةً لها', en: 'Flash lights in salute' },
+      effects: { oxygen: -10, sanity: 20 },
+    },
+    right: {
+      label: { ar: 'استغل الفرصة وجهز الغواصات', en: 'Use the chance to prep subs' },
+      effects: { order: 15, resources: 10 },
+    },
+  },
+  {
+    id: 's6_pulse',
+    character: 'kael',
+    chapter: 4,
+    isOneTimeStory: true,
+    minDay: 90,
+    text: {
+      ar: 'لقد صمدت 90 يوماً وحطمت كل الأرقام القياسية! المفاعل وصل لذروة القوة، ويمكننا الآن استخدام نبضة القبة لتدمير قاعدة السطح والسيطرة على العالم!',
+      en: "You survived 90 days and broke all records! The reactor is at peak power; we can use the dome's pulse to destroy the surface base and rule!",
+    },
+    left: { label: { ar: 'أطلق النبضة واسيطر', en: 'Fire pulse & conquer' }, effects: {}, ending: 'emperor' },
+    right: {
+      label: { ar: 'ارفض، لا نريد حرباً جديدة', en: 'Refuse, no more wars' },
+      effects: { oxygen: 10, sanity: 15 },
+    },
+  },
+  {
+    id: 's6_generator',
+    character: 'lyra',
+    chapter: 1,
+    text: {
+      ar: 'أحد مولدات الأكسجين الاحتياطية توقف عن العمل. إصلاحه يتطلب استهلاك نصف مخزون قطع الغيار.',
+      en: 'One of the backup oxygen generators stalled. Fixing it requires half of our spare parts stock.',
+    },
+    left: { label: { ar: 'أصلحه فوراً', en: 'Repair it now' }, effects: { oxygen: 15, resources: -15 } },
+    right: {
+      label: { ar: 'اتركه واعتمد على الرئيسي', en: 'Leave it, rely on main' },
+      effects: { oxygen: -15, resources: 10 },
+    },
+  },
+  {
+    id: 's6_brawl',
+    character: 'marcus',
+    chapter: 1,
+    text: {
+      ar: 'شجار عنيف اندلع في طابور توزيع المياه. أحد العمال أصاب حارساً بجروح خطيرة.',
+      en: 'A violent brawl broke out in the water line. A worker severely injured a guard.',
+    },
+    left: {
+      label: { ar: 'عاقب العامل أمام الجميع', en: 'Punish worker publicly' },
+      effects: { order: 15, sanity: -15 },
+    },
+    right: {
+      label: { ar: 'زد حصص المياه لتهدئتهم', en: 'Increase water rations' },
+      effects: { order: -10, resources: -15, sanity: 15 },
+    },
+  },
   ...events,
 ];

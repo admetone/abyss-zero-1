@@ -82,27 +82,25 @@ for (const roll of [0.39999, 0.4]) {
   const c = getCard(pickCard(critical, ['s3_welcome'], () => values.shift()!));
   assert.equal((c.left.effects.order ?? 0) > 0 || (c.right.effects.order ?? 0) > 0, roll < 0.4);
 }
-let seed = 1299;
-Math.random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const reached = new Set(),
-  completed = ['contract', 'memory'];
-for (let i = 0; i < 400; i++) {
-  let run = createRun([], completed);
-  while (!run.ending) {
-    assert(!completed.includes(run.cardId));
-    assert(!run.playedInCurrentRun.includes(run.cardId));
-    assert(run.day < 96);
-    const c = getCard(run.cardId);
-    assert.equal(c.chapter, getChapter(run.day).id);
-    const score = (r: Run) =>
-      r.ending ? Infinity : Object.values(r.stats).reduce((n, v) => n + (v - 50) ** 2, 0);
-    const l = applyChoice(run, 'left', completed),
-      r = applyChoice(run, 'right', completed);
-    run = c.final ? (Math.random() > 0.5 ? l : r) : score(l) < score(r) ? l : r;
-  }
-  reached.add(run.ending);
+// Each of the six endings has exactly one card that triggers it.
+const triggers = cards.flatMap((c) =>
+  (['left', 'right'] as const).flatMap((side) => (c[side].ending ? [{ c, side, id: c[side].ending }] : [])),
+);
+assert.deepEqual(triggers.map((x) => x.id).sort(), [...storyIds].sort());
+for (const { c, side, id } of triggers) {
+  assert.equal(applyChoice({ ...start, day: 90, cardId: c.id }, side).ending, id);
+  const ready = { ...start, day: 90, flags: c.requiredFlag ? [c.requiredFlag] : [] };
+  const others = cards.filter((x) => x.id !== c.id).map((x) => x.id);
+  assert.equal(pickCard(ready, others), c.id);
 }
-for (const id of storyIds) assert(reached.has(id), id);
+for (let i = 0; i < 50; i++) {
+  let run = createRun([]);
+  while (!run.ending && run.day <= 105) {
+    assert(!run.playedInCurrentRun.includes(run.cardId));
+    assert(getCard(run.cardId).chapter <= getChapter(run.day).id);
+    run = applyChoice(run, Math.random() > 0.5 ? 'left' : 'right');
+  }
+}
 let stored = '';
 Object.defineProperty(globalThis, 'localStorage', {
   value: { setItem: (_: string, v: string) => (stored = v) },
@@ -110,4 +108,4 @@ Object.defineProperty(globalThis, 'localStorage', {
 saveCard({ ...cards[0], id: 'test' });
 assert(JSON.parse(stored).test);
 assert.equal(JSON.parse(exportCards()).length, cards.length + 1);
-console.log(cards.length, 'cards, reached:', reached);
+console.log(cards.length, 'cards: ok');

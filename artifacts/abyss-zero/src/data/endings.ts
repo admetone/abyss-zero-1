@@ -1,46 +1,46 @@
 import type { StatKey } from './cards';
 
-export type EndingId = StoryId | 'ocean' | `${StatKey}_${'low' | 'high'}`;
+export type EndingId = StoryId | 'ocean' | 'silence' | `${StatKey}_${'low' | 'high'}`;
 type Text = { ar: string; en: string };
 function story(en: string, ar: string, body: string, arabic: string) {
   return { title: { en, ar }, text: { en: body, ar: arabic } };
 }
 export const STORIES = {
-  dawn: story(
-    'First Dawn',
-    'الفجر الأول',
-    'Your broadcast brings a thousand domes to the surface.',
-    'تصعد ألف قبة إلى السطح بفضل بثك.',
+  ascension: story(
+    'Free Ascension',
+    'الصعود الحر',
+    'The fleet breaks through the missiles. For the first time, your people breathe open air.',
+    'يخترق الأسطول وابل الصواريخ. للمرة الأولى يتنفس شعبك هواء السماء.',
   ),
-  haven: story(
-    'Hidden Shore',
-    'الشاطئ الخفي',
-    'You erase the coordinates and build a refuge on the coast.',
-    'تمحو الإحداثيات وتبني ملجأ على الساحل.',
+  abyss_children: story(
+    'Children of the Abyss',
+    'أبناء الأعماق',
+    'The valves open and the light pours in. Humanity learns to live in the deep.',
+    'تنفتح الصمامات ويغمركم الضوء. يتعلم البشر الحياة في الأعماق.',
   ),
-  reef: story(
-    'Living City',
-    'المدينة الحية',
-    'Coral grows over the glass. The dome learns to breathe.',
-    'ينمو المرجان فوق الزجاج وتتعلم القبة التنفس.',
+  warden: story(
+    'The Eternal Warden',
+    'الحارس الأبدي',
+    'You become the voice of the dome. The doors open, and you keep watch forever.',
+    'تصبح صوت القبة. تنفتح الأبواب وتبقى أنت ساهراً إلى الأبد.',
   ),
-  mask: story(
-    'The Fourth',
-    'الرابع',
-    'The mask fits. Now four voices answer every pact.',
-    'يناسبك القناع. أربعة أصوات تجيب الآن عن كل ميثاق.',
+  timeless: story(
+    'Out of Time',
+    'خارج الزمن',
+    'The Three fold the sea around you. No one above will ever find this hour again.',
+    'يطوي الثلاثة البحر من حولكم. لن يعثر أحد في الأعلى على هذه اللحظة أبداً.',
   ),
-  free: story(
-    'Shattered Time',
-    'الزمن المحطم',
-    'Every overseer wakes at once. No one has to die again.',
-    'يستيقظ كل المشرفين معاً. لا حاجة للموت مجدداً.',
+  stars: story(
+    'Call of the Stars',
+    'نداء النجوم',
+    'A light answers from orbit. The way home leads past the surface, to the stars.',
+    'يأتيكم الجواب ضوءاً من المدار. طريق النجاة يتجاوز السطح نحو النجوم.',
   ),
-  loop: story(
-    'Day Zero',
-    'اليوم صفر',
-    'You become the voice that warned your first self.',
-    'تصبح الصوت الذي حذّر ذاتك الأولى.',
+  emperor: story(
+    'Emperor of the Abyss',
+    'إمبراطور الأعماق',
+    'The pulse silences the surface base. The world now waits for your command.',
+    'تُسكت النبضة قاعدة السطح. العالم كله ينتظر الآن أمرك.',
   ),
 };
 export type StoryId = keyof typeof STORIES;
@@ -48,6 +48,13 @@ export const storyIds = Object.keys(STORIES) as StoryId[];
 
 export const ENDINGS: Record<EndingId, { title: Text; text: Text }> = {
   ...STORIES,
+  silence: {
+    title: { ar: 'الصمت الطويل', en: 'The Long Silence' },
+    text: {
+      ar: 'لم يبقَ ما يُقال. خفتت القبة في صمت.',
+      en: 'There was nothing left to decide. The dome went quiet.',
+    },
+  },
   ocean: {
     title: { ar: 'السقوط في المحيط', en: 'Ocean Fall' },
     text: {

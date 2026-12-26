@@ -1,3 +1,4 @@
+import { STORIES } from '@/data/endings';
 import { Intervention } from './components/Inventory';
 import { useState } from 'react';
 import { motion, MotionConfig } from 'framer-motion';
@@ -26,6 +27,7 @@ function App() {
   const [settings, setSettings] = useState(false);
 
   const view: View = !inGame || !run ? 'menu' : run.ending ? 'over' : 'play';
+  const won = view === 'over' && !!run?.ending && run.ending in STORIES;
   const toMenu = () => {
     setSettings(false);
     setInGame(false);
@@ -34,11 +36,12 @@ function App() {
   return (
     <MotionConfig reducedMotion="user">
       <Sea
-        view={view}
+        view={won ? 'menu' : view}
         depth={run?.day ?? 0}
         chapter={run ? getChapter(run.day).id : 1}
         alarm={
-          view === 'over' || (view === 'play' && !!run && STAT_KEYS.some((k) => isCritical(run.stats[k])))
+          (view === 'over' && !won) ||
+          (view === 'play' && !!run && STAT_KEYS.some((k) => isCritical(run.stats[k])))
         }
       />
       <div className="column">
