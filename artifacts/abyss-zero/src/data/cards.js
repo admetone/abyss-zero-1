@@ -1806,5 +1806,209 @@ export const CARDS = [
       effects: { order: -10, resources: -15, sanity: 15 },
     },
   },
+  {
+    id: 's6_offerings',
+    character: 'noah',
+    chapter: 1,
+    text: {
+      ar: 'بعض السكان يتركون الطعام قرب بوابات الضغط كقرابين لكائنات الأعماق! هذا إهدار لمواردنا.',
+      en: 'Some residents are leaving food near the airlocks as offerings to deep creatures! This wastes resources.',
+    },
+    left: {
+      label: { ar: 'صادر القرابين ووزعها', en: 'Confiscate & redistribute' },
+      effects: { order: 10, resources: 15, sanity: -15 },
+    },
+    right: {
+      label: { ar: 'اتركهم، هذا يريح نفسياتهم', en: 'Leave them, it eases minds' },
+      effects: { resources: -15, sanity: 15 },
+    },
+  },
+  {
+    id: 's6_insomnia',
+    character: 'sara',
+    chapter: 1,
+    text: {
+      ar: 'انتشار الأرق والكوابيس بين المهندسين بسبب صوت ضغط المياه المستمر. أداؤهم يتراجع.',
+      en: 'Insomnia and nightmares are spreading among engineers due to constant water pressure noise. Performance is dropping.',
+    },
+    left: {
+      label: { ar: 'اصرف لهم منومات قوية', en: 'Prescribe strong sedatives' },
+      effects: { oxygen: -10, resources: -10, sanity: 15 },
+    },
+    right: {
+      label: { ar: 'أجبرهم على مواصلة العمل', en: 'Force them to keep working' },
+      effects: { oxygen: 10, sanity: -15 },
+    },
+  },
+  {
+    id: 's6_leak',
+    character: 'kael',
+    chapter: 1,
+    text: {
+      ar: 'تسرب بسيط للمياه المالحة في الممر السفلي. سده باللحام سيقطع الكهرباء عن السكن لساعات.',
+      en: 'Minor saltwater leak in the lower corridor. Welding it shut will cut residential power for hours.',
+    },
+    left: {
+      label: { ar: 'اقطع الكهرباء والحمه', en: 'Cut power and weld' },
+      effects: { oxygen: 10, order: -5, sanity: -10 },
+    },
+    right: {
+      label: { ar: 'ضع مضخات شفط مؤقتة', en: 'Place temporary pumps' },
+      effects: { oxygen: -15, resources: -10, sanity: 5 },
+    },
+  },
+  {
+    id: 's6_batteries',
+    character: 'silas',
+    chapter: 1,
+    text: {
+      ar: 'لدي صفقة سرية: أعطني تصريحاً لدخول المخزن الطبي، وسأوفر لك بطاريات طاقة عالية الجودة.',
+      en: "Secret deal: give me access to the medical vault, and I'll supply high-grade energy batteries.",
+    },
+    left: {
+      label: { ar: 'ارفض التعامل مع المهربين', en: 'Refuse to deal with smugglers' },
+      effects: { order: 10, resources: -5 },
+    },
+    right: {
+      label: { ar: 'وافق على الصفقة سراً', en: 'Accept the deal secretly' },
+      effects: { oxygen: 15, order: -15, resources: -10 },
+    },
+  },
+  {
+    id: 's6_container',
+    character: 'mira',
+    chapter: 1,
+    text: {
+      ar: 'عثرتُ على حاوية معدنية عالقة في الشعاب المرجانية خارج القبة. سحبها للداخل سيستهلك أكسجين بدلتين.',
+      en: "I found a metal container wedged in coral outside the dome. Hauling it in will drain two suits' oxygen.",
+    },
+    left: {
+      label: { ar: 'اسحبيها للداخل فوراً', en: 'Haul it inside now' },
+      effects: { oxygen: -15, resources: 20 },
+    },
+    right: {
+      label: { ar: 'اتركيها، الأكسجين أهم', en: 'Leave it, oxygen is vital' },
+      effects: { oxygen: 10, resources: -5 },
+    },
+  },
+  {
+    id: 's6_library',
+    character: 'mora',
+    chapter: 1,
+    text: {
+      ar: 'مجموعة من الشباب يريدون تأسيس مكتبة ورقية من الكتب التي أنقذناها قبل الكارثة.',
+      en: 'A group of youths wants to start a paper library from books saved before the collapse.',
+    },
+    left: {
+      label: { ar: 'خصص لهم قاعة مضاءة', en: 'Dedicate a lit hall' },
+      effects: { oxygen: -10, sanity: 20 },
+    },
+    right: {
+      label: { ar: 'استخدم الورق للتدفئة والوقود', en: 'Use paper for fuel/heating' },
+      effects: { oxygen: 10, sanity: -20 },
+    },
+  },
+  {
+    id: 's6_lubricant',
+    character: 'vance',
+    chapter: 1,
+    text: {
+      ar: 'محرك الغواصة الاستكشافية يحتاج لزيت تشحيم خاص لا يوجد إلا في مخازن المصانع.',
+      en: 'The exploration sub engine needs special lubricant found only in factory reserves.',
+    },
+    left: {
+      label: { ar: 'امنحه الزيت المطلوب', en: 'Grant the required oil' },
+      effects: { resources: -15, order: 10, sanity: 5 },
+    },
+    right: {
+      label: { ar: 'أوقف رحلات الغواصة مؤقتاً', en: 'Pause sub trips temporarily' },
+      effects: { resources: 10, sanity: -10 },
+    },
+  },
+  {
+    id: 's6_records',
+    character: 'elena',
+    chapter: 1,
+    text: {
+      ar: 'سجلات المواليد والوفيات متراكمة وتحتاج لأرشفة رقمية، لكن ذلك سيستهلك طاقة الحواسيب المركزية.',
+      en: 'Birth and death records are piling up and need digital archiving, which drains central computer power.',
+    },
+    left: {
+      label: { ar: 'أرشفها رقمياً الآن', en: 'Archive digitally now' },
+      effects: { oxygen: -10, order: 15 },
+    },
+    right: {
+      label: { ar: 'اكتبها يدوياً على الورق', en: 'Write manually on paper' },
+      effects: { resources: -10, sanity: -5 },
+    },
+  },
+  {
+    id: 's6_drills',
+    character: 'thorne',
+    chapter: 1,
+    text: {
+      ar: 'تدريبات الرماية بالذخيرة الحية للحرس تثير الذعر بين السكان وتستهلك مخزون المعادن.',
+      en: 'Live-ammo firing drills for guards panic residents and drain metal stocks.',
+    },
+    left: {
+      label: { ar: 'استمر بالتدريبات لرفع الجاهزية', en: 'Continue drills for readiness' },
+      effects: { order: 20, resources: -10, sanity: -15 },
+    },
+    right: {
+      label: { ar: 'أوقف التدريبات فوراً', en: 'Halt drills immediately' },
+      effects: { order: -15, resources: 10, sanity: 15 },
+    },
+  },
+  {
+    id: 's6_fishfarm',
+    character: 'aris',
+    chapter: 1,
+    text: {
+      ar: 'أستطيع تربية أسماك الأعماق العمياء في أحواض مغلقة لتوفير البروتين، لكنها تستهلك الأكسجين المذاب.',
+      en: 'I can farm blind deep-sea fish in closed tanks for protein, but they consume dissolved oxygen.',
+    },
+    left: {
+      label: { ar: 'ابدأ مزرعة الأسماك', en: 'Start the fish farm' },
+      effects: { oxygen: -15, resources: 20 },
+    },
+    right: {
+      label: { ar: 'اعتمد على الطحالب فقط', en: 'Rely on algae only' },
+      effects: { oxygen: 10, resources: -15 },
+    },
+  },
+  {
+    id: 's6_efficiency',
+    character: 'echo',
+    chapter: 1,
+    text: {
+      ar: 'تحليل الكفاءة: كبار السن فوق 70 عاماً يستهلكون 14% من الأكسجين دون إنتاجية. هل نقلل حصصهم؟',
+      en: 'Efficiency analysis: Residents over 70 consume 14% oxygen with zero output. Reduce their rations?',
+    },
+    left: {
+      label: { ar: 'ارفض، هم أهلنا!', en: 'Refuse, they are our elders!' },
+      effects: { oxygen: -10, resources: -10, sanity: 20 },
+    },
+    right: {
+      label: { ar: 'نفّذ توصية النظام', en: 'Execute system recommendation' },
+      effects: { oxygen: 15, resources: 15, sanity: -25 },
+    },
+  },
+  {
+    id: 's6_volcanic',
+    character: 'lyra',
+    chapter: 1,
+    text: {
+      ar: 'ارتفاع مفاجئ في حرارة مياه المحيط المحيطة بالقبة بسبب نشاط بركاني قريب.',
+      en: 'Sudden spike in surrounding ocean water temperature due to nearby volcanic activity.',
+    },
+    left: {
+      label: { ar: 'استغل الحرارة لتوليد الكهرباء', en: 'Harness heat for electricity' },
+      effects: { oxygen: 20, order: -5, sanity: -10 },
+    },
+    right: {
+      label: { ar: 'شغّل أنظمة التبريد القصوى', en: 'Run max cooling systems' },
+      effects: { oxygen: -15, resources: -10, sanity: 5 },
+    },
+  },
   ...events,
 ];
