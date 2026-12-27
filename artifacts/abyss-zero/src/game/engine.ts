@@ -30,6 +30,13 @@ function canGain(run: Run, item: NonNullable<Card['left']['item']>) {
   if (item === 'book') return !run.book;
   return run[item] === 'absent' || run[item] === 'USED';
 }
+/** Tools are only found after this day, by their own roll: 5%, one point less for each tool already held. */
+export const FIND_AFTER_DAY = 25;
+const isFind = (c: Card) => !!(c.left.item || c.right.item);
+export function findChance(run: Run) {
+  const held = [run.ring === 'ready', run.pact === 'ready' || run.pact === 'ACTIVE', run.vial === 'ready', run.book];
+  return (5 - held.filter(Boolean).length) / 100;
+}
 export const MYSTERY_TIERS = [
   { characters: ['noah', 'aris', 'silas', 'elena'], unlockDay: 75, chance: 0.07 },
   { characters: ['envoy', 'zero'], unlockDay: 95, chance: 0.06 },
@@ -76,10 +83,12 @@ export function pickCard(run: Run, completed: string[], random = Math.random) {
     const weighted = pool.flatMap((c) => (c.requiredFlag ? [c, c, c] : [c]));
     return weighted[Math.floor(random() * weighted.length)]?.id ?? '';
   };
+  const finds = day > FIND_AFTER_DAY ? eligible.filter(isFind) : [];
+  if (finds.length && random() >= 1 - findChance(run)) return sample(finds);
   // One roll, in percentage points. A rare event hosted by a mystery character
   // spends both budgets, never a second chance outside that character's tier.
   const groups = [...MYSTERY_TIERS, undefined].map((t) => {
-    const members = eligible.filter((c) => tierOf(c) === t);
+    const members = eligible.filter((c) => tierOf(c) === t && !isFind(c));
     const events = members.filter(special),
       regular = members.filter((c) => !special(c));
     const size = t ? (members.length ? Math.round(t.chance * 100) : 0) : 100;
@@ -147,7 +156,8 @@ export function createRun(
       ending: null,
       ring: lostRing ? 'consumed' : prior.ring,
       pact: prior.pact,
-      book: prior.book,
+      // An opened Grimoire stays open until the run ends, and is lost with it.
+      book: prior.book && !prior.reading,
       vial: prior.vial,
       reading: false,
     },
@@ -215,7 +225,6 @@ export function applyChoice(run: Run, side: Side, completed: string[] = []): Run
   const next: Run = {
     ...run,
     notice: undefined,
-    reading: false,
     stats: { ...run.stats },
     day: run.day + 1,
     playedInCurrentRun: [...run.playedInCurrentRun, card.id],

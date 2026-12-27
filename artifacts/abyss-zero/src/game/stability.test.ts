@@ -19,7 +19,7 @@ import { reserveCards } from '../data/reserve';
 import { persist, load, restart, fresh, migrate } from './save';
 
 const numbered = CARDS.filter(
-  (c) => c.id !== 'c1_01_log' && !c.id.startsWith('riddle_') && c.id !== 'sara_abyssal_blood',
+  (c) => c.id !== 'c1_01_log' && !c.id.startsWith('riddle_') && c.id !== 'sara_abyssal_blood' && !c.id.startsWith('find_'),
 );
 assert.equal(numbered.length, 200);
 const distribution = [0, 0, 0, 0];
@@ -37,12 +37,25 @@ assert.deepEqual(distribution, [20, 140, 30, 10]);
 assert.deepEqual(loadCards(), CARDS);
 const start = createRun([]);
 const vialId = 'sara_abyssal_blood';
-for (const day of [20, 21]) {
-  let offers = 0;
-  for (let i = 0; i < 100; i++)
-    if (pickCard({ ...start, day }, [], () => (i + 0.5) / 100) === vialId) offers++;
-  assert.equal(offers, day === 20 ? 0 : 10);
-}
+// Tool discoveries: none up to day 25, then 5%, one point less per tool held.
+const finds = (run: Run) => {
+  let n = 0;
+  for (let i = 0; i < 100; i++) {
+    const card = getCard(pickCard(run, [], () => (i + 0.5) / 100));
+    if (card.left.item || card.right.item) n++;
+  }
+  return n;
+};
+for (const day of [1, 21, 25]) assert.equal(finds({ ...start, day }), 0);
+for (const day of [26, 80, 120]) assert.equal(finds({ ...start, day }), 5);
+assert.equal(finds({ ...start, day: 30, book: true }), 4);
+assert.equal(finds({ ...start, day: 30, book: true, ring: 'ready' }), 3);
+assert.equal(finds({ ...start, day: 30, book: true, ring: 'ready', pact: 'ready', vial: 'ready' }), 0);
+// An opened Grimoire stays open and is lost with the run; an unopened one is kept.
+const opened: Run = { ...start, book: true, reading: true };
+assert(applyChoice(opened, 'left').reading);
+assert.equal(createRun([], [], false, opened).book, false);
+assert(createRun([], [], false, { ...opened, reading: false }).book);
 assert.equal(applyChoice({ ...start, cardId: vialId }, 'right').vial, 'ready');
 assert.equal(applyChoice({ ...start, cardId: vialId }, 'left').vial, 'absent');
 const protectedRun: Run = { ...start, vial: 'ready' };

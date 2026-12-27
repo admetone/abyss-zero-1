@@ -20,7 +20,7 @@ import {
 } from './engine';
 import { objectiveProgress, objectives } from '../data/objectives';
 const cards = loadCards();
-assert.equal(cards.length, 206);
+assert.equal(cards.length, 218);
 assert.equal(new Set(cards.map((x) => x.id)).size, cards.length);
 assert.equal(new Set(cards.map((x) => x.character)).size, 15);
 for (const c of cards) {
@@ -54,9 +54,12 @@ for (const day of [2, 21, 29, 30, 40, 41, 74, 75, 85, 86, 94, 95, 130, 131, 135,
     MYSTERY_TIERS.map((t) => picks.filter((c) => t.characters.includes(c.character)).length),
     [day >= 75 ? 7 : 0, day >= 95 ? 6 : 0],
   );
+  // Tool discoveries have their own 5% roll, outside the story-event budget.
+  const isFind = (c: (typeof picks)[number]) => !!(c.left.item || c.right.item);
+  assert.equal(picks.filter(isFind).length, day > 25 ? 5 : 0);
   assert.equal(
-    picks.filter((c) => c.isOneTimeStory || c.id.startsWith('riddle_') || c.left.item || c.right.item).length,
-    day >= 21 ? 10 : 0,
+    picks.filter((c) => !isFind(c) && (c.isOneTimeStory || c.id.startsWith('riddle_'))).length,
+    day >= 30 ? 10 : 0,
   );
 }
 for (const [i, day] of [95, 75, 95, 131].entries()) {

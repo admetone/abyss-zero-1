@@ -3611,3 +3611,29 @@ export const CARDS = [
     },
   },
 ];
+
+// Tool discoveries: offered by the engine's own roll after day 25.
+CARDS.push(
+  ...[
+    ["find_ring_1","echo","ring","التقطت مجسّاتي خاتماً يلمع في حطام قريب من القبة.. إنه خاتم ساحرة البحر. هل نحضره؟","My sensors picked up a glowing ring in a wreck near the dome.. the Sea Witch's Ring. Shall we retrieve it?"],
+    ["find_ring_2","kael","ring","أثناء فحص الزجاج وجدت خاتماً عالقاً في شبكة التصريف. يقولون إنه خاتم ساحرة البحر. أتحتفظ به؟","While inspecting the glass I found a ring caught in a drain grate. They say it is the Sea Witch's. Will you keep it?"],
+    ["find_ring_3","mora","ring","امرأة عجوز في المأوى تركت لك خاتم ساحرة البحر، وتقول إنه يحمي من الغرق. هل تقبله؟","An old woman in the shelter left you the Sea Witch's Ring. She says it guards against drowning. Do you accept it?"],
+    ["find_book_1","echo","book","عثرت في أرشيف مغمور على كتاب بجلد أسود.. كتاب العرافة الأسود. هل أرسله إليك؟","I located a black leather book in a flooded archive.. The Black Grimoire. Shall I send it to you?"],
+    ["find_book_2","lyra","book","وجدت خلف جدار المفاعل كتاباً أسود لم يمسّه الماء. صفحاته تتنبأ بالعواقب. أتريده؟","Behind the reactor wall I found a black book untouched by water. Its pages foretell consequences. Do you want it?"],
+    ["find_book_3","marcus","book","صادرنا من أحد المهربين كتاب العرافة الأسود. هل تحتفظ به أنت؟","We seized the Black Grimoire from a smuggler. Will you keep it yourself?"],
+    ["find_pact_1","marcus","pact","ترك رجل مقنّع عند البوابة وثيقة مختومة باسمك: ميثاق الثلاثة الغامضين. هل تأخذه؟","A masked man left a sealed document for you at the gate: the Pact of the Three. Will you take it?"],
+    ["find_pact_2","mora","pact","وجدت تحت مذبح قديم ميثاق الثلاثة الغامضين. حبره ما زال رطباً.. هل تحتفظ به؟","Under an old altar I found the Pact of the Three. Its ink is still wet.. will you keep it?"],
+    ["find_pact_3","kael","pact","كبسولة ضغط صعدت من الأعماق وبداخلها ميثاق يحمل ثلاثة أختام. هل تقبله؟","A pressure capsule rose from the deep holding a pact with three seals. Do you accept it?"],
+    ["find_vial_1","echo","vial","وجدنا قارورة.. إنها قارورة دم الأعماق، محفوظة في مختبر مهجور. هل نحتفظ بها؟","We found a vial.. the Vial of Abyssal Blood, preserved in an abandoned lab. Shall we keep it?"],
+    ["find_vial_2","sara","vial","وجدت في مخزن العيادة قارورة دم الأعماق. قد تنقذ القبة يوماً. أتأخذها؟","I found a Vial of Abyssal Blood in the clinic stores. It may save the dome one day. Will you take it?"],
+    ["find_vial_3","lyra","vial","عثر فريقي على قارورة تنبض بضوء أحمر قرب أنابيب التبريد: دم الأعماق. هل تريدها؟","My team found a vial pulsing red near the coolant pipes: Abyssal Blood. Do you want it?"],
+  ].map(([id, character, item, ar, en]) => ({
+    id,
+    character,
+    chapter: 1,
+    minDay: 26,
+    text: { ar, en },
+    left: { label: { ar: 'اتركه', en: 'Leave it' }, effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 } },
+    right: { label: { ar: 'خذه', en: 'Take it' }, effects: { oxygen: 0, order: 0, resources: 0, sanity: 0 }, item },
+  })),
+);

@@ -9,29 +9,29 @@ export function inventory(ar: boolean) {
       Icon: Gem,
       title: ar ? 'خاتم ساحرة البحر' : 'Sea Witch’s Ring',
       desc: ar
-        ? 'قد يعرضه سيلاس أو ميرا. ينقذك مرة من الغرق أو نفاد الأكسجين ويعيد المؤشرات المنهارة إلى 50٪.'
-        : 'Silas or Mira may offer it. Once, it saves you from a fall or zero oxygen and restores collapsed levels to 50%.',
+        ? 'قد يُعثر عليه بعد اليوم ٢٥. ينقذك مرة من الغرق أو نفاد الأكسجين ويعيد المؤشرات المنهارة إلى 50٪.'
+        : 'It may be found after day 25. Once, it saves you from a fall or zero oxygen and restores collapsed levels to 50%.',
     },
     pact: {
       Icon: Handshake,
       title: ar ? 'ميثاق الثلاثة الغامضين' : 'Pact of the Three',
       desc: ar
-        ? 'يأخذ المبعوث مواطناً وتخسر 25 نقطة معنويات فوراً. يعيد الميثاق الأمن إلى 50٪ عند انهياره أو طغيانه مرة واحدة.'
-        : 'The Envoy takes a citizen. Lose 25 morale immediately. Once, the Three restore order to 50% at either extreme.',
+        ? 'قد يُعثر عليه بعد اليوم ٢٥. عند تفعيله يأخذ المبعوث مواطناً وتخسر 25 نقطة معنويات فوراً. يعيد الميثاق الأمن إلى 50٪ عند انهياره أو طغيانه مرة واحدة.'
+        : 'It may be found after day 25. When activated, the Envoy takes a citizen. Lose 25 morale immediately. Once, the Three restore order to 50% at either extreme.',
     },
     vial: {
       Icon: FlaskRound,
       title: ar ? 'قارورة دم الأعماق' : 'Vial of Abyssal Blood',
       desc: ar
-        ? 'بعد اليوم العشرين قد تعرضها سارة. إذا بلغ أي مؤشر ٠٪ أو ١٠٠٪ ولم ينقذك الخاتم أو الميثاق، تعيده القارورة تلقائياً إلى ٥٠٪. تُستهلك مرة واحدة.'
-        : 'Sara may offer it after day 20. If the Ring or Pact cannot save you, the Vial automatically restores any bar at 0% or 100% to 50%. One use only.',
+        ? 'قد يُعثر عليها بعد اليوم ٢٥. إذا بلغ أي مؤشر ٠٪ أو ١٠٠٪ ولم ينقذك الخاتم أو الميثاق، تعيده القارورة تلقائياً إلى ٥٠٪. تُستهلك مرة واحدة.'
+        : 'It may be found after day 25. If the Ring or Pact cannot save you, the Vial automatically restores any bar at 0% or 100% to 50%. One use only.',
     },
     book: {
       Icon: BookOpen,
       title: ar ? 'كتاب العرافة الأسود' : 'The Black Grimoire',
       desc: ar
-        ? 'تملكه إيلينا. فعّله لعرض اتجاه التأثير وقوته أثناء السحب لهذه البطاقة.'
-        : 'Elena guards this book. Toggle it to see direction and strength while dragging this card.',
+        ? 'قد يُعثر عليه بعد اليوم ٢٥. عند تفعيله يعرض اتجاه التأثير وقوته أثناء السحب، ولا يمكن إيقافه، ويضيع بانتهاء الدورة.'
+        : 'It may be found after day 25. Once opened, it shows direction and strength while you drag, cannot be closed, and is lost when the run ends.',
     },
   };
 }
@@ -64,7 +64,7 @@ export function Inventory({ game: g, onOpen }: { game: Game; onOpen: (b: boolean
             aria-label={title + ' ' + status[state]}
             data-state={state}
             onClick={() => {
-              if (k === 'book' && r.book) g.updateRun({ reading: !r.reading });
+              if (k === 'book' && r.book && !r.reading) g.updateRun({ reading: true });
               else open(k);
             }}
           >
@@ -89,11 +89,6 @@ export function Inventory({ game: g, onOpen }: { game: Game; onOpen: (b: boolean
           testId="artifact"
         >
           <p>{items[selected].desc}</p>
-          {selected === 'pact' && r.pact === 'absent' && (
-            <button className="btn btn-ghost mt-4" onClick={() => g.updateRun({ pact: 'ready' })}>
-              {ar ? 'مشاهدة إعلان (محاكاة)' : 'Watch Ad (simulated)'}
-            </button>
-          )}
           {selected === 'pact' && r.pact === 'ready' && !canActivate(r) && (
             <p role="status" className="mt-4">
               {ar

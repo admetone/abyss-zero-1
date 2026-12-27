@@ -76,7 +76,7 @@ export function useGame() {
       const run = resolve({ ...prior, ...patch });
       commit(
         !run.ending && patch.day !== undefined && patch.day !== prior.day
-          ? draw({ ...run, reading: false }, save.completed)
+          ? draw(run, save.completed)
           : run,
       );
     },
