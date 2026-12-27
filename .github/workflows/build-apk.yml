@@ -51,9 +51,12 @@ jobs:
           mkdir -p cap_app
           cd cap_app
           npm init -y
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/assets
           npx cap init "Abyss Zero" "com.abysszero.offline" --web-dir ../www
           npx cap add android
+          mkdir -p assets
+          cp ../assets/logo.png assets/logo.png
+          npx capacitor-assets generate --android
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
@@ -63,3 +66,4 @@ jobs:
         with:
           name: Abyss-Zero-Offline-APK
           path: cap_app/android/app/build/outputs/apk/debug/app-debug.apk
+          
