@@ -1,6 +1,6 @@
 import { STORIES } from '@/data/endings';
 import { Intervention } from './components/Inventory';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, MotionConfig } from 'framer-motion';
 import { Settings } from 'lucide-react';
 import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
@@ -20,12 +20,36 @@ import { GameOverScreen } from '@/screens/GameOverScreen';
 import { GameScreen } from '@/screens/GameScreen';
 import { MenuScreen } from '@/screens/MenuScreen';
 import { IntroScreen } from '@/screens/IntroScreen';
+import { SplashScreen } from '@/screens/SplashScreen';
 
 function App() {
   const game = useGame();
   const { run, runNumber, t } = game;
   const [inGame, setInGame] = useState(false);
   const [settings, setSettings] = useState(false);
+  const [showSplash, setShowSplash] = useState(() => {
+    try {
+      return sessionStorage.getItem('abyss-zero-intro-splash-shown') !== '1';
+    } catch {
+      return true;
+    }
+  });
+  const [splashFading, setSplashFading] = useState(false);
+
+  useEffect(() => {
+    if (!showSplash) return;
+    try {
+      sessionStorage.setItem('abyss-zero-intro-splash-shown', '1');
+    } catch {
+      // The splash still runs for this mount if session storage is unavailable.
+    }
+    const fade = window.setTimeout(() => setSplashFading(true), 4300);
+    const finish = window.setTimeout(() => setShowSplash(false), 5000);
+    return () => {
+      window.clearTimeout(fade);
+      window.clearTimeout(finish);
+    };
+  }, [showSplash]);
 
   const view: View = !inGame || !run ? 'menu' : run.ending ? 'over' : 'play';
   const intro = view === 'play' && game.showIntro && run?.day === 1;
@@ -91,6 +115,7 @@ function App() {
           toMenu();
         }}
       />
+      {showSplash && <SplashScreen title={t('title')} fading={splashFading} />}
     </MotionConfig>
   );
 }

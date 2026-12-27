@@ -1,5 +1,5 @@
 // Offline support: pages are network-first, hashed assets are cache-first.
-const CACHE = 'abyss-zero-v3';
+const CACHE = 'abyss-zero-v4';
 const scope = self.registration.scope;
 
 self.addEventListener('install', (event) => {
@@ -18,7 +18,11 @@ self.addEventListener('install', (event) => {
           .map((id) => cache.add(new URL('characters/' + id + '.png', scope).href)),
       );
       await cache.addAll(
-        ['images/station-abyss.jpg', 'images/station-lost.jpg'].map((p) => new URL(p, scope).href),
+        [
+          'images/station-abyss.jpg',
+          'images/station-lost.jpg',
+          'images/intro-splash.png',
+        ].map((p) => new URL(p, scope).href),
       );
       await cache.add(new URL('sounds/card-swipe.mp3', scope).href);
       await cache.add(new URL('sounds/game-over.mp3', scope).href);
