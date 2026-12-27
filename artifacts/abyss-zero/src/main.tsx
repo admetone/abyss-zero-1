@@ -4,9 +4,10 @@ import App from './App';
 import { ErrorBoundary } from '@/components/error-boundary';
 
 import './index.css';
-import { preloadSwipeSound } from './game/audio';
+import { preloadGameOverSound, preloadSwipeSound } from './game/audio';
 
 void preloadSwipeSound();
+void preloadGameOverSound();
 
 createRoot(document.getElementById('root')!, {
   // Keeps caught errors off reportError(), which would raise the dev overlay.

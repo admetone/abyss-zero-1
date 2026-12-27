@@ -21,6 +21,7 @@ self.addEventListener('install', (event) => {
         ['images/station-abyss.jpg', 'images/station-lost.jpg'].map((p) => new URL(p, scope).href),
       );
       await cache.add(new URL('sounds/card-swipe.mp3', scope).href);
+      await cache.add(new URL('sounds/game-over.mp3', scope).href);
       // Fonts are referenced from the stylesheet rather than the page.
       for (const css of assets.filter((a) => a.endsWith('.css'))) {
         const text = await (await cache.match(css)).text();

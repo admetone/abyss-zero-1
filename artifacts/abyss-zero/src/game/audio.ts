@@ -2,6 +2,8 @@ let ctx: AudioContext | null = null;
 
 let swipeBuffer: AudioBuffer | undefined;
 let swipeLoad: Promise<void> | undefined;
+let gameOverBuffer: AudioBuffer | undefined;
+let gameOverLoad: Promise<void> | undefined;
 
 /** Fetch and decode the swipe once so each swipe can start without waiting. */
 export function preloadSwipeSound() {
@@ -22,6 +24,27 @@ export function preloadSwipeSound() {
       // Keep the generated whoosh as a fallback if the asset is unavailable.
     });
   return swipeLoad;
+}
+
+/** Fetch and decode the short death cue before it is needed during a run. */
+export function preloadGameOverSound() {
+  if (gameOverLoad) return gameOverLoad;
+  gameOverLoad = fetch(`${import.meta.env.BASE_URL}sounds/game-over.mp3`)
+    .then((response) => {
+      if (!response.ok) throw new Error('Game-over sound could not be loaded');
+      return response.arrayBuffer();
+    })
+    .then((data) => {
+      ctx ??= new AudioContext();
+      return ctx.decodeAudioData(data);
+    })
+    .then((buffer) => {
+      gameOverBuffer = buffer;
+    })
+    .catch(() => {
+      // Keep the generated death cue as a fallback if the asset is unavailable.
+    });
+  return gameOverLoad;
 }
 
 let noise: AudioBuffer | undefined;
@@ -95,9 +118,32 @@ export function playSound(name: Sound) {
       }
       return;
     }
+    if (name === 'gameover') {
+      if (gameOverBuffer) {
+        const source = ctx.createBufferSource();
+        const gain = ctx.createGain();
+        source.buffer = gameOverBuffer;
+        gain.gain.value = 0.75;
+        source.connect(gain).connect(ctx.destination);
+        source.start(0, 0, Math.min(gameOverBuffer.duration, 2));
+      } else {
+        void preloadGameOverSound();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(180, now);
+        osc.frequency.exponentialRampToValueAtTime(40, now + 1.4);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 1.4);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 1.4);
+      }
+      return;
+    }
     const [from, to, duration, type] = {
       click: [660, 440, 0.07, 'triangle'],
-      gameover: [180, 40, 1.4, 'sawtooth'],
       victory: [330, 990, 1.3, 'triangle'],
     }[name] as [number, number, number, OscillatorType];
     const now = ctx.currentTime;
