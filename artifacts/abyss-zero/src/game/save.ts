@@ -1,7 +1,7 @@
 import { ENDINGS, STORIES, type EndingId } from '@/data/endings';
 import type { Lang } from '@/data/translations';
 import { versionedStore } from '@/services/storage';
-import { unlocked, clampStats, createRun, draw, emptyItems, getCard, keptFlags, type Run } from './engine';
+import { unlocked, clampStats, createRun, draw, emptyItems, getCard, keptFlags, heldTools, type Run } from './engine';
 
 export interface Save {
   lang: Lang;
@@ -13,7 +13,6 @@ export interface Save {
   best: number;
   isNewBest: boolean;
   endings: EndingId[];
-  lostRing: boolean;
   legacyFlags: string[];
   completed: string[];
   met: string[];
@@ -30,7 +29,6 @@ export const fresh = (): Save => ({
   best: 0,
   isNewBest: false,
   endings: [],
-  lostRing: false,
   legacyFlags: [],
   completed: [],
   met: ['echo'],
@@ -71,7 +69,6 @@ export function migrate(data: Partial<Save>): Save {
   save.lang = data.lang === 'en' ? 'en' : 'ar';
   save.sound = data.sound !== false;
   save.showIntro = data.showIntro !== false;
-  save.lostRing = data.lostRing === true;
   save.isNewBest = data.isNewBest === true;
   for (const key of ['runNumber', 'deaths', 'swipes', 'best'] as const) save[key] = count(data[key]);
   save.completed = list(data.completed);
@@ -89,16 +86,17 @@ export function migrate(data: Partial<Save>): Save {
     stats: clampStats(old.stats ?? {}),
     flags: list([...list(old.flags), ...save.legacyFlags]),
     playedInCurrentRun: played,
+    finds: count(old.finds),
     cardId: typeof old.cardId === 'string' ? old.cardId : '',
     ending,
-    ring: save.lostRing || old.ring === 'consumed' ? 'consumed' : old.ring === 'ready' ? 'ready' : 'absent',
+    ring: ['ready', 'consumed'].includes(old.ring) ? old.ring : 'absent',
     pact: ['ready', 'ACTIVE', 'USED'].includes(old.pact) ? old.pact : 'absent',
     book: old.book === true,
-    reading: old.book === true && old.reading === true,
+    reading: old.book === true,
     vial: ['ready', 'used'].includes(old.vial) ? old.vial : 'absent',
     notice: old.notice && ['pact', 'ring', 'activated', 'vial'].includes(old.notice) ? old.notice : undefined,
   };
-  save.lostRing = run.ring === 'consumed';
+  if (old.finds === undefined) run.finds = heldTools(run);
   save.best = Math.max(save.best, run.day - 1);
   if (old.seen) {
     save.swipes = Math.max(save.swipes, played.length);
@@ -118,7 +116,7 @@ export function migrate(data: Partial<Save>): Save {
 export function restart(save: Save) {
   return {
     ...save,
-    run: createRun(save.legacyFlags, save.completed, save.lostRing, save.run ?? emptyItems()),
+    run: createRun(save.legacyFlags, save.completed, save.run ?? emptyItems()),
     runNumber: save.runNumber + 1,
     isNewBest: false,
   };

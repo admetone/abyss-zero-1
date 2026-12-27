@@ -30,8 +30,8 @@ export function inventory(ar: boolean) {
       Icon: BookOpen,
       title: ar ? 'كتاب العرافة الأسود' : 'The Black Grimoire',
       desc: ar
-        ? 'قد يُعثر عليه بعد اليوم ٢٥. عند تفعيله يعرض اتجاه التأثير وقوته أثناء السحب، ولا يمكن إيقافه، ويضيع بانتهاء الدورة.'
-        : 'It may be found after day 25. Once opened, it shows direction and strength while you drag, cannot be closed, and is lost when the run ends.',
+        ? 'قد يُعثر عليه بعد اليوم ٢٥. يتفعل فور حصولك عليه ويعرض اتجاه التأثير وقوته أثناء السحب، ولا يمكن إيقافه، ويضيع بانتهاء الدورة.'
+        : 'It may be found after day 25. It opens as soon as you get it, shows direction and strength while you drag, cannot be closed, and is lost when the run ends.',
     },
   };
 }
@@ -64,8 +64,7 @@ export function Inventory({ game: g, onOpen }: { game: Game; onOpen: (b: boolean
             aria-label={title + ' ' + status[state]}
             data-state={state}
             onClick={() => {
-              if (k === 'book' && r.book && !r.reading) g.updateRun({ reading: true });
-              else open(k);
+              open(k);
             }}
           >
             <Icon size={18} />
@@ -126,8 +125,8 @@ export function Intervention({ game: g }: { game: Game }) {
         <p>
           {n === 'vial'
             ? ar
-              ? 'تتحطّم القارورة… وتعود نبضاتك من الأعماق. عادت المؤشرات الحرجة إلى ٥٠٪. لن تتكرر هذه الفرصة.'
-              : 'The glass shatters. A second heartbeat answers from the depths. Your critical levels return to 50%. The Vial is gone forever.'
+              ? 'تتحطّم القارورة… وتعود نبضاتك من الأعماق. عادت المؤشرات الحرجة إلى ٥٠٪. لن تجد قارورة أخرى في هذه الدورة.'
+              : 'The glass shatters. A second heartbeat answers from the depths. Your critical levels return to 50%. You will find no other Vial this run.'
             : n === 'ring'
               ? ar
                 ? 'عفت عنك مخلوقات الأعماق وأعادتك للقبة. عادت المؤشرات المنهارة إلى 50٪ وابتلع البحر خاتمك.'

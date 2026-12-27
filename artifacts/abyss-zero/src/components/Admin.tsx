@@ -163,7 +163,7 @@ function Tests({ game: g, onReset }: { game: Game; onReset: () => void }) {
             key={k}
             className="btn btn-ghost"
             onClick={() =>
-              g.testRun(k === 'book' ? { book: !has, reading: false } : { [k]: has ? 'absent' : 'ready' })
+              g.testRun(k === 'book' ? { book: !has, reading: !has } : { [k]: has ? 'absent' : 'ready' })
             }
           >
             {has ? '−' : '+'} {inventory(ar)[k].title}

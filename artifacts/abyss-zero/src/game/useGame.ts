@@ -46,7 +46,6 @@ export function useGame() {
       ...s,
       run,
       runNumber: s.runNumber + Number(!s.run || !!s.run.ending),
-      lostRing: run.ring === 'consumed',
       deaths: s.deaths + Number(death),
       swipes: s.swipes + Number(swiped),
       met: card ? [...new Set([...s.met, card.character])] : s.met,

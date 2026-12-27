@@ -115,7 +115,7 @@ assert(!ring.ending);
 assert.deepEqual(ring.stats, applyChoice({ ...start, cardId: 's3_airlock' }, 'right').stats);
 assert.equal(applyChoice({ ...start, cardId: 's3_airlock' }, 'right').ending, 'ocean');
 assert.equal(resolve({ ...start, stats: { ...start.stats, oxygen: 0 }, ring: 'ready' }).ring, 'consumed');
-assert.equal(createRun([], [], true).ring, 'consumed');
+assert.equal(createRun([], [], { ...start, ring: 'consumed' }).ring, 'absent');
 assert.equal(start.cardId, 's3_welcome');
 assert.notEqual(createRun([], ['s3_welcome']).cardId, 's3_welcome');
 const log = applyChoice(start, 'right');

@@ -37,7 +37,7 @@ assert.deepEqual(distribution, [20, 140, 30, 10]);
 assert.deepEqual(loadCards(), CARDS);
 const start = createRun([]);
 const vialId = 'sara_abyssal_blood';
-// Tool discoveries: none up to day 25, then 5%, one point less per tool held.
+// Tool discoveries: none up to day 25, then 5%, one point less per tool obtained, never under 2%.
 const finds = (run: Run) => {
   let n = 0;
   for (let i = 0; i < 100; i++) {
@@ -48,14 +48,28 @@ const finds = (run: Run) => {
 };
 for (const day of [1, 21, 25]) assert.equal(finds({ ...start, day }), 0);
 for (const day of [26, 80, 120]) assert.equal(finds({ ...start, day }), 5);
-assert.equal(finds({ ...start, day: 30, book: true }), 4);
-assert.equal(finds({ ...start, day: 30, book: true, ring: 'ready' }), 3);
-assert.equal(finds({ ...start, day: 30, book: true, ring: 'ready', pact: 'ready', vial: 'ready' }), 0);
-// An opened Grimoire stays open and is lost with the run; an unopened one is kept.
-const opened: Run = { ...start, book: true, reading: true };
+for (const [count, chance] of [
+  [1, 4],
+  [2, 3],
+  [3, 2],
+  [9, 2],
+])
+  assert.equal(finds({ ...start, day: 30, finds: count }), chance);
+// The Grimoire opens on pickup, stays open, and ends with the run.
+const opened = applyChoice({ ...start, cardId: 'find_book_1' }, 'right');
+assert(opened.book && opened.reading && opened.finds === 1);
 assert(applyChoice(opened, 'left').reading);
-assert.equal(createRun([], [], false, opened).book, false);
-assert(createRun([], [], false, { ...opened, reading: false }).book);
+assert.equal(createRun([], [], opened).book, false);
+// Spending a tool does not raise the chance, and it cannot be found again until the next run.
+const spent = resolve({ ...start, vial: 'ready', finds: 1, stats: { ...start.stats, order: 100 } });
+assert.equal(spent.finds, 1);
+assert.equal(applyChoice({ ...spent, cardId: 'find_vial_1' }, 'right').vial, 'used');
+assert.equal(createRun([], [], spent).vial, 'absent');
+// Unused tools survive a death they could not prevent.
+const died = resolve({ ...start, ring: 'ready', pact: 'ready', stats: { ...start.stats, order: 100 } });
+assert(died.ending);
+const next = createRun([], [], died);
+assert.deepEqual([next.ring, next.pact, next.finds], ['ready', 'ready', 2]);
 assert.equal(applyChoice({ ...start, cardId: vialId }, 'right').vial, 'ready');
 assert.equal(applyChoice({ ...start, cardId: vialId }, 'left').vial, 'absent');
 const protectedRun: Run = { ...start, vial: 'ready' };
@@ -206,8 +220,8 @@ for (const vial of ['ready', 'used'] as const) {
   assert.deepEqual(after.run?.playedInCurrentRun, []);
   assert.equal(after.run?.pact, 'ACTIVE');
   assert.equal(after.run?.ring, 'ready');
-  assert(after.run?.book);
-  assert.equal(after.run.vial, vial);
+  assert.equal(after.run?.book, false);
+  assert.equal(after.run.vial, vial === 'ready' ? 'ready' : 'absent');
   assert(after.legacyFlags.includes('read_death_log'));
   for (const k of ['best', 'deaths', 'met', 'endings', 'completed', 'legacyFlags'] as const)
     assert.deepEqual(after[k], save[k]);

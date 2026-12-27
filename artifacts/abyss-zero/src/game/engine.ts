@@ -18,6 +18,8 @@ export interface Run extends ReturnType<typeof emptyItems> {
   stats: Stats;
   flags: string[];
   playedInCurrentRun: string[];
+  /** Tools obtained this run, counting those carried into it. Spending one never lowers it. */
+  finds: number;
   cardId: string;
   ending: EndingId | null;
   notice?: 'ring' | 'pact' | 'activated' | 'vial';
@@ -25,18 +27,22 @@ export interface Run extends ReturnType<typeof emptyItems> {
 export const getCard = (id: string): Card => lookupCard(id) ?? reserveById.get(id)!;
 export const getChapter = (day: number) =>
   [...CHAPTERS].reverse().find((c) => day >= c.minDay) ?? CHAPTERS[0];
-/** A spent pact can be offered again; a lost ring cannot. */
+/** A spent pact can be offered again; a spent ring or vial waits for the next run. */
 function canGain(run: Run, item: NonNullable<Card['left']['item']>) {
   if (item === 'book') return !run.book;
   return run[item] === 'absent' || run[item] === 'USED';
 }
-/** Tools are only found after this day, by their own roll: 5%, one point less for each tool already held. */
+/** Tools are only found after this day, by their own roll: 5%, one point less per tool obtained, never under 2%. */
 export const FIND_AFTER_DAY = 25;
 const isFind = (c: Card) => !!(c.left.item || c.right.item);
-export function findChance(run: Run) {
-  const held = [run.ring === 'ready', run.pact === 'ready' || run.pact === 'ACTIVE', run.vial === 'ready', run.book];
-  return (5 - held.filter(Boolean).length) / 100;
-}
+export const findChance = (run: Run) => Math.max(2, 5 - run.finds) / 100;
+export const heldTools = (items: ReturnType<typeof emptyItems>) =>
+  [
+    items.ring === 'ready',
+    items.pact === 'ready' || items.pact === 'ACTIVE',
+    items.vial === 'ready',
+    items.book,
+  ].filter(Boolean).length;
 export const MYSTERY_TIERS = [
   { characters: ['noah', 'aris', 'silas', 'elena'], unlockDay: 75, chance: 0.07 },
   { characters: ['envoy', 'zero'], unlockDay: 95, chance: 0.06 },
@@ -143,9 +149,15 @@ export function draw(run: Run, completed: string[]): Run {
 export function createRun(
   legacyFlags: string[],
   completed: string[] = [],
-  lostRing = false,
   prior = emptyItems(),
 ): Run {
+  // Only spent tools are lost between runs, except the Grimoire, which always ends with its run.
+  const carried = {
+    ...emptyItems(),
+    ring: prior.ring === 'ready' ? prior.ring : ('absent' as const),
+    pact: prior.pact === 'ready' || prior.pact === 'ACTIVE' ? prior.pact : ('absent' as const),
+    vial: prior.vial === 'ready' ? prior.vial : ('absent' as const),
+  };
   return draw(
     {
       day: 1,
@@ -154,12 +166,8 @@ export function createRun(
       playedInCurrentRun: [],
       cardId: '',
       ending: null,
-      ring: lostRing ? 'consumed' : prior.ring,
-      pact: prior.pact,
-      // An opened Grimoire stays open until the run ends, and is lost with it.
-      book: prior.book && !prior.reading,
-      vial: prior.vial,
-      reading: false,
+      ...carried,
+      finds: heldTools(carried),
     },
     completed,
   );
@@ -232,8 +240,12 @@ export function applyChoice(run: Run, side: Side, completed: string[] = []): Run
   };
   for (const k of STAT_KEYS)
     next.stats[k] = Math.max(0, Math.min(100, next.stats[k] + (choice.effects[k] ?? 0)));
-  if (choice.item === 'book') next.book = true;
-  else if (choice.item && canGain(next, choice.item)) next[choice.item] = 'ready';
+  if (choice.item && canGain(next, choice.item)) {
+    // The Grimoire opens the moment it is obtained and stays open for the rest of the run.
+    if (choice.item === 'book') next.book = next.reading = true;
+    else next[choice.item] = 'ready';
+    next.finds++;
+  }
   const result = resolve(next, choice.oceanFall);
   result.ending ??= choice.ending ?? null;
   if (result.ending) return result;
