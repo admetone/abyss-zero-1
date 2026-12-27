@@ -4,6 +4,29 @@ let swipeBuffer: AudioBuffer | undefined;
 let swipeLoad: Promise<void> | undefined;
 let gameOverBuffer: AudioBuffer | undefined;
 let gameOverLoad: Promise<void> | undefined;
+let clickBuffer: AudioBuffer | undefined;
+let clickLoad: Promise<void> | undefined;
+
+/** Fetch and decode the tap sound once so buttons answer without waiting. */
+export function preloadClickSound() {
+  if (clickLoad) return clickLoad;
+  clickLoad = fetch(`${import.meta.env.BASE_URL}sounds/click.mp3`)
+    .then((response) => {
+      if (!response.ok) throw new Error('Click sound could not be loaded');
+      return response.arrayBuffer();
+    })
+    .then((data) => {
+      ctx ??= new AudioContext();
+      return ctx.decodeAudioData(data);
+    })
+    .then((buffer) => {
+      clickBuffer = buffer;
+    })
+    .catch(() => {
+      // Keep the generated tick as a fallback if the asset is unavailable.
+    });
+  return clickLoad;
+}
 
 /** Fetch and decode the swipe once so each swipe can start without waiting. */
 export function preloadSwipeSound() {
@@ -141,6 +164,18 @@ export function playSound(name: Sound) {
         osc.stop(now + 1.4);
       }
       return;
+    }
+    if (name === 'click') {
+      if (clickBuffer) {
+        const source = ctx.createBufferSource();
+        const gain = ctx.createGain();
+        source.buffer = clickBuffer;
+        gain.gain.value = 0.35;
+        source.connect(gain).connect(ctx.destination);
+        source.start();
+        return;
+      }
+      void preloadClickSound();
     }
     const [from, to, duration, type] = {
       click: [660, 440, 0.07, 'triangle'],
