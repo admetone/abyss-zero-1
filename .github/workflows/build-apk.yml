@@ -12,10 +12,16 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: 'pnpm'
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -23,27 +29,28 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Build Game and Setup Capacitor
+      - name: Build Replit Monorepo and Setup Capacitor
         run: |
-          npm install
-          npm run build
+          pnpm install --no-frozen-lockfile
+          pnpm --filter "./artifacts/*" build || pnpm run build
           mkdir -p www
-          if [ -d "dist/public" ]; then
-            cp -r dist/public/* www/
-          elif [ -d "dist" ]; then
-            cp -r dist/* www/
+          DIST_DIR=$(find artifacts -type d -name "dist" | head -n 1)
+          if [ -d "$DIST_DIR/public" ]; then
+            cp -r "$DIST_DIR/public/"* www/
+          elif [ -n "$DIST_DIR" ]; then
+            cp -r "$DIST_DIR/"* www/
           else
-            cp -r build/* www/
+            cp -r dist/* www/
           fi
           rm -f www/sw.js
           sed -i 's/ crossorigin//g; s|src="/|src="./|g; s|href="/|href="./|g' www/index.html
           find www -type f \( -name "*.js" -o -name "*.css" \) -exec sed -i 's|"/assets/|"./assets/|g' {} +
+          mkdir -p cap_app
+          cd cap_app
+          npm init -y
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
-          npx cap init "Abyss Zero" "com.abysszero.offline" --web-dir www
+          npx cap init "Abyss Zero" "com.abysszero.offline" --web-dir ../www
           npx cap add android
-
-      - name: Build Debug APK
-        run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
@@ -52,4 +59,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Abyss-Zero-Offline-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: cap_app/android/app/build/outputs/apk/debug/app-debug.apk
+          
