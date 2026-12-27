@@ -23,14 +23,15 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Prepare Capacitor with Exact Files
+      - name: Prepare Capacitor and Fix Offline Paths
         run: |
           mkdir -p www
           INDEX_PATH=$(find . -maxdepth 3 -name "index.html" -not -path "./www/*" | head -n 1)
           WEB_ROOT=$(dirname "$INDEX_PATH")
           cp -r "$WEB_ROOT"/* www/
-          rm -rf www/.github www/www
-          sed -i 's|src="/|src="./|g; s|href="/|href="./|g' www/index.html
+          rm -rf www/.github www/www www/sw.js
+          sed -i 's/ crossorigin//g; s|src="/|src="./|g; s|href="/|href="./|g' www/index.html
+          find www -type f \( -name "*.js" -o -name "*.css" \) -exec sed -i 's|"/assets/|"./assets/|g' {} +
           npm init -y
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap init "Abyss Zero" "com.abysszero.offline" --web-dir www
@@ -47,4 +48,3 @@ jobs:
         with:
           name: Abyss-Zero-Offline-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
-          
