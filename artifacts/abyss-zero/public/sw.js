@@ -1,5 +1,5 @@
 // Offline support: pages are network-first, hashed assets are cache-first.
-const CACHE = 'abyss-zero-v2';
+const CACHE = 'abyss-zero-v3';
 const scope = self.registration.scope;
 
 self.addEventListener('install', (event) => {
@@ -20,6 +20,7 @@ self.addEventListener('install', (event) => {
       await cache.addAll(
         ['images/station-abyss.jpg', 'images/station-lost.jpg'].map((p) => new URL(p, scope).href),
       );
+      await cache.add(new URL('sounds/card-swipe.mp3', scope).href);
       // Fonts are referenced from the stylesheet rather than the page.
       for (const css of assets.filter((a) => a.endsWith('.css'))) {
         const text = await (await cache.match(css)).text();

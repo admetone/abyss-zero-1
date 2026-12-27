@@ -1,5 +1,29 @@
 let ctx: AudioContext | null = null;
 
+let swipeBuffer: AudioBuffer | undefined;
+let swipeLoad: Promise<void> | undefined;
+
+/** Fetch and decode the swipe once so each swipe can start without waiting. */
+export function preloadSwipeSound() {
+  if (swipeLoad) return swipeLoad;
+  swipeLoad = fetch(`${import.meta.env.BASE_URL}sounds/card-swipe.mp3`)
+    .then((response) => {
+      if (!response.ok) throw new Error('Swipe sound could not be loaded');
+      return response.arrayBuffer();
+    })
+    .then((data) => {
+      ctx ??= new AudioContext();
+      return ctx.decodeAudioData(data);
+    })
+    .then((buffer) => {
+      swipeBuffer = buffer;
+    })
+    .catch(() => {
+      // Keep the generated whoosh as a fallback if the asset is unavailable.
+    });
+  return swipeLoad;
+}
+
 let noise: AudioBuffer | undefined;
 function whoosh(audio: AudioContext) {
   const t = audio.currentTime;
@@ -57,7 +81,20 @@ export function playSound(name: Sound) {
       tone(ctx, 1180, 1120, 0.6, 0.9, 0.025);
       return;
     }
-    if (name === 'swipe') return whoosh(ctx);
+    if (name === 'swipe') {
+      if (swipeBuffer) {
+        const source = ctx.createBufferSource();
+        const gain = ctx.createGain();
+        source.buffer = swipeBuffer;
+        gain.gain.value = 0.9;
+        source.connect(gain).connect(ctx.destination);
+        source.start();
+      } else {
+        void preloadSwipeSound();
+        whoosh(ctx);
+      }
+      return;
+    }
     const [from, to, duration, type] = {
       click: [660, 440, 0.07, 'triangle'],
       gameover: [180, 40, 1.4, 'sawtooth'],
