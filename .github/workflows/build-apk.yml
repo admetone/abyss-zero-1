@@ -23,16 +23,21 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Prepare Capacitor and Fix Offline Paths
+      - name: Build Game and Setup Capacitor
         run: |
+          npm install
+          npm run build
           mkdir -p www
-          INDEX_PATH=$(find . -maxdepth 3 -name "index.html" -not -path "./www/*" | head -n 1)
-          WEB_ROOT=$(dirname "$INDEX_PATH")
-          cp -r "$WEB_ROOT"/* www/
-          rm -rf www/.github www/www www/sw.js
+          if [ -d "dist/public" ]; then
+            cp -r dist/public/* www/
+          elif [ -d "dist" ]; then
+            cp -r dist/* www/
+          else
+            cp -r build/* www/
+          fi
+          rm -f www/sw.js
           sed -i 's/ crossorigin//g; s|src="/|src="./|g; s|href="/|href="./|g' www/index.html
           find www -type f \( -name "*.js" -o -name "*.css" \) -exec sed -i 's|"/assets/|"./assets/|g' {} +
-          npm init -y
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap init "Abyss Zero" "com.abysszero.offline" --web-dir www
           npx cap add android
